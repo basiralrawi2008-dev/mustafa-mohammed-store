@@ -852,10 +852,10 @@ window.MM_DEFAULT = {
     "ckb": ""
    },
    "images": [
-    "assets/img/shop-beige.jpg"
+    "assets/img/shop-lightgrey.jpg"
    ],
-   "cut": "assets/img/ghost-beige.webp",
-   "back": "assets/img/ghost-back-beige.webp",
+   "cut": "assets/img/ghost-lightgrey.webp",
+   "back": "assets/img/ghost-back-lightgrey.webp",
    "details": {
     "material": {
      "ar": "قماش بدلات فاخر بملمس ناعم، جاكيت وصدرية وبنطلون من نفس القماش.",
