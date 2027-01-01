@@ -1,0 +1,7 @@
+_incoming/
+data/admin.json
+data/ILK-SIFRE.txt
+data/events.jsonl
+data/backups/
+node_modules/
+*.log
