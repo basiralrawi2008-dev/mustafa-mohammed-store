@@ -1153,3 +1153,57 @@ em.hl,.cw .hl,.h2 .hl,.display .hl{background-size:100% .34em!important;backgrou
 em.hl{transition:background-size 1s .35s cubic-bezier(.65,0,.25,1)}
 .statement .st-words em.hl{color:inherit}
 .rack-s .rk-card .btn-gold{background:#f1f0ec;color:#16181d;border-color:#f1f0ec}
+
+/* ======================================================================
+   v9: 360° viewer — one suit, lit from behind, colours underneath
+   ====================================================================== */
+.v3-s{position:relative;padding:clamp(80px,10vw,130px) 0 clamp(60px,8vw,100px);background:#121316;overflow:hidden}
+.v3-s .sec-h{text-align:center;margin-inline:auto}.v3-s .sec-h p{margin-inline:auto}
+.v3-s .h2{color:#f1f0ec}
+.v3-w{display:flex;flex-direction:column;align-items:center}
+.v3-stage{--side:0;position:relative;width:min(560px,100%);height:min(78svh,760px);min-height:480px;cursor:grab;touch-action:pan-y;user-select:none;outline:none}
+.v3-stage.grab{cursor:grabbing}
+.v3-stage:focus-visible{box-shadow:0 0 0 2px rgba(241,240,236,.6);border-radius:24px}
+/* the light behind the suit */
+.v3-halo{position:absolute;left:50%;top:44%;width:min(520px,96%);aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,244,222,.95),rgba(255,226,180,.5) 28%,rgba(255,206,140,.16) 56%,transparent 74%);filter:blur(6px);
+  opacity:calc(.82 + var(--side) * .18);animation:v3breath 5s ease-in-out infinite}
+@keyframes v3breath{50%{scale:1.05}}
+.v3-rays{position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;opacity:.22;
+  background:repeating-conic-gradient(from 0deg,rgba(255,236,200,.35) 0deg 2deg,transparent 2deg 12deg);-webkit-mask:radial-gradient(closest-side,#000 20%,transparent 70%);mask:radial-gradient(closest-side,#000 20%,transparent 70%);animation:v3rays 60s linear infinite}
+@keyframes v3rays{to{rotate:360deg}}
+.v3-gl{position:absolute;inset:0;z-index:2;transition:opacity .35s}
+.v3-stage.swap .v3-gl{opacity:.2}
+.v3-fb{position:absolute;z-index:2;left:50%;bottom:8%;height:86%;width:auto;translate:-50% 0;pointer-events:none;filter:drop-shadow(0 0 28px rgba(255,220,170,.35))}
+.v3-stage.gl:not(.frames) .v3-fb{display:none}
+.v3-floor{position:absolute;left:50%;bottom:3%;width:70%;height:60px;translate:-50% 0;z-index:1;pointer-events:none}
+.v3-floor i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,232,190,.5),rgba(255,210,150,.12) 60%,transparent)}
+.v3-floor::after{content:"";position:absolute;inset:16px 18%;border-radius:50%;border:1px solid rgba(255,232,190,.28)}
+.v3-gauge{position:absolute;top:10px;inset-inline-start:0;z-index:4;width:54px;height:54px;display:grid;place-items:center}
+.v3-gauge svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:1.5}
+.v3-gauge circle{stroke:rgba(255,255,255,.15)}
+.v3-gauge path{stroke:#f1f0ec;stroke-linecap:round}
+.v3-gauge b{font-size:11px;color:#d9d6ce;font-weight:500;font-variant-numeric:tabular-nums;direction:ltr}
+.v3-hint{position:absolute;top:18px;inset-inline-end:0;z-index:4;display:flex;align-items:center;gap:8px;font-size:13px;color:#c8c5bd;transition:opacity .5s}
+.v3-hint .ic{width:16px;height:16px}
+.v3-stage.used .v3-hint{opacity:0}
+.v3-views{position:absolute;bottom:0;left:50%;translate:-50% 0;z-index:4;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(18,19,22,.7);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12)}
+.v3-views button{padding:7px 16px;border-radius:999px;font-size:13px;color:#c8c5bd;transition:background .25s,color .25s}
+.v3-views button.on{background:#f1f0ec;color:#16181d}
+.v3-views button:focus-visible{outline:2px solid #f1f0ec;outline-offset:2px}
+.v3-under{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:26px;text-align:center}
+.v3-sw{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.v3-c{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);transition:border-color .25s,transform .25s}
+.v3-c i{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.v3-c:hover{transform:translateY(-2px)}
+.v3-c.on{border-color:#f1f0ec;box-shadow:0 0 0 3px rgba(241,240,236,.14)}
+.v3-c:focus-visible{outline:2px solid #f1f0ec;outline-offset:3px}
+.v3-info h3{font-family:var(--serif);font-size:clamp(22px,2.2vw,30px);color:#f1f0ec;margin-bottom:4px}
+.v3-info .price b{font-size:22px;color:#f1f0ec}
+.v3-info .row-btns{justify-content:center;margin-top:16px;gap:10px}
+@media (max-width:700px){.v3-stage{height:66svh;min-height:420px}.v3-hint span{display:none}}
+/* critique pass: no decorative labels over headings, readable sub-text, nothing under the WhatsApp button */
+.sec-h>.eyebrow{display:none}
+.v3-s .sec-h p,.ring-s .sec-h p{color:#c9c7c0;font-size:16px;max-width:52ch}
+.sec-h p{line-height:1.8}
+@media (max-width:900px){.rk-bar{padding-inline-end:76px}.v3-views{bottom:4px}}

@@ -109,7 +109,7 @@
     $("#main").innerHTML = h;
     heroRun(); statementRun();
     if ($("#rackStage")) rackRun(rackItems());
-    if ($("#ringStage")) ringRun(in360());
+    if ($("#v3Stage")) ringRun(in360());
     if ($("#railBox")) railRun(visible().filter((p) => p.cut && p.rail !== false));
     doorsRun(); stackRun();
   }
@@ -297,70 +297,78 @@
     addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); frame(0);
   }
 
-  /* ================= 360° showroom: the real suit photos on a lit turntable ring ================= */
-  const in360 = () => visible().filter((p) => p.in360 !== false && (p.images || [])[0]);
+  /* ================= 360° viewer: one suit, turn it all the way round, colours underneath ================= */
+  const in360 = () => visible().filter((p) => p.in360 !== false && (p.cut || (p.spin || []).length));
   function showroom(S, items) {
-    return `<section class="ring-s" id="showroom">${secHead(S.title, S.sub, "360°")}
-      <div class="wrap ring-w">
-        <div class="ring-stage" id="ringStage" tabindex="0" aria-label="360°" style="--n:${items.length}">
-          <div class="ring-beam" aria-hidden="true"></div><div class="ring-flare" aria-hidden="true"></div>
-          <div class="ring" id="ring">${items.map((p, i) => `<button class="rg-it" data-i="${i}" aria-label="${esc(M.plain(L(p.name)))}"><img src="${esc(M.src(p.images[0]))}" alt="" draggable="false" loading="lazy"><span class="rg-sheen"></span></button>`).join("")}</div>
-          <div class="ring-floor" aria-hidden="true"><i></i></div>
-          <div class="ring-ctl"><button class="ana-b" data-step="-1" aria-label="${t("prev")}">${I("right", "flip-rtl")}</button><span class="ring-deg" id="ringDeg">0°</span><button class="ana-b" data-step="1" aria-label="${t("next")}">${I("right", "flip-ltr")}</button></div>
+    return `<section class="v3-s" id="showroom">${secHead(S.title, S.sub, "360°")}
+      <div class="wrap v3-w">
+        <div class="v3-stage" id="v3Stage" tabindex="0" aria-label="360°" aria-describedby="v3Hint">
+          <div class="v3-halo" aria-hidden="true"></div><div class="v3-rays" aria-hidden="true"></div>
+          <div class="v3-gl" id="v3Gl"></div>
+          <img class="v3-fb" id="v3Fb" alt="" draggable="false">
+          <div class="v3-floor" aria-hidden="true"><i></i></div>
+          <div class="v3-gauge" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><path id="v3Arc" d="M22 3 A19 19 0 0 1 22 3"/></svg><b id="v3Deg">0°</b></div>
+          <div class="v3-hint" id="v3Hint">${I("rotate")}<span>${t("drag")}</span></div>
+          <div class="v3-views" role="group" aria-label="360°"><button data-face="0">${t("v_front")}</button><button data-face="90">${t("v_side")}</button><button data-face="180">${t("v_back")}</button></div>
         </div>
-        <div class="ring-info" id="ringInfo" aria-live="polite"></div>
+        <div class="v3-under">
+          ${items.length > 1 ? `<div class="v3-sw" role="radiogroup" aria-label="${t("pick_color")}">${items.map((p, i) => `<button role="radio" aria-checked="${i ? "false" : "true"}" class="v3-c${i ? "" : " on"}" data-c="${i}" style="--c:${esc(p.color || "#888")}" title="${esc(M.plain(L(p.name)))}"><i></i></button>`).join("")}</div>` : ""}
+          <div class="v3-info" id="v3Info" aria-live="polite"></div>
+        </div>
       </div></section>`;
   }
   function ringRun(items) {
-    const stage = $("#ringStage"), ring = $("#ring"), els = $$(".rg-it", ring), n = items.length, step = 360 / n;
+    const stage = $("#v3Stage"); if (!stage) return;
+    const host = $("#v3Gl"), fb = $("#v3Fb"), degEl = $("#v3Deg"), arc = $("#v3Arc");
     const speed = clamp(Number((D.home.showroom || {}).speed) || 30, 8, 120), auto = on("ringSpin");
-    let a = 0, vel = 0, drag = null, goal = null, hold = 0, last = performance.now(), cur = -1, R = 0;
-    function layout() {
-      const w = els[0] ? els[0].offsetWidth : 240;
-      R = Math.round((w / 2) / Math.tan(Math.PI / Math.max(n, 3)) * 1.18 + 20);
-      els.forEach((el, i) => (el.style.transform = `rotateY(${i * step}deg) translateZ(${R}px)`));
-      ring.style.setProperty("--r", R + "px");
+    let a = 0, vel = 0, drag = null, goal = null, cur = 0, hold = performance.now() + 1500, last = performance.now(), g3 = null, frames = null;
+    function info() {
+      const p = items[cur];
+      $("#v3Info").innerHTML = `<h3>${esc(M.plain(L(p.name)))}</h3>${priceHtml(p, "big")}
+        <div class="row-btns"><button class="btn btn-gold sm" data-open="${esc(p.id)}">${t("details")}</button>${p.soldOut ? `<span class="flag out">${t("sold_out")}</span>` : `<button class="btn btn-wa sm" data-wa="${esc(p.id)}">${I("wa")}${t("order_wa")}</button>`}</div>`;
     }
-    function info(i) {
-      const p = items[i];
-      $("#ringInfo").innerHTML = `<span class="rm-n">${String(i + 1).padStart(2, "0")} <i>/ ${String(n).padStart(2, "0")}</i></span><h3>${esc(M.plain(L(p.name)))}</h3><p>${esc(L(p.desc))}</p>
-        <div class="rm-row">${priceHtml(p, "big")}</div>
-        <div class="row-btns"><button class="btn btn-gold" data-open="${esc(p.id)}">${t("details")}</button>${p.soldOut ? `<span class="flag out">${t("sold_out")}</span>` : `<button class="btn btn-wa" data-wa="${esc(p.id)}">${I("wa")}${t("order_wa")}</button>`}</div>`;
+    function show(i) {
+      cur = i; const p = items[i]; info();
+      $$(".v3-c", stage.parentNode.parentNode).forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-checked", k === i ? "true" : "false"); });
+      frames = (p.spin || []).length >= 8 ? p.spin.map((u) => M.src(u)) : null;
+      stage.classList.toggle("frames", !!frames);
+      if (frames) { frames.forEach((u) => { const im = new Image(); im.src = u; }); paint(); return; }
+      fb.src = M.src(p.cut);
+      if (g3) { stage.classList.add("swap"); g3.load(M.src(p.cut), p.back ? M.src(p.back) : "").then(() => { stage.classList.remove("swap"); vel = 6; }, () => stage.classList.remove("swap")); }
     }
     function paint() {
-      ring.style.transform = `translateZ(calc(var(--r) * -1)) rotateY(${(-a).toFixed(2)}deg)`;
-      let best = 0, bv = -2;
-      els.forEach((el, i) => {
-        const c = Math.cos(((i * step - a) * Math.PI) / 180);
-        if (c > bv) { bv = c; best = i; }
-        el.style.setProperty("--lit", Math.max(0, c).toFixed(3));
-      });
-      if (best !== cur) { cur = best; els.forEach((el, i) => el.classList.toggle("front", i === cur)); info(cur); }
-      $("#ringDeg").textContent = Math.round(((a % 360) + 360) % 360) + "°";
+      const d = ((a % 360) + 360) % 360, r = (d * Math.PI) / 180;
+      degEl.textContent = Math.round(d) + "°";
+      const e = (d / 360) * 2 * Math.PI, x = 22 + 19 * Math.sin(e), y = 22 - 19 * Math.cos(e);
+      arc.setAttribute("d", d < 0.5 ? "M22 3 A19 19 0 0 1 22 3" : `M22 3 A19 19 0 ${d > 180 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)}`);
+      stage.style.setProperty("--side", Math.abs(Math.sin(r)).toFixed(3));
+      $$(".v3-views button", stage).forEach((b) => { const f = +b.dataset.face, dd = Math.abs(((d - f + 540) % 360) - 180); b.classList.toggle("on", f === 90 ? Math.abs(Math.sin(r)) > 0.7 : dd < 45); });
+      if (frames) { const k = Math.round((d / 360) * frames.length) % frames.length; if (fb.dataset.k !== String(k)) { fb.src = frames[k]; fb.dataset.k = k; } }
+      else if (g3) { g3.set(a); g3.render(); }
+      else fb.style.transform = `perspective(1200px) rotateY(${a.toFixed(1)}deg)`;
     }
-    const snap = () => { goal = Math.round(a / step) * step; };
     function tick(now) {
-      if (!document.body.contains(stage)) return;
+      if (!document.body.contains(stage)) { g3 && g3.destroy(); return; }
       requestAnimationFrame(tick);
       const dt = Math.min(50, now - last); last = now;
       if (!drag) {
-        if (goal !== null) { a += (goal - a) * 0.1; if (Math.abs(goal - a) < 0.05) { a = goal; goal = null; hold = now + 2600; } }
-        else if (Math.abs(vel) > 0.08) { a += vel; vel *= 0.93; if (Math.abs(vel) <= 0.08) snap(); }
-        else if (auto && now > hold && !stage.matches(":hover")) a += (360 / (speed * 1000)) * dt;
+        if (goal !== null) { a += (goal - a) * 0.09; if (Math.abs(goal - a) < 0.1) { a = goal; goal = null; hold = now + 3000; } }
+        else if (Math.abs(vel) > 0.05) { a += vel; vel *= 0.94; hold = now + 1500; }
+        else if (auto && now > hold) a += (360 / (speed * 1000)) * dt;
       }
       paint();
     }
-    const dir = document.dir === "rtl" ? -1 : 1;
-    stage.addEventListener("pointerdown", (e) => { if (e.target.closest(".ring-ctl")) return; drag = { x: e.clientX, a, lx: e.clientX, moved: 0 }; vel = 0; goal = null; stage.classList.add("grab"); });
-    addEventListener("pointermove", (e) => { if (!drag) return; const dx = e.clientX - drag.lx; drag.moved += Math.abs(dx); vel = -dx * 0.25; drag.lx = e.clientX; a = drag.a - (e.clientX - drag.x) * 0.25; });
-    addEventListener("pointerup", (e) => {
-      if (!drag) return; const moved = drag.moved; drag = null; stage.classList.remove("grab");
-      if (moved < 6) { const it = e.target.closest && e.target.closest(".rg-it"); if (it) { const i = +it.dataset.i; if (i === cur) openProduct(items[i].id); else { const d = ((i * step - a) % 360 + 540) % 360 - 180; goal = a + d; } return; } }
-      if (Math.abs(vel) <= 0.08) snap();
-    });
-    $$("[data-step]", stage).forEach((b) => (b.onclick = () => { goal = Math.round(a / step) * step + Number(b.dataset.step) * step * dir; }));
-    stage.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") goal = Math.round(a / step) * step - step; if (e.key === "ArrowRight") goal = Math.round(a / step) * step + step; if (e.key === "Enter") openProduct(items[cur].id); });
-    layout(); addEventListener("resize", layout); paint(); requestAnimationFrame(tick);
+    stage.addEventListener("pointerdown", (e) => { if (e.target.closest(".v3-views")) return; drag = { x: e.clientX, a, lx: e.clientX }; vel = 0; goal = null; stage.setPointerCapture(e.pointerId); stage.classList.add("grab", "used"); });
+    stage.addEventListener("pointermove", (e) => { if (!drag) return; vel = (e.clientX - drag.lx) * 0.45; drag.lx = e.clientX; a = drag.a + (e.clientX - drag.x) * 0.45; });
+    const up = () => { if (!drag) return; drag = null; stage.classList.remove("grab"); };
+    stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+    stage.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") { goal = Math.round(a / 45) * 45 - 45; e.preventDefault(); } if (e.key === "ArrowRight") { goal = Math.round(a / 45) * 45 + 45; e.preventDefault(); } });
+    $$(".v3-views button", stage).forEach((b) => (b.onclick = () => { const f = +b.dataset.face, base = Math.round((a - f) / 360) * 360; goal = base + f; stage.classList.add("used"); }));
+    $$(".v3-c").forEach((b) => (b.onclick = () => show(+b.dataset.c)));
+    if (window.WebGLRenderingContext) {
+      import(M.root() + "assets/js/spin3d.js").then((m) => { g3 = m.mount(host, { depth: 0.78 }); stage.classList.add("gl"); show(cur); }).catch(() => show(cur));
+    }
+    show(0); requestAnimationFrame(tick);
   }
 
   /* ================= clothes rail (reel DhYKknYAgDw) ================= */

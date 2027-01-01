@@ -439,14 +439,14 @@
   "showroom": {
    "speed": 30,
    "title": {
-    "ar": "المعرض *بزاوية 360°*",
-    "en": "The showroom *in 360°*",
-    "ckb": "پێشانگا *بە ٣٦٠°*"
+    "ar": "شوف البدلة *من كل جهة*",
+    "en": "See the suit *from every side*",
+    "ckb": "قاتەکە *لە هەموو لایەکەوە* ببینە"
    },
    "sub": {
-    "ar": "دوّر المعرض بإصبعك. البدلة اللي تجي قدام تصير تحت الضوء، واضغط عليها حتى تشوف تفاصيلها.",
-    "en": "Turn the showroom with your finger. The suit that comes to the front steps under the light; tap it to see the details.",
-    "ckb": "پێشانگاکە بە پەنجەت بسوڕێنە. ئەو قاتەی دێتە پێشەوە دەکەوێتە ژێر ڕووناکی؛ کرتەی لێ بکە بۆ بینینی وردەکارییەکان."
+    "ar": "اسحب البدلة بإصبعك حتى تدور، واختار اللون من تحت.",
+    "en": "Drag the suit to turn it, and pick the colour below.",
+    "ckb": "قاتەکە بە پەنجەت ڕابکێشە بۆ سوڕاندنی، و ڕەنگەکە لە خوارەوە هەڵبژێرە."
    }
   },
   "heroScroll": {
