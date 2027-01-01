@@ -542,6 +542,22 @@
     "en": "Coming soon",
     "ckb": "بەم زووانە"
    }
+  },
+  {
+   "id": "cmycyh9pf8xm",
+   "gender": "men",
+   "on": true,
+   "cover": "data/uploads/mycyiakgd2uy.jpg",
+   "name": {
+    "ar": "كاط كلاسيك ",
+    "en": "Classic cat",
+    "ckb": "پشیلەی کلاسیک"
+   },
+   "sub": {
+    "ar": "جوده عاليه و قماش حرير",
+    "en": "High quality and silk fabric",
+    "ckb": "کوالێتی بەرز و قوماشی ئاوریشمی"
+   }
   }
  ],
  "products": [
