@@ -101,7 +101,7 @@
       send_order: "إرسال الطلب عبر واتساب", cod: "الدفع نقداً عند الاستلام", form_err: "كمّل المعلومات المؤشرة بالأحمر", phone_err: "رقم الهاتف لازم يكون عراقي مثل 07xxxxxxxxx",
       order_ready: "انفتح واتساب برسالة طلبك، اضغط إرسال هناك", drag: "اسحب للتدوير", prev: "السابق", next: "التالي",
       scroll: "مرّر", d_material: "القماش", d_care: "العناية", d_fit: "القصّة والقياس", d_origin: "المصدر", watch: "شاهد", sound: "الصوت", follow: "تابعنا", call: "اتصال", map: "افتح الخريطة", location: "موقعنا", phone: "الهاتف", whatsapp: "واتساب", hours: "أوقات العمل",
-      rights: "جميع الحقوق محفوظة", all: "الكل", items: "قطعة", from: "يبدأ من", ask_wa: "اسألنا على واتساب", hello_wa: "مرحباً {company}، عندي استفسار.",
+      rights: "جميع الحقوق محفوظة", all: "الكل", cat_all: "كل الفئات", sec_men: "قسم الرجال", sec_women: "قسم النساء", soon: "قريباً", browse: "تصفّح", back_cats: "رجوع للفئات", items: "قطعة", from: "يبدأ من", ask_wa: "اسألنا على واتساب", hello_wa: "مرحباً {company}، عندي استفسار.",
       coming: "قريباً", see_all: "شوف كل التشكيلة", tap_point: "اضغط على النقطة", sizes_line: "القياسات", delivery_all: "توصيل لكل المحافظات", shop: "المتجر", store: "المتجر", sale: "تخفيض", sale_only: "التخفيضات", sold_out: "نفذت الكمية", price_req: "السعر عند الطلب", slide_order: "اسحب للطلب عبر واتساب", sort: "ترتيب", sort_def: "الافتراضي", sort_low: "الأرخص أولاً", sort_high: "الأغلى أولاً", enter: "ادخل", save_pct: "وفّر", chapter: "الفصل", open_door: "افتح", under_light: "تحت الضوء", view_all: "شوف الرف كامل", no_items: "ماكو قطع بهذا التصنيف حالياً"
     },
     en: {
@@ -113,7 +113,7 @@
       send_order: "Send order on WhatsApp", cod: "Cash on delivery", form_err: "Please complete the fields marked in red", phone_err: "Use an Iraqi number such as 07xxxxxxxxx",
       order_ready: "WhatsApp opened with your order, press send there", drag: "Drag to turn", prev: "Previous", next: "Next",
       scroll: "Scroll", d_material: "Fabric", d_care: "Care", d_fit: "Fit & size", d_origin: "Origin", watch: "Watch", sound: "Sound", follow: "Follow us", call: "Call", map: "Open map", location: "Find us", phone: "Phone", whatsapp: "WhatsApp", hours: "Opening hours",
-      rights: "All rights reserved", all: "All", items: "items", from: "From", ask_wa: "Ask us on WhatsApp", hello_wa: "Hello {company}, I have a question.",
+      rights: "All rights reserved", all: "All", cat_all: "All categories", sec_men: "Men", sec_women: "Women", soon: "Coming soon", browse: "Browse", back_cats: "Back to categories", items: "items", from: "From", ask_wa: "Ask us on WhatsApp", hello_wa: "Hello {company}, I have a question.",
       coming: "Coming soon", see_all: "See the full collection", tap_point: "Tap a point", sizes_line: "Sizes", delivery_all: "Delivery to every governorate", shop: "Store", store: "Store", sale: "Sale", sale_only: "On sale", sold_out: "Sold out", price_req: "Price on request", slide_order: "Slide to order on WhatsApp", sort: "Sort", sort_def: "Featured", sort_low: "Price: low to high", sort_high: "Price: high to low", enter: "Enter", save_pct: "Save", chapter: "Chapter", open_door: "Open", under_light: "Under the light", view_all: "See the whole shelf", no_items: "Nothing in this category yet"
     },
     ckb: {
@@ -125,7 +125,7 @@
       send_order: "ناردنی داواکاری لە واتسئاپ", cod: "پارەدان لە کاتی وەرگرتن", form_err: "تکایە خانە سوورەکان پڕ بکەرەوە", phone_err: "ژمارەیەکی عێراقی بنووسە وەک 07xxxxxxxxx",
       order_ready: "واتسئاپ بە نامەی داواکارییەکەت کرایەوە، لەوێ ناردن دابگرە", drag: "ڕابکێشە بۆ سوڕاندن", prev: "پێشوو", next: "دواتر",
       scroll: "خوار بڕۆ", d_material: "قوماش", d_care: "چاودێری", d_fit: "بڕین و قەبارە", d_origin: "سەرچاوە", watch: "سەیرکردن", sound: "دەنگ", follow: "فۆڵۆومان بکە", call: "پەیوەندی", map: "کردنەوەی نەخشە", location: "شوێنمان", phone: "تەلەفۆن", whatsapp: "واتسئاپ", hours: "کاتی کار",
-      rights: "هەموو مافەکان پارێزراون", all: "هەموو", items: "پارچە", from: "لە", ask_wa: "لە واتسئاپ پرسیارمان لێبکە", hello_wa: "سڵاو {company}، پرسیارێکم هەیە.",
+      rights: "هەموو مافەکان پارێزراون", all: "هەموو", cat_all: "هەموو پۆلەکان", sec_men: "بەشی پیاوان", sec_women: "بەشی ئافرەتان", soon: "بەم زووانە", browse: "بگەڕێ", back_cats: "گەڕانەوە بۆ پۆلەکان", items: "پارچە", from: "لە", ask_wa: "لە واتسئاپ پرسیارمان لێبکە", hello_wa: "سڵاو {company}، پرسیارێکم هەیە.",
       coming: "بەم زووانە", see_all: "هەموو کۆکراوەکە ببینە", tap_point: "کرتە لە خاڵێک بکە", sizes_line: "قەبارەکان", delivery_all: "گەیاندن بۆ هەموو پارێزگاکان", shop: "فرۆشگا", store: "فرۆشگا", sale: "داشکاندن", sale_only: "داشکاندنەکان", sold_out: "نەماوە", price_req: "نرخ لە کاتی داواکردن", slide_order: "ڕابکێشە بۆ داواکردن لە واتسئاپ", sort: "ڕیزکردن", sort_def: "بنەڕەت", sort_low: "هەرزانترین", sort_high: "گرانترین", enter: "بچۆ ژوورەوە", save_pct: "پاشەکەوت", chapter: "بەش", open_door: "بکەرەوە", under_light: "لە ژێر ڕووناکی", view_all: "هەموو ڕەفەکە ببینە", no_items: "ئێستا هیچ پارچەیەک لەم بەشەدا نییە"
     }
   };

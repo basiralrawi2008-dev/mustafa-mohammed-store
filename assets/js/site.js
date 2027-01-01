@@ -59,7 +59,7 @@
     const want = on("intro") && (D.look.intro !== false);
     if (!want || page !== "home" || M.store.sget("mm.intro")) { el.remove(); return; }
     M.store.sset("mm.intro", "1");
-    el.innerHTML = `<div class="intro-c"><div class="intro-logo"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="57"/></svg><img src="${esc(M.src(D.company.logo))}" alt=""></div>
+    el.innerHTML = `<div class="intro-c"><svg class="intro-suit" viewBox="0 0 120 140" aria-hidden="true"><path class="j" d="M48 22 Q34 27 20 38 L15 132 L105 132 L100 38 Q86 27 72 22"/><path class="l" d="M48 22 L43 47 L58 76 M72 22 L77 47 L62 76"/><path class="c" d="M50 22 L60 37 L70 22"/><path class="t" d="M57 39 L63 39 L61.5 45 L64.5 80 L60 86 L55.5 80 L58.5 45 Z"/><path class="p" d="M80 62 L92 62 M82 62 L85 57 L88 62"/><circle class="b" cx="60" cy="96" r="1.8"/><circle class="b" cx="60" cy="110" r="1.8"/></svg>
       <div class="intro-name">${esc(L(D.company.short))}</div><div class="intro-sub">${esc(L(D.look.introText))}</div></div>`;
     document.body.classList.add("intro-on");
     const done = () => { el.classList.add("out"); document.body.classList.remove("intro-on"); setTimeout(() => el.remove(), 1000); };
@@ -90,11 +90,12 @@
   function home() {
     const H = D.home, S = H.sections || {};
     let h = hero(H);
-    const order = (H.order && H.order.length ? H.order : ["statement", "story", "carousel", "rail", "shelf", "steps", "cta", "contact"]);
+    const order = (H.order && H.order.length ? H.order : ["cats", "carousel", "rail", "statement", "story", "shelf", "steps", "cta", "contact"]);
     const B = {
       statement: () => `<section class="statement wrap" id="statement"><p class="st-words ${on("statement") ? "" : "lit-all"}">${words(L(H.statement))}</p>
         <div class="figs">${H.figures.map((f, i) => `<div class="fig rv" style="--d:${i * 80}ms"><b>${esc(f.value)}</b><span>${esc(L(f.label))}</span></div>`).join("")}</div></section>`,
       story: () => story(H.story),
+      cats: () => catsHome(H.cats || {}),
       carousel: () => { const it = visible().filter((p) => p.featured !== false && p.cut); return it.length ? showroom(it) : ""; },
       rail: () => { const it = visible().filter((p) => p.cut); return it.length ? rail(H.rail || {}, it) : ""; },
       doors: () => doors(H.doors),
@@ -294,7 +295,7 @@
   function s360Run(items) {
     const stage = $("#s3"), spin = $("#s3Spin"), F = $("#s3F"), B = $("#s3B"), lf = $("#s3LampF"), lb = $("#s3LampB"), ring = $("#s3Ring"), deg = $("#s3Deg");
     const speed = clamp(Number(D.home.carousel.speed) || 14, 4, 60), live = on("ring"), auto = on("ringSpin");
-    let a = 0, vel = 0, drag = null, cur = 0, raf = 0, last = performance.now(), hold = 0;
+    let a = 0, vel = 0, drag = null, cur = 0, raf = 0, last = performance.now(), hold = 0, g3 = null;
     function info() {
       const p = items[cur];
       $("#s3Info").innerHTML = `<span class="rm-n">${String(cur + 1).padStart(2, "0")} <i>/ ${String(items.length).padStart(2, "0")}</i></span>
@@ -308,6 +309,7 @@
       if (i === cur) return; cur = i; const p = items[i];
       spin.classList.add("swap");
       setTimeout(() => { F.src = M.src(p.cut); B.src = M.src(p.back || p.cut); $$(".s3-l", spin).forEach((l) => (l.src = M.src(p.cut))); B.classList.toggle("real", !!p.back); spin.classList.remove("swap"); vel = 9; }, 260);
+      if (g3) { stage.classList.add("gl-swap"); g3.load(M.src(p.cut), p.back ? M.src(p.back) : "").then(() => stage.classList.remove("gl-swap"), () => stage.classList.remove("gl-swap")); }
       info();
     }
     function paint() {
@@ -338,6 +340,7 @@
         }
       }
       paint();
+      if (g3) { g3.set(a); g3.render(); }
     }
     stage.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, a, lx: e.clientX }; vel = 0; stage.setPointerCapture(e.pointerId); stage.classList.add("grab"); });
     stage.addEventListener("pointermove", (e) => { if (!drag) return; vel = (e.clientX - drag.lx) * 0.5; drag.lx = e.clientX; a = drag.a + (e.clientX - drag.x) * 0.5; });
@@ -346,6 +349,15 @@
     stage.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") vel = -8; if (e.key === "ArrowRight") vel = 8; });
     info(); paint(); cancelAnimationFrame(window.__s3raf || 0); raf = requestAnimationFrame(tick); window.__s3raf = raf;
     if (!live) { cancelAnimationFrame(raf); paint(); }
+    /* real 3D body (WebGL). The layered photo stays as the fallback until it is ready. */
+    if (D.home.carousel.real3d !== false && window.WebGLRenderingContext) {
+      const host = document.createElement("div"); host.className = "s3-glh"; stage.insertBefore(host, $("#s3LampF"));
+      import(new URL("assets/js/suit3d.js", document.baseURI).href).then((m) => {
+        if (!document.body.contains(stage)) return;
+        const g = m.mount(host), p = items[cur];
+        return g.load(M.src(p.cut), p.back ? M.src(p.back) : "").then(() => { g3 = g; stage.classList.add("gl"); g3.set(a); g3.render(); if (!live) { const k = () => { if (!document.body.contains(stage)) return; g3.set(a); g3.render(); requestAnimationFrame(k); }; k(); } });
+      }).catch((e) => { host.remove(); console.warn("3D off", e); });
+    }
   }
 
   /* ================= clothes rail (reel DhYKknYAgDw) ================= */
@@ -482,34 +494,63 @@
     </div></section>`;
   }
 
+  /* ================= categories ================= */
+  const catsOf = (g) => (D.categories || []).filter((c) => c.on !== false && c.gender === g);
+  const inCat = (c) => visible().filter((p) => p.cat === c.gender && p.group === c.id);
+  function catTile(c, href, cur) {
+    const n = inCat(c).length;
+    return `<a class="cat-t${n ? "" : " empty"}${cur ? " on" : ""}" href="${href}">
+      <span class="cat-img">${c.cover ? `<img src="${esc(M.src(c.cover))}" alt="" loading="lazy">` : `<i class="cat-mono">${esc(M.plain(L(c.name)).slice(0, 1))}</i>`}</span>
+      <span class="cat-txt"><b>${esc(M.plain(L(c.name)))}</b><small>${n ? `${n} ${t("items")}` : t("soon")}</small></span><span class="cat-go">${I("arrow", "flip")}</span></a>`;
+  }
+  function catsHome(C) {
+    const gs = ["men", "women"].filter((g) => D.pages[g].on !== false && catsOf(g).length);
+    if (!gs.length) return "";
+    return `<section class="cats-s" id="cats">${secHead(C.title, C.sub, t("store"))}<div class="wrap cats-w">
+      ${gs.map((g) => `<div class="cat-sec rv"><div class="cat-sh"><h3>${t("sec_" + g)}</h3><a href="shop.html#${g}" class="more">${t("browse")}${I("arrow", "flip")}</a></div><div class="cat-grid">${catsOf(g).map((c) => catTile(c, `shop.html#${g}/${encodeURIComponent(c.id)}`)).join("")}</div></div>`).join("")}
+      <div class="row-btns center"><a class="btn btn-gold" href="shop.html">${esc(L(C.btn) || t("store"))}${I("arrow", "flip")}</a></div></div></section>`;
+  }
+
   /* ================= store / men / women ================= */
-  let filt = "all", sort = "def";
+  let sort = "def", saleOnly = false;
   function shopPage() {
-    const isCat = page === "men" || page === "women";
-    const P = isCat ? D.pages[page] : { title: D.shop.title, sub: D.shop.sub, banner: "", on: true };
+    const fixed = page === "men" || page === "women";
+    const P = fixed ? D.pages[page] : { title: D.shop.title, sub: D.shop.sub, banner: "", on: true };
     if (!P.on) { $("#main").innerHTML = `<section class="wrap empty-s"><h1 class="h2">${t("coming")}</h1></section>`; return; }
-    const hasW = D.pages.women.on && visible().some((p) => p.cat === "women");
+    const gens = ["men", "women"].filter((g) => D.pages[g].on !== false);
+    const parse = () => { const m = /^#(men|women)(?:\/(.+))?$/.exec(location.hash); return m ? { g: m[1], c: m[2] ? decodeURIComponent(m[2]) : "" } : null; };
+    let st = parse() || { g: fixed ? page : gens[0] || "men", c: "" };
+    if (fixed) st.g = page;
     const hasSale = visible().some(M.onSale);
-    const chips = isCat ? [] : [["all", t("all")], ["men", t("men")], ...(hasW ? [["women", t("women")]] : []), ...(hasSale ? [["sale", t("sale_only")]] : [])];
     $("#main").innerHTML = `<section class="pg-hero ${P.banner ? "has-img" : "type"} ${page}">${P.banner ? `<div class="pg-bg" style="background-image:url('${esc(M.src(P.banner))}')"></div>` : ""}<div class="pg-shade"></div>
       <div class="wrap pg-c"><span class="eyebrow">${esc(L(D.company.short))}</span><h1 class="display">${hl(L(P.title))}</h1><p class="lead">${esc(L(P.sub))}</p>
       <div class="pg-tags"><span>${I("truck")}${t("delivery_all")} · ${M.money(D.shop.delivery)}</span><span>${t("cod")}</span>${D.shop.sale && D.shop.sale.on ? `<span class="gold">${I("tag")}${esc(L(D.shop.sale.label))} −${+D.shop.sale.percent}%</span>` : ""}</div></div></section>
-      <section class="wrap shop"><div class="shop-bar">${chips.length ? `<div class="chips" role="group">${chips.map(([k, l]) => `<button data-f="${k}" class="${filt === k ? "on" : ""}">${l}</button>`).join("")}</div>` : "<span></span>"}
-        <div class="bar-end"><span id="cnt"></span><label class="sel">${t("sort")}<select id="sort"><option value="def">${t("sort_def")}</option><option value="low">${t("sort_low")}</option><option value="high">${t("sort_high")}</option></select></label></div></div>
+      <section class="wrap shop" id="shopTop">
+        ${!fixed && gens.length > 1 ? `<div class="gtabs" role="tablist">${gens.map((g) => `<button role="tab" data-g="${g}"><span>${t("sec_" + g)}</span></button>`).join("")}</div>` : ""}
+        <div class="cat-grid sm" id="catBox"></div>
+        <div class="shop-bar"><div class="cat-head" id="catHead"></div>
+          <div class="bar-end">${hasSale ? `<label class="sale-t"><input type="checkbox" id="saleOnly" ${saleOnly ? "checked" : ""}><span>${t("sale_only")}</span></label>` : ""}<span id="cnt"></span><label class="sel">${t("sort")}<select id="sort"><option value="def">${t("sort_def")}</option><option value="low">${t("sort_low")}</option><option value="high">${t("sort_high")}</option></select></label></div></div>
         <div id="shelfBox"></div></section>${contact()}`;
-    const draw = () => {
-      let list = visible();
-      if (isCat) list = list.filter((p) => p.cat === page);
-      else if (filt === "sale") list = list.filter(M.onSale);
-      else if (filt !== "all") list = list.filter((p) => p.cat === filt);
+    const draw = (jump) => {
+      $$("[data-g]").forEach((b) => b.classList.toggle("on", b.dataset.g === st.g));
+      const cats = catsOf(st.g), cur = cats.find((c) => c.id === st.c);
+      const all = visible().filter((p) => p.cat === st.g);
+      $("#catBox").innerHTML = cats.length ? `<a class="cat-t all${cur ? "" : " on"}" href="#${st.g}"><span class="cat-img"><i class="cat-mono">${I("grid")}</i></span><span class="cat-txt"><b>${t("cat_all")}</b><small>${all.length} ${t("items")}</small></span></a>` + cats.map((c) => catTile(c, `#${st.g}/${encodeURIComponent(c.id)}`, c.id === st.c)).join("") : "";
+      $("#catHead").innerHTML = cur ? `<button class="back-c" id="backC">${I("right", "flip-rtl")}<span>${t("back_cats")}</span></button><h2>${esc(M.plain(L(cur.name)))}</h2>` : `<h2>${t("sec_" + st.g)}</h2>`;
+      let list = cur ? all.filter((p) => p.group === cur.id) : all;
+      if (saleOnly) list = list.filter(M.onSale);
       if (sort !== "def") list = list.slice().sort((a, b) => (M.price(a).now - M.price(b).now) * (sort === "low" ? 1 : -1));
       $("#cnt").textContent = `${list.length} ${t("items")}`;
-      $("#shelfBox").innerHTML = list.length ? shelf(list) : page === "women" ? `<div class="empty-s"><div class="mono">${esc((L(D.company.short) || "M").slice(0, 1))}</div><h2 class="h2">${t("coming")}</h2><p>${esc(L(D.pages.women.empty))}</p><a class="btn btn-gold" target="_blank" rel="noopener" href="${esc(waHello())}">${I("wa")}${t("ask_wa")}</a></div>` : `<p class="empty-s">${t("no_items")}</p>`;
+      $("#shelfBox").innerHTML = list.length ? shelf(list) : st.g === "women" && !all.length ? `<div class="empty-s"><div class="mono">${esc((L(D.company.short) || "M").slice(0, 1))}</div><h2 class="h2">${t("coming")}</h2><p>${esc(L(D.pages.women.empty))}</p><a class="btn btn-gold" target="_blank" rel="noopener" href="${esc(waHello())}">${I("wa")}${t("ask_wa")}</a></div>` : `<p class="empty-s">${cur && !inCat(cur).length ? t("soon") : t("no_items")}</p>`;
+      const bk = $("#backC"); if (bk) bk.onclick = () => { location.hash = "#" + st.g; };
       motion();
+      if (jump) { const y = $("#shopTop").getBoundingClientRect().top + scrollY - 96; scrollTo({ top: y, behavior: "smooth" }); }
     };
-    $$("[data-f]").forEach((b) => (b.onclick = () => { filt = b.dataset.f; $$("[data-f]").forEach((x) => x.classList.toggle("on", x === b)); draw(); }));
+    $$("[data-g]").forEach((b) => (b.onclick = () => { st = { g: b.dataset.g, c: "" }; history.replaceState(null, "", "#" + st.g); draw(); }));
+    window.onhashchange = () => { if (!document.getElementById("catBox")) return; const p = parse(); if (p) { st = fixed ? { g: page, c: p.c } : p; draw(true); } };
+    const so = $("#saleOnly"); if (so) so.onchange = (e) => { saleOnly = e.target.checked; draw(); };
     $("#sort").value = sort; $("#sort").onchange = (e) => { sort = e.target.value; draw(); };
-    draw();
+    draw(!!parse());
     const m = /^#p-(.+)$/.exec(location.hash); if (m) setTimeout(() => openProduct(decodeURIComponent(m[1])), 350);
   }
 
@@ -653,8 +694,8 @@
   let lastFocus;
   function layer(html, kind) {
     closeLayer(true); lastFocus = document.activeElement;
-    const box = $("#layer"); box.innerHTML = `<div class="lay ${kind}"><div class="scrim" data-close></div>${html}</div>`;
-    document.body.classList.add("locked");
+    const box = $("#layer"); box.innerHTML = `<div class="lay${kind ? " lay-" + kind : ""}"><div class="scrim" data-close></div>${html}</div>`;
+    document.body.classList.add("locked"); document.documentElement.classList.add("locked");
     const el = box.firstElementChild;
     $$("[data-close]", el).forEach((b) => (b.onclick = () => closeLayer()));
     requestAnimationFrame(() => el.classList.add("in")); setTimeout(() => el.classList.add("in"), 60);
@@ -663,7 +704,7 @@
   }
   function closeLayer(now) {
     const el = $("#layer .lay"); if (!el) return;
-    document.body.classList.remove("locked");
+    document.body.classList.remove("locked"); document.documentElement.classList.remove("locked");
     if (now) { el.remove(); return; }
     el.classList.remove("in"); setTimeout(() => el.remove(), 400);
     lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true });

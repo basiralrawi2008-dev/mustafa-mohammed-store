@@ -24,6 +24,10 @@
     hero: ["الواجهة السينمائية", "Cinematic hero"], slides: ["صور الواجهة (تتبدل تلقائياً)", "Hero photos (rotate automatically)"], eyebrow: ["العنوان الصغير", "Small heading"], title: ["العنوان", "Title"], sub: ["النص", "Text"], cta1: ["الزر الأول", "First button"], cta2: ["الزر الثاني", "Second button"],
     hl_help: ["ضع الكلمة بين *نجمتين* لتظهر ذهبية مميّزة. سطر جديد = سطر جديد.", "Put a word between *asterisks* to make it gold. A new line stays a new line."],
     statement: ["الجملة الكبيرة", "Big statement"], figures: ["الأرقام", "Figures"], value: ["الرقم", "Value"], label: ["الوصف", "Label"], new_fig: ["رقم جديد", "New figure"],
+    categories: ["الفئات", "Categories"], cats_help: ["كل فئة تظهر كقسم بالمتجر، بقسم الرجال أو النساء. الزبون يضغط على الفئة فتطلع منتجاتها بس. بعد ما تضيف فئة، روح للمنتجات واختار لكل منتج فئته.", "Each category is a block in the store, in the men's or women's section. Visitors tap it to see only its products. After adding one, open each product and pick its category."],
+    category: ["الفئة", "Category"], no_cat: ["بدون فئة", "No category"], gender: ["القسم (رجالي / نسائي)", "Section (men / women)"], new_cat: ["فئة جديدة", "New category"], cover: ["صورة الغلاف", "Cover image"],
+    cat_count: ["منتج بهاي الفئة", "products in it"], cat_sub: ["وصف قصير", "Short description"], s_cats: ["تسوّق حسب الفئة", "Shop by category"], cats_home: ["قسم «تسوّق حسب الفئة» بالرئيسية", "“Shop by category” on the home page"],
+    btn_txt: ["نص الزر", "Button text"], move_to: ["نقل المحدد إلى فئة", "Move selected to category"], moved: ["انتقلت المنتجات", "Products moved"], cats_of: ["الفئات", "Categories"],
     hero_sl: ["الواجهة السينمائية (سلايدر)", "Cinematic hero (slider)"], hero_help: ["كل شريحة: صورة موديل بدون خلفية + خلفية + عنوان ونص وزرين. الشرائح تتبدل وحدها ويقدر الزبون يسحبها.", "Each slide: a cut-out model + background + title, text and two buttons. Slides change by themselves and can be swiped."],
     slide: ["شريحة", "Slide"], new_slide: ["شريحة جديدة", "New slide"], slide_fig: ["صورة الموديل بدون خلفية (PNG شفاف)", "Model cut-out (transparent PNG)"], slide_bg: ["صورة الخلفية", "Background image"],
     btn1: ["نص الزر الأول", "First button text"], btn2: ["نص الزر الثاني", "Second button text"], link1: ["رابط الزر الأول", "First button link"], link2: ["رابط الزر الثاني", "Second button link"],
@@ -111,7 +115,7 @@
   const src = (u) => (!u ? "" : /^(data:|https?:|blob:)/.test(u) ? u : (typeof ghPrev !== "undefined" && ghPrev[u]) || "../" + u);
   const ml0 = () => ({ ar: "", en: "", ckb: "" });
   const IC = {
-    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>', layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>', grid: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>', layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
     pages: '<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M3 7v14h12"/>', build: '<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/>', wa: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     type: '<path d="M4 7V5h16v2M9 19h6M12 5v14"/>', brush: '<path d="M14 4l6 6-9 9H5v-6z"/>', lang: '<path d="M4 5h9M8.5 3v2M6 5c0 5 4 8 7 9M11 5c-1 5-4 8-7 9"/><path d="M13 21l4-9 4 9M14.5 18h5"/>', save: '<path d="M5 3h12l4 4v14H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>',
     up: '<path d="M12 19V5M6 11l6-6 6 6"/>', down: '<path d="M12 5v14M6 13l6 6 6-6"/>', copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>', trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3"/>',
@@ -377,7 +381,7 @@
   }
 
   /* ---------------- shell ---------------- */
-  const NAV = [["g_main", [["dashboard", "home"], ["products", "box"], ["shop", "tag"]]], ["g_site", [["home", "layout"], ["motion", "spark"], ["pages", "pages"], ["company", "build"], ["orders", "wa"], ["log", "chart"], ["ui", "type"], ["look", "brush"]]], ["g_sys", [["translate", "lang"], ["backup", "save"], ["account", "user"]]]];
+  const NAV = [["g_main", [["dashboard", "home"], ["products", "box"], ["categories", "grid"], ["shop", "tag"]]], ["g_site", [["home", "layout"], ["motion", "spark"], ["pages", "pages"], ["company", "build"], ["orders", "wa"], ["log", "chart"], ["ui", "type"], ["look", "brush"]]], ["g_sys", [["translate", "lang"], ["backup", "save"], ["account", "user"]]]];
   function shell() {
     applyAL();
     $("#app").innerHTML = `<div class="shell"><aside class="side" id="side"><div class="s-brand"><img src="${esc(src(D.company.logo))}" alt=""><div>${esc(M.L(D.company.short))}<small>${T("panel")}</small></div></div>
@@ -417,17 +421,30 @@
   };
   V.dashboard.after = (root) => $$("[data-go]", root).forEach((a) => (a.onclick = (e) => { e.preventDefault(); $(`[data-v="${a.dataset.go}"]`).click(); if (a.dataset.go === "products") setTimeout(() => $("#newP") && $("#newP").click(), 50); }));
 
+  /* categories */
+  const catName = (c) => M.plain((c.name && (c.name.ar || c.name.en)) || "") || c.id;
+  const catsFor = (g) => (D.categories || []).filter((c) => c.gender === g);
+  V.categories = () => {
+    D.categories = D.categories || [];
+    D.categories.forEach((c) => { if (!c.id) c.id = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); c.name = c.name || ml0(); c.sub = c.sub || ml0(); });
+    const n = (c) => D.products.filter((p) => p.group === c.id && p.cat === c.gender).length;
+    return `<div class="note">${T("cats_help")}</div>${card(T("categories"), rep("categories", T("category"), (p, c) => `<div class="grid2">${fld(T("gender"), p + ".gender", { select: [["men", T("men")], ["women", T("women")]] })}<div class="row wrap">${sw(T("on"), p + ".on")}<span class="chip">${n(c)} ${T("cat_count")}</span><a class="btn sm" target="_blank" href="../shop.html#${esc(c.gender)}/${encodeURIComponent(c.id)}">${I("ext")}${T("open_p")}</a></div></div>
+      ${ml(T("name"), p + ".name")}${ml(T("cat_sub"), p + ".sub")}${imgOne(p + ".cover", { label: T("cover") })}`, null, T("new_cat")))}`;
+  };
+
   /* products */
   let pf = "all";
   const psel = new Set();
   let bulkPct = 10;
   V.products = () => {
-    const list = D.products.map((p, i) => ({ p, i })).filter(({ p }) => pf === "all" || p.cat === pf || (pf === "sale" && effPrice(p).was));
-    const cnt = (k) => (k === "all" ? D.products.length : k === "sale" ? D.products.filter((p) => effPrice(p).was).length : D.products.filter((p) => p.cat === k).length);
-    return `<div class="row between wrap"><div class="seg">${[["all", T("all")], ["men", T("men")], ["women", T("women")], ["sale", T("k_sale")]].map(([k, l]) => `<button data-pf="${k}" class="${pf === k ? "on" : ""}">${l} <small>${cnt(k)}</small></button>`).join("")}</div><button class="btn pri" id="newP">${I("plus")}${T("new_product")}</button></div>
+    const list = D.products.map((p, i) => ({ p, i })).filter(({ p }) => pf === "all" || p.cat === pf || (pf === "sale" && effPrice(p).was) || (pf.startsWith("c:") && p.group === pf.slice(2)));
+    const cnt = (k) => (k === "all" ? D.products.length : k === "sale" ? D.products.filter((p) => effPrice(p).was).length : k.startsWith("c:") ? D.products.filter((p) => p.group === k.slice(2)).length : D.products.filter((p) => p.cat === k).length);
+    const cOpts = (D.categories || []).map((c) => [c.id, `${catName(c)} · ${T(c.gender)}`]);
+    return `<div class="row between wrap"><div class="seg">${[["all", T("all")], ["men", T("men")], ["women", T("women")], ["sale", T("k_sale")], ...(D.categories || []).map((c) => ["c:" + c.id, catName(c)])].map(([k, l]) => `<button data-pf="${k}" class="${pf === k ? "on" : ""}">${l} <small>${cnt(k)}</small></button>`).join("")}</div><button class="btn pri" id="newP">${I("plus")}${T("new_product")}</button></div>
       <section class="card bulk"><div class="row wrap"><b>${I("tag")} ${T("bulk")}</b><span class="muted" id="selN">${psel.size ? psel.size + " " + T("selected") : ""}</span></div><p class="muted">${T("bulk_h")}</p>
         <div class="row wrap"><label class="sel-all"><input type="checkbox" id="selAll"> ${T("sel_all")}</label><label class="pct"><input class="inp sm" type="number" id="bulkPct" min="1" max="90" value="${bulkPct}"><span>%</span></label>
-          <button class="btn sm pri" id="bApply">${T("apply_sale")}</button><button class="btn sm" id="bClear">${T("clear_sale")}</button><button class="btn sm" id="bHide">${T("hide_p")}</button><button class="btn sm" id="bShow">${T("show_p")}</button><button class="btn sm dan" id="bDel">${I("trash")}${T("del_sel")}</button></div></section>
+          <button class="btn sm pri" id="bApply">${T("apply_sale")}</button><button class="btn sm" id="bClear">${T("clear_sale")}</button><button class="btn sm" id="bHide">${T("hide_p")}</button><button class="btn sm" id="bShow">${T("show_p")}</button><button class="btn sm dan" id="bDel">${I("trash")}${T("del_sel")}</button></div>
+        ${cOpts.length ? `<div class="row wrap"><span class="muted">${T("move_to")}</span><select class="inp sm" id="bCat"><option value="">${T("no_cat")}</option>${cOpts.map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join("")}</select><button class="btn sm" id="bMove">${I("grid")}${T("move_to")}</button></div>` : ""}</section>
       <div class="plist">${list.map(({ p, i }) => `<div class="prow${p.on === false ? " off" : ""}"><input type="checkbox" class="pchk" data-psel="${esc(p.id)}" ${psel.has(p.id) ? "checked" : ""} aria-label="select"><img src="${esc(src((p.images || [])[0] || ""))}" alt="">
         <div class="pr-i"><b>${esc(M.plain(p.name.ar || p.name.en))}</b><small>${esc(p.name.en || "")} · ${esc(p.name.ckb || "")}</small>
           <div class="chips"><span class="chip">${T(p.cat)}</span><span class="chip price-c" data-pp="${i}">${priceTxt(p)}</span>${p.featured !== false ? `<span class="chip gold">${I("star")}360°</span>` : ""}${p.on === false ? `<span class="chip">${T("hidden")}</span>` : ""}${p.soldOut ? `<span class="chip red">${T("sold_out")}</span>` : ""}<span class="cdot" style="background:${esc(p.color || "#ccc")}"></span></div></div>
@@ -453,6 +470,7 @@
     $("#selAll", root).onchange = (e) => { shown().forEach((p) => (e.target.checked ? psel.add(p.id) : psel.delete(p.id))); render(); };
     $("#bApply", root).onclick = () => { const pct = Math.min(90, Math.max(1, +$("#bulkPct", root).value || 0)); bulkPct = pct; const ts = targets().filter((p) => +p.price > 0); ts.forEach((p) => (p.salePrice = r250(p.price * (1 - pct / 100)))); done(ts.length); };
     $("#bClear", root).onclick = () => { const ts = targets(); ts.forEach((p) => (p.salePrice = 0)); done(ts.length); };
+    const bm = $("#bMove", root); if (bm) bm.onclick = () => { const v = $("#bCat", root).value, c = (D.categories || []).find((x) => x.id === v), ts = targets(); ts.forEach((p) => { p.group = v; if (c) p.cat = c.gender; }); done(ts.length); };
     $("#bHide", root).onclick = () => { const ts = targets(); ts.forEach((p) => (p.hidePrice = true)); done(ts.length); };
     $("#bShow", root).onclick = () => { const ts = targets(); ts.forEach((p) => (p.hidePrice = false)); done(ts.length); };
     $("#bDel", root).onclick = async () => { if (!psel.size) { toast(T("bulk_h"), "err"); return; } if (!(await ask(`${T("confirm_del")} (${psel.size})`))) return; D.products = D.products.filter((p) => !psel.has(p.id)); psel.clear(); markDirty(); render(); };
@@ -468,7 +486,8 @@
           <div class="row wrap">${sw(T("on"), base + ".on")}${sw(T("featured"), base + ".featured")}</div>
           ${ml(T("name"), base + ".name")}
           ${ml(T("desc"), base + ".desc", { area: true, rows: 3 })}
-          <div class="pbox"><div class="grid3">${fld(T("cat"), base + ".cat", { select: [["men", T("men")], ["women", T("women")]] })}${fld(T("price"), base + ".price", { num: true, step: 250, min: 0 })}${fld(T("sale_price"), base + ".salePrice", { num: true, step: 250, min: 0 })}</div>
+          ${(() => { const cs = catsFor(p.cat); if (p.group && !cs.some((c) => c.id === p.group)) p.group = ""; return `<div class="grid2">${fld(T("gender"), base + ".cat", { select: [["men", T("men")], ["women", T("women")]] })}${fld(T("category"), base + ".group", { select: [["", T("no_cat")], ...cs.map((c) => [c.id, catName(c)])] })}</div>`; })()}
+          <div class="pbox"><div class="grid2">${fld(T("price"), base + ".price", { num: true, step: 250, min: 0 })}${fld(T("sale_price"), base + ".salePrice", { num: true, step: 250, min: 0 })}</div>
             <div class="row wrap">${sw(T("hide_price"), base + ".hidePrice")}${sw(T("sold_out"), base + ".soldOut")}</div><p class="pprev" id="pPrev">${prev()}</p></div>
           <div class="grid2">${fld(T("color"), base + ".color", { type: "color" })}${fld(T("sizes"), base + ".sizes", { list: true, ph: (p.cat === "women" ? D.shop.womenSizes : D.shop.sizes).join(", ") })}</div>
           ${ml(T("badge"), base + ".badge")}
@@ -504,7 +523,7 @@
   V.motion.after = (root) => { const r = $("[data-path='motion.storyLength']", root); if (r) r.addEventListener("input", () => ($("#slV", root).textContent = r.value)); };
 
   /* home page */
-  const SEC = ["statement", "story", "carousel", "rail", "shelf", "steps", "cta", "contact", "doors"];
+  const SEC = ["cats", "carousel", "rail", "statement", "story", "shelf", "steps", "cta", "contact", "doors"];
   let chSel = 1;
   V.home = () => {
     const H = "home", order = (D.home.order || SEC).filter((k) => SEC.includes(k)).concat(SEC.filter((k) => !(D.home.order || []).includes(k)));
@@ -513,9 +532,11 @@
     const hh = D.home.hero || (D.home.hero = { interval: 7, slides: [] });
     hh.slides = (hh.slides || []).map((x) => (typeof x === "string" ? Object.assign(M.clone(BLANK["home.hero.slides"]), { bg: x }) : x));
     D.home.rail = D.home.rail || { title: ml0(), sub: ml0(), marquee: ml0() };
+    D.home.cats = D.home.cats || { title: ml0(), sub: ml0(), btn: ml0() };
     const tones = [["1", T("tone_blue")], ["0.5", T("tone_mid")], ["0", T("tone_real")]];
     return `<div class="note">${T("tr_help")}</div>
       ${card(T("sec_order"), `<div class="ord">${order.map((k, i) => `<div class="ord-i"><span class="n">${i + 1}</span>${sw(T("s_" + k), `home.sections.${k}`)}<div class="row"><button type="button" class="ib" data-ord="${i}" data-d="-1" title="${T("up")}">${I("up")}</button><button type="button" class="ib" data-ord="${i}" data-d="1" title="${T("down")}">${I("down")}</button></div></div>`).join("")}</div>`)}
+      ${card(T("cats_home"), `${ml(T("title"), H + ".cats.title", { help: T("hl_help") })}${ml(T("sub"), H + ".cats.sub", { area: true })}${ml(T("btn_txt"), H + ".cats.btn")}<p class="muted">${T("cats_help")}</p>`)}
       ${card(T("hero_sl"), `<p class="muted">${T("hero_help")}</p>${fld(T("interval"), H + ".hero.interval", { num: true, min: 3, step: 1 })}
         ${rep(H + ".hero.slides", T("slide"), (p) => `<div class="grid2">${imgOne(p + ".image", { label: T("slide_fig"), png: true })}${imgOne(p + ".bg", { label: T("slide_bg") })}</div>
           ${ml(T("eyebrow"), p + ".eyebrow")}${ml(T("title"), p + ".title", { area: true, help: T("hl_help") })}${ml(T("text"), p + ".text", { area: true })}
@@ -536,6 +557,7 @@
   };
   const BLANK = {
     "home.figures": { value: "", label: ml0() },
+    categories: { id: "", gender: "men", on: true, cover: "", name: ml0(), sub: ml0() },
     "home.hero.slides": { image: "", bg: "", eyebrow: ml0(), title: ml0(), text: ml0(), btn: ml0(), link: "shop.html", btn2: ml0(), link2: "wa" },
     "home.story.chapters": { type: "zoom", x: 50, y: 40, zoom: 2, tone: 1, eyebrow: ml0(), title: ml0(), text: ml0(), spec: ml0() },
     "home.doors.items": { label: ml0(), color: "#1d3c8f", image: "", link: "shop.html" },

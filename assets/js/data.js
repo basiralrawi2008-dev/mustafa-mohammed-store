@@ -56,8 +56,13 @@ window.MM_DEFAULT = {
   },
 
   home: {
-    order: ["statement", "story", "carousel", "rail", "shelf", "steps", "cta", "contact", "doors"],
-    sections: { statement: true, story: true, carousel: true, rail: true, doors: false, shelf: true, steps: true, cta: true, contact: true },
+    order: ["cats", "carousel", "rail", "statement", "story", "shelf", "steps", "cta", "contact", "doors"],
+    cats: {
+      title: { ar: "تسوّق *حسب الفئة*", en: "Shop *by category*", ckb: "بازاڕ *بەپێی پۆل*" },
+      sub: { ar: "اختار القسم والفئة، وتوصل للمنتجات رأساً.", en: "Pick a section and a category and go straight to the pieces.", ckb: "بەش و پۆل هەڵبژێرە و ڕاستەوخۆ بگە بە بەرهەمەکان." },
+      btn: { ar: "اذهب إلى المتجر", en: "Go to the store", ckb: "بڕۆ بۆ فرۆشگا" }
+    },
+    sections: { cats: true, statement: true, story: true, carousel: true, rail: true, doors: false, shelf: true, steps: true, cta: true, contact: true },
     /* cinematic hero slider: each slide = background photo + cut-out model + its own texts and buttons */
     hero: {
       interval: 7,
@@ -161,10 +166,20 @@ window.MM_DEFAULT = {
     }
   },
 
+  /* store categories: each sits in the men or women section of the store */
+  categories: [
+    { id: "suits", gender: "men", on: true, cover: "assets/img/shop-navy.jpg",
+      name: { ar: "قوط ثلاث قطع", en: "Three-piece suits", ckb: "قاتی سێ پارچە" },
+      sub: { ar: "جاكيت وصدرية وبنطلون من نفس القماش", en: "Jacket, waistcoat and trousers in one fabric", ckb: "چاکێت و سوخمە و پانتۆڵ لە یەک قوماش" } },
+    { id: "dresses", gender: "women", on: true, cover: "",
+      name: { ar: "فساتين", en: "Dresses", ckb: "کراس" },
+      sub: { ar: "قريباً", en: "Coming soon", ckb: "بەم زووانە" } }
+  ],
+
   /* price: the normal price. salePrice: the price after discount (0 = no discount).
      price 0 or hidePrice = no price shown ("price on request"). soldOut = cannot be ordered. */
   products: [
-    { id: "navy", cat: "men", on: true, featured: true, price: 49000, salePrice: 0, hidePrice: false, soldOut: false, color: "#1f2a48",
+    { id: "navy", cat: "men", group: "suits", on: true, featured: true, price: 49000, salePrice: 0, hidePrice: false, soldOut: false, color: "#1f2a48",
       name: { ar: "بدلة كحلي ثلاث قطع", en: "Navy three-piece suit", ckb: "قاتی سێ پارچەی شینی تاریک" },
       desc: { ar: "اللون الكلاسيكي اللي يصلح لكل مناسبة: الدوام، العرس، والسهرة. جاكيت وصدرية وبنطلون من نفس القماش.", en: "The classic colour for every occasion: work, weddings and evenings. Jacket, waistcoat and trousers in one fabric.", ckb: "ڕەنگی کلاسیکی بۆ هەموو بۆنەیەک: کار، شایی و ئێوارە. چاکەت و جلێت و پانتۆڵ لە یەک قوماش." },
       badge: { ar: "الأكثر طلباً", en: "Best seller", ckb: "داواکراوترین" },
@@ -175,7 +190,7 @@ window.MM_DEFAULT = {
         fit: { ar: "قصّة مضبوطة على الجسم، القياسات من 42 إلى 60.", en: "A tailored fit, sizes 42 to 60.", ckb: "بڕینی ڕێک لەسەر جەستە، قەبارە ٤٢ تا ٦٠." },
         origin: { ar: "شركة مصطفى محمد للألبسة، العراق.", en: "Mustafa Mohammed Company, Iraq.", ckb: "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ، عێراق." }
       } },
-    { id: "black", cat: "men", on: true, featured: true, price: 49000, salePrice: 0, hidePrice: false, soldOut: false, color: "#141414",
+    { id: "black", cat: "men", group: "suits", on: true, featured: true, price: 49000, salePrice: 0, hidePrice: false, soldOut: false, color: "#141414",
       name: { ar: "بدلة سوداء ثلاث قطع", en: "Black three-piece suit", ckb: "قاتی سێ پارچەی ڕەش" },
       desc: { ar: "الأناقة الرسمية الكاملة، اختيار العرسان والمناسبات الكبيرة.", en: "Complete formal elegance, the choice for grooms and big occasions.", ckb: "شیکی فەرمی تەواو، هەڵبژاردەی زاوا و بۆنە گەورەکان." },
       badge: { ar: "", en: "", ckb: "" },
@@ -186,7 +201,7 @@ window.MM_DEFAULT = {
         fit: { ar: "قصّة مضبوطة على الجسم، القياسات من 42 إلى 60.", en: "A tailored fit, sizes 42 to 60.", ckb: "بڕینی ڕێک لەسەر جەستە، قەبارە ٤٢ تا ٦٠." },
         origin: { ar: "شركة مصطفى محمد للألبسة، العراق.", en: "Mustafa Mohammed Company, Iraq.", ckb: "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ، عێراق." }
       } },
-    { id: "charcoal", cat: "men", on: true, featured: true, price: 49000, salePrice: 0, hidePrice: false, soldOut: false, color: "#3b3d42",
+    { id: "charcoal", cat: "men", group: "suits", on: true, featured: true, price: 49000, salePrice: 0, hidePrice: false, soldOut: false, color: "#3b3d42",
       name: { ar: "بدلة فحمي ثلاث قطع", en: "Charcoal three-piece suit", ckb: "قاتی سێ پارچەی خۆڵەمێشی تاریک" },
       desc: { ar: "رمادي غامق راقي، أهدأ من الأسود وأفخم للدوام اليومي.", en: "A refined dark grey, softer than black and smarter for everyday work.", ckb: "خۆڵەمێشییەکی تاریکی ڕێکوپێک، نەرمتر لە ڕەش و شیکتر بۆ کاری ڕۆژانە." },
       badge: { ar: "", en: "", ckb: "" },
@@ -197,7 +212,7 @@ window.MM_DEFAULT = {
         fit: { ar: "قصّة مضبوطة على الجسم، القياسات من 42 إلى 60.", en: "A tailored fit, sizes 42 to 60.", ckb: "بڕینی ڕێک لەسەر جەستە، قەبارە ٤٢ تا ٦٠." },
         origin: { ar: "شركة مصطفى محمد للألبسة، العراق.", en: "Mustafa Mohammed Company, Iraq.", ckb: "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ، عێراق." }
       } },
-    { id: "royal", cat: "men", on: true, featured: true, price: 49000, salePrice: 0, hidePrice: false, soldOut: false, color: "#1f3fb0",
+    { id: "royal", cat: "men", group: "suits", on: true, featured: true, price: 49000, salePrice: 0, hidePrice: false, soldOut: false, color: "#1f3fb0",
       name: { ar: "بدلة أزرق ملكي ثلاث قطع", en: "Royal blue three-piece suit", ckb: "قاتی سێ پارچەی شینی شاهانە" },
       desc: { ar: "لون جريء ولافت للي يحب يتميز بالحفلات والأعراس.", en: "A bold, eye-catching colour for those who like to stand out at parties and weddings.", ckb: "ڕەنگێکی بوێر و سەرنجڕاکێش بۆ ئەوانەی حەز دەکەن لە ئاهەنگ و شاییەکان جیاواز بن." },
       badge: { ar: "جديد", en: "New", ckb: "نوێ" },
@@ -208,7 +223,7 @@ window.MM_DEFAULT = {
         fit: { ar: "قصّة مضبوطة على الجسم، القياسات من 42 إلى 60.", en: "A tailored fit, sizes 42 to 60.", ckb: "بڕینی ڕێک لەسەر جەستە، قەبارە ٤٢ تا ٦٠." },
         origin: { ar: "شركة مصطفى محمد للألبسة، العراق.", en: "Mustafa Mohammed Company, Iraq.", ckb: "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ، عێراق." }
       } },
-    { id: "beige", cat: "men", on: true, featured: true, price: 49000, salePrice: 0, hidePrice: false, soldOut: false, color: "#d9c9ad",
+    { id: "beige", cat: "men", group: "suits", on: true, featured: true, price: 49000, salePrice: 0, hidePrice: false, soldOut: false, color: "#d9c9ad",
       name: { ar: "بدلة بيج ثلاث قطع", en: "Beige three-piece suit", ckb: "قاتی سێ پارچەی بێژ" },
       desc: { ar: "خفيفة ومشرقة، مثالية للمناسبات النهارية والصيف.", en: "Light and bright, ideal for daytime occasions and summer.", ckb: "سووک و گەش، گونجاو بۆ بۆنەکانی ڕۆژ و هاوین." },
       badge: { ar: "", en: "", ckb: "" },
@@ -219,7 +234,7 @@ window.MM_DEFAULT = {
         fit: { ar: "قصّة مضبوطة على الجسم، القياسات من 42 إلى 60.", en: "A tailored fit, sizes 42 to 60.", ckb: "بڕینی ڕێک لەسەر جەستە، قەبارە ٤٢ تا ٦٠." },
         origin: { ar: "شركة مصطفى محمد للألبسة، العراق.", en: "Mustafa Mohammed Company, Iraq.", ckb: "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ، عێراق." }
       } },
-    { id: "ivory", cat: "men", on: true, featured: true, price: 49000, salePrice: 0, hidePrice: false, soldOut: false, color: "#cfd0c8",
+    { id: "ivory", cat: "men", group: "suits", on: true, featured: true, price: 49000, salePrice: 0, hidePrice: false, soldOut: false, color: "#cfd0c8",
       name: { ar: "بدلة عاجي فاتح ثلاث قطع", en: "Light ivory three-piece suit", ckb: "قاتی سێ پارچەی عاجی کاڵ" },
       desc: { ar: "رمادي فاتح مائل للعاجي، إطلالة هادئة وفخمة للمناسبات الصيفية.", en: "A pale grey leaning to ivory, a calm and luxurious look for summer occasions.", ckb: "خۆڵەمێشییەکی کاڵ بەرەو عاجی، شێوەیەکی هێمن و نایاب بۆ بۆنەکانی هاوین." },
       badge: { ar: "", en: "", ckb: "" },
