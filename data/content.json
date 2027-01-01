@@ -122,9 +122,6 @@
   "heroAuto": true,
   "railSwing": true,
   "reveal": true,
-  "story": true,
-  "storyGrade": true,
-  "storyLength": 110,
   "ring": true,
   "ringSpin": true,
   "ringDrift": true,
@@ -133,15 +130,15 @@
   "spotlight": true,
   "slideOrder": true,
   "stack": true,
-  "statement": true
+  "statement": true,
+  "heroScroll": false
  },
  "home": {
   "order": [
+   "rack",
    "statement",
    "showroom",
    "shelf",
-   "rail",
-   "story",
    "steps",
    "cta",
    "contact"
@@ -150,12 +147,12 @@
    "statement": true,
    "showroom": true,
    "shelf": true,
-   "rail": true,
-   "story": true,
+   "rail": false,
    "steps": true,
    "cta": true,
    "contact": true,
-   "doors": false
+   "doors": false,
+   "rack": true
   },
   "hero": {
    "interval": 7,
@@ -294,240 +291,6 @@
     }
    }
   ],
-  "story": {
-   "image": "assets/img/story-navy.jpg",
-   "chapters": [
-    {
-     "type": "title",
-     "x": 50,
-     "y": 50,
-     "zoom": 1,
-     "tone": 1,
-     "eyebrow": {
-      "ar": "مصطفى محمد للألبسة",
-      "en": "Mustafa Mohammed Company",
-      "ckb": "مستەفا محەمەد"
-     },
-     "title": {
-      "ar": "حكاية\n*البدلة*",
-      "en": "The story\n*of the suit*",
-      "ckb": "چیرۆکی\n*قات*"
-     },
-     "text": {
-      "ar": "مرّر ببطء، وخلّينا نفصّلها قطعة قطعة.",
-      "en": "Scroll slowly and we'll take it apart, piece by piece.",
-      "ckb": "هێواش بڕۆ خوارەوە، پارچە پارچە دەیکەینەوە."
-     },
-     "spec": {
-      "ar": "",
-      "en": "",
-      "ckb": ""
-     }
-    },
-    {
-     "type": "zoom",
-     "x": 51,
-     "y": 27,
-     "zoom": 2.4,
-     "tone": 1,
-     "eyebrow": {
-      "ar": "01 · الأساس",
-      "en": "01 · The foundation",
-      "ckb": "٠١ · بنەڕەت"
-     },
-     "title": {
-      "ar": "ياقة وربطة\n*بثبات*",
-      "en": "Collar and tie,\n*held firm*",
-      "ckb": "یەخە و بۆینباخ\n*بە جێگیری*"
-     },
-     "text": {
-      "ar": "قميص أبيض نظيف وربطة بنقشة هادئة، الأساس اللي تنبني عليه الإطلالة كلها.",
-      "en": "A crisp white shirt and a quietly patterned tie, the base the whole look is built on.",
-      "ckb": "کراسێکی سپی پاک و بۆینباخێکی نەخشی هێمن، بنەڕەتی هەموو شێوەکە."
-     },
-     "spec": {
-      "ar": "قميص · ربطة",
-      "en": "Shirt · Tie",
-      "ckb": "کراس · بۆینباخ"
-     }
-    },
-    {
-     "type": "zoom",
-     "x": 53,
-     "y": 40,
-     "zoom": 2.1,
-     "tone": 1,
-     "eyebrow": {
-      "ar": "02 · الصدرية",
-      "en": "02 · The waistcoat",
-      "ckb": "٠٢ · جلێت"
-     },
-     "title": {
-      "ar": "هيكل\n*محكم*",
-      "en": "Structure,\n*held close*",
-      "ckb": "پێکهاتەیەکی\n*توند*"
-     },
-     "text": {
-      "ar": "صدرية من نفس القماش بخمسة أزرار، ترسم الخصر وتعطي البدلة هيبتها.",
-      "en": "A matching five-button waistcoat that shapes the waist and gives the suit its presence.",
-      "ckb": "جلێتێکی پێنج دوگمە لە هەمان قوماش، کەمەر دیاری دەکات و شکۆ دەداتە قاتەکە."
-     },
-     "spec": {
-      "ar": "خمسة أزرار · نفس القماش",
-      "en": "Five buttons · Same cloth",
-      "ckb": "پێنج دوگمە · هەمان قوماش"
-     }
-    },
-    {
-     "type": "zoom",
-     "x": 57.5,
-     "y": 31,
-     "zoom": 2.8,
-     "tone": 1,
-     "eyebrow": {
-      "ar": "03 · اللمسة",
-      "en": "03 · The touch",
-      "ckb": "٠٣ · دەستلێدان"
-     },
-     "title": {
-      "ar": "منديل\n*الجيب*",
-      "en": "The pocket\n*square*",
-      "ckb": "دەسماڵی\n*گیرفان*"
-     },
-     "text": {
-      "ar": "تفصيل صغير يعرفه أصحاب الذوق، يكمّل الإطلالة الرسمية.",
-      "en": "A small detail people of taste recognise, completing the formal look.",
-      "ckb": "وردەکارییەکی بچووک کە خاوەن سەلیقە دەیناسن."
-     },
-     "spec": {
-      "ar": "",
-      "en": "",
-      "ckb": ""
-     }
-    },
-    {
-     "type": "zoom",
-     "x": 50,
-     "y": 44.5,
-     "zoom": 2.6,
-     "tone": 1,
-     "eyebrow": {
-      "ar": "04 · التفصيل",
-      "en": "04 · The detail",
-      "ckb": "٠٤ · وردەکاری"
-     },
-     "title": {
-      "ar": "الكمّ\n*والأزرار*",
-      "en": "Cuff and\n*buttons*",
-      "ckb": "قۆڵ و\n*دوگمە*"
-     },
-     "text": {
-      "ar": "طول كم مضبوط يبيّن طرف القميص، وأزرار متقنة على الجاكيت.",
-      "en": "A sleeve length that shows just enough shirt cuff, and neatly finished jacket buttons.",
-      "ckb": "درێژی قۆڵێکی ڕێک کە کەمێک لە کراسەکە دەردەخات، و دوگمەی ڕێکوپێک."
-     },
-     "spec": {
-      "ar": "",
-      "en": "",
-      "ckb": ""
-     }
-    },
-    {
-     "type": "zoom",
-     "x": 50,
-     "y": 53,
-     "zoom": 1.05,
-     "tone": 0,
-     "eyebrow": {
-      "ar": "05 · الرجل",
-      "en": "05 · The man",
-      "ckb": "٠٥ · پیاوەکە"
-     },
-     "title": {
-      "ar": "الإطلالة\n*الكاملة*",
-      "en": "The complete\n*silhouette*",
-      "ckb": "شێوەی\n*تەواو*"
-     },
-     "text": {
-      "ar": "جاكيت وصدرية وبنطلون بكسرة مستقيمة، كلها بـ 49 ألف دينار.",
-      "en": "Jacket, waistcoat and sharply pressed trousers, all for 49,000 IQD.",
-      "ckb": "چاکەت و جلێت و پانتۆڵی ئوتوکراو، هەمووی بە ٤٩ هەزار دینار."
-     },
-     "spec": {
-      "ar": "قياسات 42 إلى 60",
-      "en": "Sizes 42 to 60",
-      "ckb": "قەبارە ٤٢ تا ٦٠"
-     }
-    },
-    {
-     "type": "lineup",
-     "x": 50,
-     "y": 50,
-     "zoom": 1,
-     "tone": 0,
-     "eyebrow": {
-      "ar": "06 · الألوان",
-      "en": "06 · The colours",
-      "ckb": "٠٦ · ڕەنگەکان"
-     },
-     "title": {
-      "ar": "لغة\n*الألوان*",
-      "en": "A language\n*of colour*",
-      "ckb": "زمانی\n*ڕەنگەکان*"
-     },
-     "text": {
-      "ar": "نفس القصة بستة ألوان. اختار اللي يشبهك.",
-      "en": "The same cut in six colours. Choose the one that is you.",
-      "ckb": "هەمان بڕین بە شەش ڕەنگ. ئەوەی لە تۆ دەچێت هەڵبژێرە."
-     },
-     "spec": {
-      "ar": "",
-      "en": "",
-      "ckb": ""
-     }
-    },
-    {
-     "type": "end",
-     "x": 50,
-     "y": 50,
-     "zoom": 1.2,
-     "tone": 1,
-     "eyebrow": {
-      "ar": "شركة مصطفى محمد",
-      "en": "Mustafa Mohammed Company",
-      "ckb": "کۆمپانیای مستەفا محەمەد"
-     },
-     "title": {
-      "ar": "أناقة لمن\n*يعرف قيمتها*",
-      "en": "Tailoring\n*for the few*",
-      "ckb": "شیکی بۆ ئەوانەی\n*بەهاکەی دەزانن*"
-     },
-     "text": {
-      "ar": "",
-      "en": "",
-      "ckb": ""
-     },
-     "spec": {
-      "ar": "",
-      "en": "",
-      "ckb": ""
-     }
-    }
-   ]
-  },
-  "carousel": {
-   "speed": 14,
-   "title": {
-    "ar": "التشكيلة *بزاوية 360°*",
-    "en": "The collection *in 360°*",
-    "ckb": "کۆکراوەکە *بە ٣٦٠ پلە*"
-   },
-   "sub": {
-    "ar": "اسحب لتدوير المعرض، واضغط على البدلة لتشوفها تحت الضوء.",
-    "en": "Drag to turn the showroom, then tap a suit to see it under the light.",
-    "ckb": "ڕابکێشە بۆ سوڕاندن، پاشان کرتە لە قاتێک بکە."
-   }
-  },
   "rail": {
    "title": {
     "ar": "على *الراك*",
@@ -684,6 +447,31 @@
     "ar": "دوّر المعرض بإصبعك. البدلة اللي تجي قدام تصير تحت الضوء، واضغط عليها حتى تشوف تفاصيلها.",
     "en": "Turn the showroom with your finger. The suit that comes to the front steps under the light; tap it to see the details.",
     "ckb": "پێشانگاکە بە پەنجەت بسوڕێنە. ئەو قاتەی دێتە پێشەوە دەکەوێتە ژێر ڕووناکی؛ کرتەی لێ بکە بۆ بینینی وردەکارییەکان."
+   }
+  },
+  "heroScroll": {
+   "title": {
+    "ar": "بدلة تنخاط على *مقاسك* وتنلبس بثقة",
+    "en": "A suit cut to *your measure*, worn with confidence",
+    "ckb": "قاتێک بە *قەبارەی تۆ* دەدورێت و بە متمانەوە لەبەر دەکرێت"
+   },
+   "sub": {
+    "ar": "نزل لتحت وشوف التشكيلة",
+    "en": "Scroll down to see the collection",
+    "ckb": "بڕۆ خوارەوە و کۆمەڵەکە ببینە"
+   }
+  },
+  "rack": {
+   "length": 60,
+   "title": {
+    "ar": "الراك",
+    "en": "The rack",
+    "ckb": "ڕاکەکە"
+   },
+   "sub": {
+    "ar": "نزّل الصفحة والبدلات تمشي على الراك وحدة ورا الثانية. اضغط على أي بدلة حتى تشوفها كاملة.",
+    "en": "Scroll and the suits move along the rack one after another. Tap any suit to see it in full.",
+    "ckb": "پەڕەکە بخزێنە و قاتەکان یەک لە دوای یەک بەسەر ڕاکەکەدا دەڕۆن. کرتە لە هەر قاتێک بکە بۆ بینینی تەواوی."
    }
   }
  },

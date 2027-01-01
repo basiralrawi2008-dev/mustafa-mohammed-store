@@ -43,6 +43,9 @@
     color3d: ["لون البدلة بالـ3D", "Suit colour in 3D"], preview3d: ["معاينة مباشرة", "Live preview"], teaser_home: ["بطاقة «تشريح البدلة» بالرئيسية", "“Suit anatomy” card on the home page"],
     s_teaser: ["بطاقة تشريح البدلة", "Suit anatomy card"], shelf_n: ["عدد القطع بالرف", "Pieces on the shelf"], rail_pick: ["البدلات اللي على الراك", "Suits on the rail"], rail_help: ["فعّل البدلات اللي تريدها تنعلق على الراك. البدلة لازم يكون إلها «صورة مقصوصة» بصفحة المنتج.", "Tick the suits you want hanging on the rail. A suit needs a cut-out image in its product page."],
     pt_lapel: ["الياقة", "Lapel"], pt_pocket: ["جيب الصدر", "Breast pocket"], pt_buttons: ["الأزرار", "Buttons"], pt_vest: ["الصدرية", "Waistcoat"], pt_shirt: ["القميص والربطة", "Shirt and tie"], pt_shoulder: ["الكتف", "Shoulder"], pt_cuff: ["طرف الكم", "Cuff"], pt_flaps: ["الجيوب الجانبية", "Flap pockets"], pt_trousers: ["البنطلون", "Trousers"], pt_vent: ["الفتحة الخلفية", "Back vent"], pt_collar: ["الياقة الخلفية", "Back collar"],
+    rack: ["الراك (سكرول)", "The rack (scroll)"], s_rack: ["الراك (سكرول)", "The rack (scroll)"], rack_help: ["مع السكرول البدلات تمشي على الراك وحدة ورا الثانية، واللي بالنص تكبر تحت الضوء وتنزل بطاقتها. تظهر فيه المنتجات اللي إلها صورة مقصوصة ومفعّل لها «على الراك».", "As the visitor scrolls, the suits move along the rack one by one; the one in the middle grows under the light and its tag drops. It shows products that have a cut-out image and “on the rail” turned on."], rack_len: ["طول السكرول لكل بدلة (vh)", "Scroll length per suit (vh)"],
+    hs_card: ["حركة السكرول بأول الموقع", "Opening scroll motion"], hs_help: ["أول ما الزبون ينزل بالصفحة: الكاميرا تقرب على البدلة، الضوء يقوى، وتطلع هاي الجملة بالنص. تشغيلها وإطفاؤها من «الحركات».", "As the visitor starts scrolling: the camera pushes in on the suit, the light rises and this line appears. Turn it on or off under Animations."],
+    mo_heroScroll: ["حركة السكرول بأول الموقع", "Opening scroll motion"], mo_heroScroll_h: ["الواجهة تثبت وتقرب على البدلة مع السكرول", "The hero stays put and pushes in on the suit as you scroll"],
     legal: ["الصفحات القانونية", "Legal pages"], legal_help: ["الشروط والأحكام، الخصوصية، الاستبدال والتوصيل. تظهر روابطها أسفل كل صفحة وبنموذج الطلب. راجعها مع محامٍ قبل الاعتماد النهائي.", "Terms, privacy, exchanges and delivery. Their links appear at the bottom of every page and in the order form. Have a lawyer review them before relying on them."],
     l_updated: ["تاريخ آخر تحديث", "Last updated"], l_owner: ["اسم صاحب المتجر / الشركة", "Store / company name"], l_address: ["العنوان الرسمي", "Registered address"], l_doc: ["الصفحة", "Page"], l_sections: ["الفقرات", "Sections"], l_heading: ["عنوان الفقرة", "Section heading"], l_text: ["نص الفقرة (كل سطر يبدأ بـ - يصير نقطة)", "Section text (a line starting with - becomes a bullet)"], new_sec: ["فقرة جديدة", "New section"], intro_t: ["مقدمة قصيرة", "Short intro"],
     showroom: ["المعرض 360°", "360° showroom"], show_help: ["حلقة من صور البدلات الحقيقية تدور 360° تحت الضوء. تظهر فيها صورة أول صورة من كل منتج مفعّل له «يظهر بالمعرض 360°».", "A ring of real suit photos turning 360° under the light. It uses the first image of every product with “show in the 360° showroom” turned on."],
@@ -50,7 +53,7 @@
     hero_sl: ["الواجهة السينمائية (سلايدر)", "Cinematic hero (slider)"], hero_help: ["كل شريحة: صورة موديل بدون خلفية + خلفية + عنوان ونص وزرين. الشرائح تتبدل وحدها ويقدر الزبون يسحبها.", "Each slide: a cut-out model + background + title, text and two buttons. Slides change by themselves and can be swiped."],
     slide: ["شريحة", "Slide"], new_slide: ["شريحة جديدة", "New slide"], slide_fig: ["صورة الموديل بدون خلفية (PNG شفاف)", "Model cut-out (transparent PNG)"], slide_bg: ["صورة الخلفية", "Background image"],
     btn1: ["نص الزر الأول", "First button text"], btn2: ["نص الزر الثاني", "Second button text"], link1: ["رابط الزر الأول", "First button link"], link2: ["رابط الزر الثاني", "Second button link"],
-    link_wa_h: ["اكتب wa لفتح واتساب، أو shop.html أو men.html أو #story", "Type wa for WhatsApp, or shop.html, men.html, #story"], interval: ["مدة كل شريحة (ثواني)", "Seconds per slide"],
+    link_wa_h: ["اكتب wa لفتح واتساب، أو shop.html أو men.html أو #showroom", "Type wa for WhatsApp, or shop.html, men.html, #showroom"], interval: ["مدة كل شريحة (ثواني)", "Seconds per slide"],
     rail: ["الراك (علاقة البدلات)", "Clothes rail"], rail_help: ["تظهر هنا كل البدلات اللي إلها صورة بدون خلفية. الزبون يختار بدلة فتطلع قدام مع تاغ السعر، ويسحب التاغ حتى تنزل بطاقة التفاصيل.", "Every suit with a cut-out image hangs here. Tap one and it comes forward with its price tag; tap the tag to drop the details card."],
     marquee: ["الشريط المتحرك فوق", "Moving strip on top"], speed360: ["ثواني اللفة الكاملة", "Seconds per full turn"],
     cut_img: ["صورة البدلة بدون خلفية (للراك و360)", "Cut-out suit (rail & 360°)"], back_img: ["صورة الظهر بدون خلفية (اختياري)", "Back view cut-out (optional)"], back_h: ["إذا ما حطيت صورة ظهر، يطلع ظل ذهبي للبدلة من ورا.", "Without a back photo, a golden silhouette shows from behind."],
@@ -599,17 +602,17 @@
   };
 
   /* animations */
-  const MO_G = [["m_hero", ["heroZoom", "heroBody", "heroText", "heroAuto"]], ["m_general", ["intro", "reveal", "statement"]], ["m_story", ["story", "storyGrade"]], ["m_ring", ["ring", "ringSpin"]], ["m_rail", ["railSwing"]], ["m_shop", ["shelfGlow", "spotlight", "slideOrder"]], ["m_steps", ["stack"]], ["m_doors", ["doors"]]];
-  V.motion = () => MO_G.map(([g, ks]) => card(T(g), `<div class="mo-grid">${ks.map((k) => swh(T("mo_" + k), T("mo_" + k + "_h"), "motion." + k)).join("")}</div>${g === "m_story" ? `<label class="fld range"><span>${T("mo_storyLength")} · <b id="slV">${+D.motion.storyLength || 110}</b></span><input type="range" min="60" max="200" step="10" data-num="1" data-path="motion.storyLength" value="${+D.motion.storyLength || 110}"><small>${T("mo_storyLength_h")}</small></label>` : ""}`)).join("");
+  const MO_G = [["m_hero", ["heroZoom", "heroBody", "heroText", "heroAuto"]], ["m_general", ["intro", "reveal", "statement"]], ["m_ring", ["ring", "ringSpin"]], ["m_rail", ["railSwing"]], ["m_shop", ["shelfGlow", "spotlight", "slideOrder"]], ["m_steps", ["stack"]], ["m_doors", ["doors"]]];
+  V.motion = () => MO_G.map(([g, ks]) => card(T(g), `<div class="mo-grid">${ks.map((k) => swh(T("mo_" + k), T("mo_" + k + "_h"), "motion." + k)).join("")}</div>${false ? `<label class="fld range"><span>${T("mo_storyLength")} · <b id="slV">${+D.motion.storyLength || 110}</b></span><input type="range" min="60" max="200" step="10" data-num="1" data-path="motion.storyLength" value="${+D.motion.storyLength || 110}"><small>${T("mo_storyLength_h")}</small></label>` : ""}`)).join("");
   V.motion.after = (root) => { const r = $("[data-path='motion.storyLength']", root); if (r) r.addEventListener("input", () => ($("#slV", root).textContent = r.value)); };
 
   /* home page */
-  const SEC = ["statement", "showroom", "shelf", "rail", "story", "steps", "cta", "contact", "doors"];
+  const SEC = ["rack", "statement", "showroom", "shelf", "rail", "steps", "cta", "contact", "doors"];
   let chSel = 1;
   V.home = () => {
     const H = "home", order = (D.home.order || SEC).filter((k) => SEC.includes(k)).concat(SEC.filter((k) => !(D.home.order || []).includes(k)));
     D.home.order = order;
-    const st = D.home.story || (D.home.story = { image: "", chapters: [] });
+    D.home.rack = D.home.rack || { length: 60, title: ml0(), sub: ml0() };
     const hh = D.home.hero || (D.home.hero = { interval: 7, slides: [] });
     hh.slides = (hh.slides || []).map((x) => (typeof x === "string" ? Object.assign(M.clone(BLANK["home.hero.slides"]), { bg: x }) : x));
     D.home.rail = D.home.rail || { title: ml0(), sub: ml0(), marquee: ml0() };
@@ -618,18 +621,13 @@
     return `<div class="note">${T("tr_help")}</div>
       ${card(T("sec_order"), `<div class="ord">${order.map((k, i) => `<div class="ord-i"><span class="n">${i + 1}</span>${sw(T("s_" + k), `home.sections.${k}`)}<div class="row"><button type="button" class="ib" data-ord="${i}" data-d="-1" title="${T("up")}">${I("up")}</button><button type="button" class="ib" data-ord="${i}" data-d="1" title="${T("down")}">${I("down")}</button></div></div>`).join("")}</div>`)}
       ${card(T("showroom"), `<p class="muted">${T("show_help")}</p>${ml(T("title"), H + ".showroom.title", { help: T("hl_help") })}${ml(T("sub"), H + ".showroom.sub", { area: true })}<div class="grid2">${fld(T("ring_speed"), H + ".showroom.speed", { num: true, min: 8 })}${fld(T("shelf_n"), H + ".shelf.count", { num: true, min: 1 })}</div>`)}
+      ${card(T("rack"), `<p class="muted">${T("rack_help")}</p>${ml(T("title"), H + ".rack.title", { help: T("hl_help") })}${ml(T("sub"), H + ".rack.sub", { area: true })}${fld(T("rack_len"), H + ".rack.length", { num: true, min: 35, step: 5 })}`)}
       ${card(T("hero_sl"), `<p class="muted">${T("hero_help")}</p>${fld(T("interval"), H + ".hero.interval", { num: true, min: 3, step: 1 })}
         ${rep(H + ".hero.slides", T("slide"), (p) => `<div class="grid2">${imgOne(p + ".image", { label: T("slide_fig"), png: true })}${imgOne(p + ".bg", { label: T("slide_bg") })}</div>
           ${ml(T("eyebrow"), p + ".eyebrow")}${ml(T("title"), p + ".title", { area: true, help: T("hl_help") })}${ml(T("text"), p + ".text", { area: true })}
           <div class="grid2">${ml(T("btn1"), p + ".btn")}${fld(T("link1"), p + ".link", { dir: "ltr", help: T("link_wa_h") })}</div>
           <div class="grid2">${ml(T("btn2"), p + ".btn2")}${fld(T("link2"), p + ".link2", { dir: "ltr", help: T("link_wa_h") })}</div>`, null, T("new_slide"))}`)}
       ${card(T("statement"), `${ml(T("statement"), H + ".statement", { area: true, help: T("hl_help") })}${rep(H + ".figures", T("figures"), (p) => `<div class="grid-f">${fld(T("value"), p + ".value", { dir: "ltr" })}${ml(T("label"), p + ".label")}</div>`, null, T("new_fig"))}`)}
-      ${card(T("story"), `${imgOne(H + ".story.image")}<p class="muted">${T("story_h")}</p>
-        <div class="anat-ed" id="stEd"><img src="${esc(src(st.image))}" alt="">${st.chapters.map((c, i) => c.type === "zoom" ? `<button type="button" class="ap${i === chSel ? " on" : ""}" data-ch="${i}" style="left:${+c.x}%;top:${+c.y}%">${i + 1}</button>` : "").join("")}${st.chapters[chSel] && st.chapters[chSel].type === "zoom" ? `<i class="zf" style="left:${+st.chapters[chSel].x}%;top:${+st.chapters[chSel].y}%;width:${100 / Math.max(1, +st.chapters[chSel].zoom || 1)}%;height:${100 / Math.max(1, +st.chapters[chSel].zoom || 1)}%"></i>` : ""}</div>
-        ${rep(H + ".story.chapters", T("chapter"), (p, c, i) => `<div class="grid3">${fld(T("ch_type"), p + ".type", { select: [["title", T("t_title")], ["zoom", T("t_zoom")], ["lineup", T("t_lineup")], ["end", T("t_end")]] })}${fld(T("tone"), p + ".tone", { select: tones })}${c.type === "zoom" ? fld(T("zoom"), p + ".zoom", { num: true, step: 0.1, min: 1 }) : "<div></div>"}</div>
-          ${c.type === "zoom" ? `<div class="row wrap"><div class="grid2 sm">${fld("X %", p + ".x", { num: true, step: 0.5 })}${fld("Y %", p + ".y", { num: true, step: 0.5 })}</div><button type="button" class="btn sm${i === chSel ? " pri" : ""}" data-chsel="${i}">${I("pin")}${T("place")} ${i + 1}</button></div>` : ""}
-          ${ml(T("eyebrow"), p + ".eyebrow")}${ml(T("title"), p + ".title", { area: true, help: T("hl_help") })}${c.type !== "lineup" ? ml(T("text"), p + ".text", { area: true }) : ""}${c.type === "zoom" ? ml(T("spec"), p + ".spec") : ""}`, null, T("new_ch"))}`)}
-      ${card(T("carousel"), `<p class="muted">${T("car_help")}</p>${ml(T("title"), H + ".carousel.title", { help: T("hl_help") })}${ml(T("sub"), H + ".carousel.sub", { area: true })}${fld(T("speed360"), H + ".carousel.speed", { num: true, min: 4, step: 1 })}`)}
       ${card(T("rail"), `<p class="muted">${T("rail_help")}</p>${ml(T("marquee"), H + ".rail.marquee")}${ml(T("title"), H + ".rail.title", { help: T("hl_help") })}${ml(T("sub"), H + ".rail.sub", { area: true })}`)}
       ${card(T("doors"), `${ml(T("title"), H + ".doors.title", { help: T("hl_help") })}${ml(T("sub"), H + ".doors.sub")}${rep(H + ".doors.items", T("door"), (p) => `${ml(T("label"), p + ".label")}<div class="grid2">${fld(T("door_color"), p + ".color", { type: "color" })}${fld(T("link"), p + ".link", { dir: "ltr", help: T("link_h") })}</div>${imgOne(p + ".image", { label: T("door_img") })}`, null, T("new_door"))}`)}
       ${card(T("shelf"), `${ml(T("title"), H + ".shelf.title", { help: T("hl_help") })}${ml(T("sub"), H + ".shelf.sub")}`)}
@@ -640,22 +638,12 @@
     "home.figures": { value: "", label: ml0() },
     categories: { id: "", gender: "men", on: true, cover: "", name: ml0(), sub: ml0() },
     "home.hero.slides": { image: "", bg: "", eyebrow: ml0(), title: ml0(), text: ml0(), btn: ml0(), link: "shop.html", btn2: ml0(), link2: "wa" },
-    "home.story.chapters": { type: "zoom", x: 50, y: 40, zoom: 2, tone: 1, eyebrow: ml0(), title: ml0(), text: ml0(), spec: ml0() },
     "home.doors.items": { label: ml0(), color: "#1d3c8f", image: "", link: "shop.html" },
     "home.steps.items": { image: "", title: ml0(), text: ml0() }, "translate.glossary": { ar: "", en: "", ckb: "" }
   };
   V.home.after = (root) => {
     $$("[data-ord]", root).forEach((b) => (b.onclick = () => { const a = D.home.order, i = +b.dataset.ord, j = i + +b.dataset.d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; markDirty(); render(); }));
-    $$("[data-path$='.type'], [data-path$='.zoom'], [data-path$='.x'], [data-path$='.y']", root).forEach((el) => { if (/story\.chapters/.test(el.dataset.path)) el.addEventListener("change", () => render()); });
-    const ed = $("#stEd", root);
-    if (ed) ed.onclick = (e) => {
-      const dot = e.target.closest("[data-ch]"); if (dot) { chSel = +dot.dataset.ch; render(); return; }
-      const c = D.home.story.chapters[chSel]; if (!c || c.type !== "zoom") return;
-      const r = ed.getBoundingClientRect();
-      c.x = Math.round(((e.clientX - r.left) / r.width) * 200) / 2; c.y = Math.round(((e.clientY - r.top) / r.height) * 200) / 2;
-      markDirty(); render();
-    };
-    $$("[data-chsel]", root).forEach((b) => (b.onclick = () => { chSel = +b.dataset.chsel; render(); setTimeout(() => $("#stEd") && $("#stEd").scrollIntoView({ behavior: "smooth", block: "center" }), 30); }));
+
   };
 
   V.pages = () => ["men", "women"].map((k) => card(T(k), `${sw(T("page_on"), `pages.${k}.on`)}${imgOne(`pages.${k}.banner`, { label: T("banner") })}${ml(T("title"), `pages.${k}.title`, { help: T("hl_help") })}${ml(T("sub"), `pages.${k}.sub`, { area: true })}${k === "women" || D.pages[k].empty ? ml(T("empty_t"), `pages.${k}.empty`, { area: true }) : ""}`)).join("");

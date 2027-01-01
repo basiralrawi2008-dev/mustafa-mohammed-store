@@ -1,5 +1,5 @@
 /* Site v3 (midnight theme).
-   Home: intro, cinematic hero with rotating word, statement, scroll story "anatomy of a suit", 3D 360° showroom,
+   Home: intro, cinematic hero with rotating word, statement, scroll-driven hero, 360° showroom of real photos,
    arched doors, lit shelf, stacked order steps, call to action, contact.
    Store / men / women: lit shelf with filters. Product: spotlight stage with slide-to-order. Bag → one WhatsApp message.
    Every animation can be switched off from the panel (D.motion). */
@@ -60,11 +60,11 @@
     const want = on("intro") && (D.look.intro !== false);
     if (!want || page !== "home" || M.store.sget("mm.intro")) { el.remove(); return; }
     M.store.sset("mm.intro", "1");
-    el.innerHTML = `<div class="intro-c"><svg class="intro-suit" viewBox="0 0 120 140" aria-hidden="true"><path class="j" d="M48 22 Q34 27 20 38 L15 132 L105 132 L100 38 Q86 27 72 22"/><path class="l" d="M48 22 L43 47 L58 76 M72 22 L77 47 L62 76"/><path class="c" d="M50 22 L60 37 L70 22"/><path class="t" d="M57 39 L63 39 L61.5 45 L64.5 80 L60 86 L55.5 80 L58.5 45 Z"/><path class="p" d="M80 62 L92 62 M82 62 L85 57 L88 62"/><circle class="b" cx="60" cy="96" r="1.8"/><circle class="b" cx="60" cy="110" r="1.8"/></svg>
-      <div class="intro-name">${esc(L(D.company.short))}</div><div class="intro-sub">${esc(L(D.look.introText))}</div></div>`;
+    el.classList.add("in2");
+    el.innerHTML = `<div class="in2-p t"></div><div class="in2-p b"></div><div class="in2-c"><div class="in2-name">${esc(L(D.company.short))}</div><div class="in2-tape" aria-hidden="true"><i class="in2-tk"></i><span class="in2-n">0</span><span class="in2-n e">150</span></div>${L(D.look.introText) ? `<div class="in2-sub">${esc(L(D.look.introText))}</div>` : ""}</div>`;
     document.body.classList.add("intro-on");
     const done = () => { el.classList.add("out"); document.body.classList.remove("intro-on"); setTimeout(() => el.remove(), 1000); };
-    setTimeout(done, 2400); el.onclick = done;
+    setTimeout(done, 2300); el.onclick = done;
   }
 
   /* ================= price + small parts ================= */
@@ -91,13 +91,13 @@
   function home() {
     const H = D.home, S = H.sections || {};
     let h = hero(H);
-    const order = (H.order && H.order.length ? H.order : ["statement", "showroom", "shelf", "rail", "story", "steps", "cta", "contact"]);
+    const order = (H.order && H.order.length ? H.order : ["rack", "statement", "showroom", "shelf", "steps", "cta", "contact"]);
     const B = {
       statement: () => `<section class="statement wrap" id="statement"><p class="st-words ${on("statement") ? "" : "lit-all"}">${words(L(H.statement))}</p>
         <div class="figs">${H.figures.map((f, i) => `<div class="fig rv" style="--d:${i * 80}ms"><b>${esc(f.value)}</b><span>${esc(L(f.label))}</span></div>`).join("")}</div></section>`,
-      story: () => story(H.story),
       cats: () => catsHome(H.cats || {}),
       showroom: () => { const it = in360(); return it.length > 2 ? showroom(H.showroom || {}, it) : ""; },
+      rack: () => { const it = rackItems(); return it.length > 1 ? rack(H.rack || {}, it) : ""; },
       rail: () => { const it = visible().filter((p) => p.cut && p.rail !== false); return it.length ? rail(H.rail || {}, it) : ""; },
       doors: () => doors(H.doors),
       shelf: () => { const list = visible().filter((p) => p.featured !== false).slice(0, Number(H.shelf.count) || 4); return list.length ? `<section class="shelf-s" id="shelf">${secHead(H.shelf.title, H.shelf.sub, t("store"))}<div class="wrap">${shelf(list)}</div><div class="center rv"><a class="btn btn-line" href="shop.html">${t("view_all")}${I("arrow", "flip")}</a></div></section>` : ""; },
@@ -108,7 +108,7 @@
     order.forEach((k) => { if (S[k] !== false && B[k]) h += B[k](); });
     $("#main").innerHTML = h;
     heroRun(); statementRun();
-    if ($("#story")) storyRun(H.story);
+    if ($("#rackStage")) rackRun(rackItems());
     if ($("#ringStage")) ringRun(in360());
     if ($("#railBox")) railRun(visible().filter((p) => p.cut && p.rail !== false));
     doorsRun(); stackRun();
@@ -128,7 +128,8 @@
   }
   function hero(H) {
     const S = heroSlides(H); if (!S.length) return "";
-    return `<section class="hero cine" id="hero" aria-roledescription="carousel">
+    const HS = H.heroScroll || {}, pin = on("heroScroll");
+    return `<div class="hero-pin${pin ? " on" : ""}" id="heroPin"><section class="hero cine" id="hero" aria-roledescription="carousel">
       ${S.map((s, i) => `<div class="cs${i ? "" : " on"}" data-i="${i}" aria-hidden="${i ? "true" : "false"}">
         <div class="cs-bg" style="background-image:url('${esc(M.src(s.bg || s.image))}')"></div>
         ${s.image ? `<div class="cs-fig"><div class="cs-figin"><img src="${esc(M.src(s.image))}" alt="" draggable="false"><i class="cs-sheen" style="-webkit-mask-image:url('${esc(M.src(s.image))}');mask-image:url('${esc(M.src(s.image))}')"></i></div><i class="cs-floor"></i></div>` : ""}
@@ -145,7 +146,9 @@
         ${S.length > 1 ? `<div class="cs-bars">${S.map((_, i) => `<button class="${i ? "" : "on"}" data-go="${i}" aria-label="${i + 1}"><i></i></button>`).join("")}</div>
         <div class="cs-arrows"><button id="csPrev" aria-label="${t("prev")}">${I("left", "flip-rtl")}</button><button id="csNext" aria-label="${t("next")}">${I("right", "flip-rtl")}</button></div>` : ""}
         <div class="scroll-cue"><span>${t("scroll")}</span><i></i></div>
-      </div></section>`;
+      </div>
+      ${pin && L(HS.title) ? `<div class="hs-out" aria-hidden="true"><i class="hs-lamp"></i><p class="hs-t">${wordSplit(L(HS.title))}</p>${L(HS.sub) ? `<p class="hs-s">${esc(L(HS.sub))}</p>` : ""}</div>` : ""}
+    </section></div>`;
   }
   function heroRun() {
     const root = $("#hero"); if (!root) return;
@@ -189,7 +192,7 @@
         .to(P.words, { yPercent: -110, opacity: 0, duration: 0.45, stagger: 0.03, ease: "power3.in" }, 0)
         .to(P.fig || {}, { opacity: 0, x: 60 * dir, duration: 0.6, ease: "power2.in" }, 0.05);
     }
-    const sched = () => { clearTimeout(timer); if (autoOn && n > 1) timer = setTimeout(() => { if (!document.body.contains(root)) return; if (document.hidden) return sched(); go(cur + 1); }, secs * 1000); };
+    const sched = () => { clearTimeout(timer); if (autoOn && n > 1) timer = setTimeout(() => { if (!document.body.contains(root)) return; if (document.hidden || window.__heroHold) return sched(); go(cur + 1); }, secs * 1000); };
     bars.forEach((b) => (b.onclick = () => go(+b.dataset.go)));
     const nx = $("#csNext", root), pv = $("#csPrev", root); if (nx) nx.onclick = () => go(cur + 1); if (pv) pv.onclick = () => go(cur - 1);
     let sx = null; root.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") sx = e.clientX; });
@@ -199,6 +202,25 @@
     if (matchMedia("(hover: hover)").matches) root.addEventListener("mousemove", mm);
     window.__heroKill = () => { clearTimeout(timer); loops.forEach((l) => l.kill()); };
     enter(0); bar(0); sched();
+    heroScrollRun(root);
+  }
+  /* scroll-driven opening: 0 → 1 over the first screen and a bit of scrolling */
+  function heroScrollRun(root) {
+    const pin = $("#heroPin"); if (!pin || !pin.classList.contains("on")) return;
+    const words = $$(".hs-t .cw > span", root), sm = (x) => x * x * (3 - 2 * x);
+    let raf = 0;
+    const up = () => {
+      raf = 0; if (!document.body.contains(pin)) return;
+      const total = pin.offsetHeight - innerHeight, p = clamp(-pin.getBoundingClientRect().top / Math.max(1, total), 0, 1);
+      const push = sm(clamp(p / 0.62, 0, 1)), text = sm(clamp(p / 0.3, 0, 1)), out = sm(clamp((p - 0.42) / 0.38, 0, 1));
+      root.style.setProperty("--hp", push.toFixed(4)); root.style.setProperty("--ht", text.toFixed(4)); root.style.setProperty("--ho", out.toFixed(4));
+      const lit = Math.round(clamp((p - 0.48) / 0.4, 0, 1) * words.length);
+      words.forEach((w, k) => w.classList.toggle("lit", k < lit));
+      window.__heroHold = p > 0.02;
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(up); };
+    removeEventListener("scroll", window.__hsAsk || ask); window.__hsAsk = ask;
+    addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); up();
   }
 
   function statementRun() {
@@ -213,67 +235,66 @@
     addEventListener("scroll", up, { passive: true }); up();
   }
 
-  /* ---------- scroll story: anatomy of a suit (pinned stage, camera moves over the photo) ---------- */
-  function story(S) {
-    const ch = S.chapters || []; if (!ch.length) return "";
-    const lineup = visible().filter((p) => (p.images || []).length).slice(0, 6);
-    const imgs = [...new Set([S.image, ...ch.map((c) => c.image).filter(Boolean)])];
-    if (!on("story")) {
-      return `<section class="story-static wrap" id="story">${secHead(ch[0].title, ch[0].text, L(ch[0].eyebrow))}<div class="ss-grid">${ch.filter((c) => c.type === "zoom").map((c, i) => `<figure class="ss-card rv" style="--d:${i * 70}ms"><div class="ss-img"><img src="${esc(M.src(c.image || S.image))}" alt="" loading="lazy" style="transform-origin:${+c.x}% ${+c.y}%;transform:scale(${Math.min(+c.zoom || 1, 3)})"></div><figcaption><span class="eyebrow">${esc(L(c.eyebrow))}</span><h3>${hl(L(c.title))}</h3><p>${esc(L(c.text))}</p></figcaption></figure>`).join("")}</div></section>`;
-    }
-    const len = clamp(Number(MO.storyLength) || 110, 70, 200);
-    return `<section class="story" id="story" style="height:${ch.length * len}vh">
-      <div class="st-pin">
-        <div class="st-bg" style="background-image:url('${esc(M.src(S.image))}')"></div>
-        <div class="st-cam" id="stCam">${imgs.map((u, i) => `<img src="${esc(M.src(u))}" data-img="${esc(u)}" class="${i ? "" : "on"}" alt="" draggable="false">`).join("")}</div>
-        <div class="st-grade" id="stGrade"></div><div class="st-beam"></div><div class="st-vig"></div><div class="st-grain"></div>
-        <div class="st-focus" id="stFocus"><i></i></div>
-        ${lineup.length ? `<div class="st-lineup" id="stLine">${lineup.map((p, i) => `<button class="sl-item" data-open="${esc(p.id)}" style="--i:${i};--n:${lineup.length}"><img src="${esc(M.src(p.images[0]))}" alt="" loading="lazy"><span>${esc(M.plain(L(p.name)))}</span></button>`).join("")}</div>` : ""}
-        <div class="st-texts">${ch.map((c, i) => `<div class="st-ch ${c.type === "title" || c.type === "end" ? "center" : c.type === "lineup" ? "center top" : i % 2 ? "end" : "start"} t-${esc(c.type)}" data-i="${i}">
-          <span class="st-eye">${esc(L(c.eyebrow))}</span><h2 class="st-title">${hl(L(c.title))}</h2>${L(c.text) ? `<p>${esc(L(c.text))}</p>` : ""}${L(c.spec) ? `<div class="st-spec">${esc(L(c.spec))}</div>` : ""}
-          ${c.type === "end" ? `<div class="row-btns"><a class="btn btn-gold" href="shop.html">${t("store")}${I("arrow", "flip")}</a><a class="btn btn-glass" target="_blank" rel="noopener" href="${esc(waHello())}">${I("wa")}${t("whatsapp")}</a></div>` : ""}</div>`).join("")}</div>
-        <div class="st-rail" aria-hidden="true"><b id="stN">01</b><span class="st-bar"><i id="stBar"></i></span><span>${String(ch.length).padStart(2, "0")}</span></div>
+  /* ================= scroll rack: suits slide along a rod as you scroll (reel DhYKknYAgDw) ================= */
+  const rackItems = () => visible().filter((p) => p.cut && p.rail !== false);
+  function rack(K, items) {
+    const per = clamp(Number(K.length) || 60, 35, 140);
+    return `<section class="rack-s" id="rack" style="height:calc(100svh + ${(items.length - 1) * per + 40}svh)">
+      <div class="rk-stage" id="rackStage">
+        <div class="rk-name" id="rkName" aria-hidden="true"></div>
+        <div class="wrap rk-head"><h2 class="h2">${hl(L(K.title))}</h2>${L(K.sub) ? `<p>${esc(L(K.sub))}</p>` : ""}</div>
+        <div class="rk-lamp" aria-hidden="true"><i></i></div><div class="rk-cone" aria-hidden="true"></div>
+        <div class="rk-rod" aria-hidden="true"><i></i></div>
+        <div class="rk-track">${items.map((p, i) => `<button class="rk-it" data-i="${i}" aria-label="${esc(M.plain(L(p.name)))}"><span class="rk-hook"></span><img src="${esc(M.src(p.cut))}" alt="" draggable="false" loading="${i < 3 ? "eager" : "lazy"}"><span class="rk-pt" aria-hidden="true"><i></i><b></b></span></button>`).join("")}</div>
+        <div class="rk-floor" aria-hidden="true"></div>
+        <aside class="rk-info" id="rkInfo" aria-live="polite"></aside>
+        <div class="rk-bar wrap"><span class="rk-n" id="rkN"></span><span class="rk-line"><i id="rkFill"></i></span><a class="btn btn-line sm" href="shop.html">${t("view_all")}</a></div>
       </div></section>`;
   }
-  function storyRun(S) {
-    const sec = $("#story"); if (!sec || !sec.classList.contains("story")) return;
-    const ch = S.chapters, n = ch.length, cam = $("#stCam"), grade = $("#stGrade"), focus = $("#stFocus"), line = $("#stLine");
-    const texts = $$(".st-ch", sec), imgs = $$("img", cam), gradeOn = on("storyGrade");
-    let last = -1, raf = 0;
-    const V = (c, k, d) => (c[k] === undefined || c[k] === "" ? d : Number(c[k]));
-    function paint() {
-      raf = 0;
-      const r = sec.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight);
-      const p = clamp(-r.top / span, 0, 1) * (n - 1);
-      const i = Math.min(n - 2, Math.floor(p)), f = p - i;
-      const g = clamp((f - 0.3) / 0.5, 0, 1), e = g * g * (3 - 2 * g); /* rest on each chapter, then glide */
-      const a = ch[i] || ch[0], b = ch[i + 1] || a, pe = i + e;
-      const x = lerp(V(a, "x", 50), V(b, "x", 50), e), y = lerp(V(a, "y", 50), V(b, "y", 50), e), z = lerp(V(a, "zoom", 1), V(b, "zoom", 1), e);
-      const tone = gradeOn ? lerp(V(a, "tone", 1), V(b, "tone", 1), e) : 0;
-      cam.style.transform = `translate(-50%,-50%) translate(${(-(x - 50) * z).toFixed(2)}%, ${(-(y - 50) * z).toFixed(2)}%) scale(${z.toFixed(3)})`;
-      cam.style.filter = `saturate(${(1 - tone * 0.9).toFixed(2)}) brightness(${(1 - tone * 0.5).toFixed(2)}) contrast(${(1 + tone * 0.25).toFixed(2)})`;
-      grade.style.opacity = (tone * 0.9).toFixed(2);
-      const act = Math.round(pe);
-      /* chapters of type lineup / end: their own layers */
-      const w = (j) => clamp(1 - Math.abs(pe - j) * 1.6, 0, 1);
-      const li = ch.findIndex((c) => c.type === "lineup"), en = ch.findIndex((c) => c.type === "end");
-      const lw = li >= 0 ? w(li) : 0, ew = en >= 0 ? w(en) : 0;
-      if (line) { line.style.opacity = lw.toFixed(2); line.style.setProperty("--k", (li >= 0 ? clamp(pe - li + 1, 0, 1.2) : 0).toFixed(3)); line.classList.toggle("live", lw > 0.5); }
-      cam.style.opacity = (1 - lw * 0.92).toFixed(2);
-      sec.style.setProperty("--end", ew.toFixed(2));
-      focus.classList.toggle("on", !!ch[act] && ch[act].type === "zoom" && V(ch[act], "zoom", 1) >= 1.5 && Math.abs(pe - act) < 0.18);
-      if (act !== last) {
-        last = act;
-        texts.forEach((el, k) => el.classList.toggle("on", k === act));
-        const want = ch[act].image || S.image; imgs.forEach((im) => im.classList.toggle("on", im.dataset.img === want));
-        $("#stN").textContent = String(act + 1).padStart(2, "0");
-      }
-      $("#stBar").style.transform = `scaleX(${(p / (n - 1)).toFixed(3)})`;
+  function rackRun(items) {
+    const stage = $("#rackStage"), sec = $("#rack"); if (!stage) return;
+    const els = $$(".rk-it", stage), n = items.length, rtl = document.documentElement.dir === "rtl";
+    const info = $("#rkInfo"), nameEl = $("#rkName"), sm = (x) => x * x * (3 - 2 * x);
+    els.forEach((el, i) => { const pr = M.price(items[i]); $(".rk-pt b", el).innerHTML = pr.show ? M.money(pr.now) : ""; el.onclick = () => openProduct(items[i].id); });
+    let cur = -1, last = 0, tilt = 0, raf = 0, prevF = 0;
+    function fill(i) {
+      const p = items[i], d = p.details || {};
+      const rows = [["material", "d_material"], ["care", "d_care"], ["fit", "d_fit"], ["origin", "d_origin"]].filter(([k]) => L(d[k]));
+      info.innerHTML = `<i class="rk-str"></i><div class="rk-card"><span class="rk-eye">${String(i + 1).padStart(2, "0")}</span><h3>${esc(M.plain(L(p.name)))}</h3>
+        ${rows.slice(0, 3).map(([k, w]) => `<div class="rk-row"><b>${t(w)}</b><p>${esc(L(d[k]))}</p></div>`).join("")}
+        <div class="rk-pr">${priceHtml(p, "big")}</div>
+        <div class="row-btns"><button class="btn btn-gold sm" data-open="${esc(p.id)}">${t("details")}</button>${p.soldOut ? "" : `<button class="btn btn-wa sm" data-wa="${esc(p.id)}">${I("wa")}${t("order_wa")}</button>`}</div></div>`;
+      nameEl.textContent = M.plain(L(p.name));
+      $("#rkN").textContent = String(i + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0");
     }
-    const req = () => { if (!raf) raf = requestAnimationFrame(paint); };
-    removeEventListener("scroll", window.__stoS || req); window.__stoS = req;
-    removeEventListener("resize", window.__stoR || req); window.__stoR = req;
-    addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); paint();
+    function frame(now) {
+      raf = 0; if (!document.body.contains(stage)) return;
+      const total = sec.offsetHeight - innerHeight, p = clamp(-sec.getBoundingClientRect().top / Math.max(1, total), 0, 1);
+      /* rest on each suit: the move happens in the middle of each step */
+      const x = p * (n - 1), k = Math.min(n - 2, Math.floor(x)), f = n < 2 ? 0 : k + sm(clamp((x - k - 0.18) / 0.64, 0, 1));
+      const dt = Math.max(16, (now || 16) - last); last = now || 0;
+      const vel = (f - prevF) / dt * 1000; prevF = f;
+      tilt += (clamp(-vel * 9, -14, 14) - tilt) * 0.18;
+      const W = innerWidth, gap = W < 700 ? W * 0.5 : Math.min(300, W * 0.2), side = rtl ? 1 : -1, shift = W < 900 ? 0 : W * 0.07;
+      els.forEach((el, j) => {
+        const d = j - f, a = Math.abs(d), c = Math.max(0, 1 - a);
+        el.style.setProperty("--x", ((d * gap + shift) * side).toFixed(1) + "px");
+        el.style.setProperty("--s", (0.56 + c * 0.5).toFixed(3));
+        el.style.setProperty("--lit", c.toFixed(3));
+        el.style.setProperty("--r", (tilt * (0.6 + 0.4 * Math.min(a, 1)) * side).toFixed(2) + "deg");
+        el.style.opacity = d < 0 ? Math.max(0, 1 + d * 0.9).toFixed(3) : (d > 3.2 ? 0 : 1);
+        el.style.zIndex = 20 - Math.round(a * 4);
+      });
+      const c = Math.round(f), near = sm(clamp(1 - Math.abs(f - c) * 3, 0, 1));
+      if (c !== cur) { cur = c; fill(c); els.forEach((el, j) => el.classList.toggle("on", j === c)); }
+      stage.style.setProperty("--near", near.toFixed(3));
+      stage.style.setProperty("--swing", (tilt * 0.8).toFixed(2) + "deg");
+      $("#rkFill").style.transform = `scaleX(${(n < 2 ? 1 : f / (n - 1)).toFixed(4)})`;
+      if (Math.abs(tilt) > 0.05) ask();
+    }
+    const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    removeEventListener("scroll", window.__rkAsk || ask); window.__rkAsk = ask;
+    addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); frame(0);
   }
 
   /* ================= 360° showroom: the real suit photos on a lit turntable ring ================= */
@@ -749,6 +770,16 @@
   }
   document.addEventListener("mm:lang", () => { const y = scrollY; closeLayer(true); render(); scrollTo(0, y); });
   intro();
+  /* smooth scrolling (Lenis); panels and drawers keep their own native scroll */
+  (function smooth() {
+    if (!window.Lenis || window.__lenis) return;
+    const l = new Lenis({ lerp: 0.11, prevent: (n) => !!(n && n.closest && n.closest('.lay, .drawer, .nav, .rl-card, [data-lenis-prevent]')) });
+    window.__lenis = l;
+    const loop = (tm) => { l.raf(tm); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+    let locked = false;
+    new MutationObserver(() => { const now = document.documentElement.classList.contains('locked'); if (now !== locked) { locked = now; now ? l.stop() : l.start(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="#"], a[href^="index.html#"]'); if (!a) return; const h = a.getAttribute('href').replace('index.html', ''); const el = h.length > 1 && document.querySelector(h); if (el) { e.preventDefault(); l.scrollTo(el, { offset: -70 }); } });
+  })();
   render();
-  if (location.hash === "#contact" || location.hash === "#story") setTimeout(() => { const c = $(location.hash); c && c.scrollIntoView(); }, 250);
+  if (location.hash === "#contact" || location.hash === "#showroom") setTimeout(() => { const c = $(location.hash); c && c.scrollIntoView(); }, 250);
 })();
