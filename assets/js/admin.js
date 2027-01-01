@@ -38,6 +38,9 @@
     mo_heroText: ["ظهور الكلام كلمة كلمة", "Word-by-word text"], mo_heroText_h: ["العنوان يطلع كلمة ورا كلمة مع خط ذهبي.", "The title rises word by word with a gold line."],
     mo_heroAuto: ["تبديل الشرائح تلقائياً", "Auto-play slides"], mo_heroAuto_h: ["إذا طفيته، الزبون يبدل بالأسهم أو السحب.", "When off, visitors switch with arrows or swipe."],
     mo_railSwing: ["تاغ السعر يتمرجح", "Swinging price tag"], mo_railSwing_h: ["التاغ يتمرجح لما تطلع البدلة قدام.", "The tag swings when a suit comes forward."],
+    pw_login_h: ["ادخل كلمة سر لوحة التحكم.", "Enter the control panel password."], use_token: ["الدخول بالرمز (أول مرة أو إذا نسيت كلمة السر)", "Sign in with the token (first time, or forgotten password)"], use_pw: ["الدخول بكلمة السر", "Sign in with the password"],
+    set_pw: ["كلمة سر للوحة", "Panel password"], set_pw_h: ["بعدها تدخل بكلمة السر بس من أي جهاز، بدون الرمز. 8 أحرف أو أكثر.", "Afterwards you sign in with just this password from any device. 8+ characters."],
+    pw_set_ok: ["انحفظت كلمة السر ✓ تشتغل خلال دقيقة تقريباً.", "Password saved ✓ It works in about a minute."], pw_short: ["كلمة السر لازم 8 أحرف أو أكثر.", "The password needs 8 or more characters."],
     gh: ["النشر على GitHub", "GitHub publishing"], gh_token: ["رمز GitHub (Token)", "GitHub token"], gh_help: ["من GitHub ← Settings ← Developer settings ← Fine-grained tokens: اختار هذا المستودع وفعّل Contents: Read and write.", "GitHub → Settings → Developer settings → Fine-grained tokens: pick this repository and allow Contents: Read and write."],
     gh_owner: ["اسم الحساب", "Account"], gh_repo: ["المستودع", "Repository"], gh_branch: ["الفرع", "Branch"], gh_bad: ["الرمز غلط أو ما عنده صلاحية كتابة على المستودع.", "The token is wrong or cannot write to this repository."],
     gh_saved: ["انحفظ ✓ الموقع يتحدث خلال دقيقة تقريباً.", "Saved ✓ The site updates in about a minute."], logout: ["تسجيل خروج", "Log out"], gh_on: ["متصل بـ GitHub", "Connected to GitHub"],
@@ -142,6 +145,16 @@
     const r = await gh(`/contents/${file}`, { method: "PUT", body: JSON.stringify({ message: msg, content: content64, branch: c.branch, sha }) });
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || r.status);
   }
+  const u8b64 = (u) => { let b = ""; u.forEach((x) => (b += String.fromCharCode(x))); return btoa(b); }, b64u8 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+  async function pwKey(pw, salt, iter) { const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]); return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]); }
+  async function sealToken(pw) {
+    const c = ghCfg(), salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 600000;
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await pwKey(pw, salt, iter), new TextEncoder().encode(c.token)));
+    const a = { v: 1, iter, salt: u8b64(salt), iv: u8b64(iv), data: u8b64(ct), owner: c.owner, repo: c.repo, branch: c.branch };
+    await ghPut("data/auth.json", b64(JSON.stringify(a)), "update panel password"); ghAuth = a;
+  }
+  async function openToken(a, pw) { return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64u8(a.iv) }, await pwKey(pw, b64u8(a.salt), a.iter), b64u8(a.data))); }
+  let ghAuth, ghTok = false;
   async function api(path, opt = {}) {
     const r = await fetch(M.root() + "api/" + path, Object.assign({ headers: { "Content-Type": "application/json", Authorization: "Bearer " + (token || "") } }, opt));
     const j = r.status === 204 ? {} : await r.json().catch(() => ({}));
@@ -333,17 +346,27 @@
   const langSw = () => `<div class="lang-sw">${[["ar", "العربية"], ["en", "English"]].map(([k, l]) => `<button type="button" data-al="${k}" class="${AL === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
   const bindLangSw = (cb) => $$("[data-al]").forEach((b) => (b.onclick = () => { AL = b.dataset.al; M.store.set("mmadmin.lang", AL); applyAL(); cb(); }));
   function loginView() {
+    if (GHM() && ghAuth === undefined) { fetch(M.root() + "data/auth.json?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((a) => { ghAuth = a && a.data ? a : null; loginView(); }); return; }
+    const pwMode = GHM() && ghAuth && !ghTok;
     applyAL();
     $("#app").innerHTML = `<div class="login"><div class="login-art"><div class="row"><img class="lg" src="${esc(src(D.company.logo))}" alt=""><b>${esc(M.L(D.company.name))}</b></div><div><h1>${T("login_t")}</h1><p>${T("login_p")}</p></div>${langSw()}</div>
-      <div class="login-form"><form id="lf"><h2>${T("login")}</h2>${GHM() ? `<p class="hint">${T("gh_help")}</p><div class="grid2">${["owner", "repo"].map((k) => `<label class="fld"><span>${T("gh_" + k)}</span><input class="inp" id="gh_${k}" dir="ltr" value="${esc(ghCfg()[k] || "")}" required></label>`).join("")}</div>` : M.api ? "" : `<p class="hint">${T("demo_hint")}</p>`}
-        <label class="fld"><span>${GHM() ? T("gh_token") : T("password")}</span><input class="inp" type="password" id="pw" autocomplete="${GHM() ? "off" : "current-password"}" required></label>
-        <button class="btn pri big" type="submit">${T("login")}</button><p class="err" id="lerr" role="alert"></p></form></div></div>`;
+      <div class="login-form"><form id="lf"><h2>${T("login")}</h2>${pwMode ? `<p class="hint">${T("pw_login_h")}</p>` : GHM() ? `<p class="hint">${T("gh_help")}</p><div class="grid2">${["owner", "repo"].map((k) => `<label class="fld"><span>${T("gh_" + k)}</span><input class="inp" id="gh_${k}" dir="ltr" value="${esc(ghCfg()[k] || "")}" required></label>`).join("")}</div>` : M.api ? "" : `<p class="hint">${T("demo_hint")}</p>`}
+        <label class="fld"><span>${pwMode ? T("password") : GHM() ? T("gh_token") : T("password")}</span><input class="inp" type="password" id="pw" autocomplete="${GHM() && !pwMode ? "off" : "current-password"}" required></label>
+        ${GHM() && !pwMode ? `<label class="fld"><span>${T("set_pw")}</span><input class="inp" type="password" id="npw" autocomplete="new-password" minlength="8"><small>${T("set_pw_h")}</small></label>` : ""}
+        <button class="btn pri big" type="submit">${T("login")}</button>${GHM() && (ghAuth || ghTok) ? `<button type="button" class="btn ghost" id="swMode">${pwMode ? T("use_token") : T("use_pw")}</button>` : ""}<p class="err" id="lerr" role="alert"></p></form></div></div>`;
     $("#pw").focus(); bindLangSw(loginView);
+    const swm = $("#swMode"); if (swm) swm.onclick = () => { ghTok = !ghTok; loginView(); };
     $("#lf").onsubmit = async (e) => {
       e.preventDefault(); const pw = $("#pw").value;
-      if (GHM()) {
+      if (pwMode) {
+        try {
+          const a = ghAuth, tk = await openToken(a, pw), c = Object.assign(ghCfg(), { owner: a.owner, repo: a.repo, branch: a.branch, token: tk });
+          const r = await gh("", {}, c); if (!r.ok) throw 0; M.store.set(GHK, c); token = "gh"; M.store.sset("mmadmin.token", token); await ghLoad(); start();
+        } catch (err) { $("#lerr").textContent = T("wrong_pw"); }
+      } else if (GHM()) {
+        const npw = $("#npw").value; if (npw && npw.length < 8) { $("#lerr").textContent = T("pw_short"); return; }
         const c = Object.assign(ghCfg(), { owner: $("#gh_owner").value.trim(), repo: $("#gh_repo").value.trim(), token: pw.trim() });
-        try { const r = await gh("", {}, c), j = await r.json().catch(() => ({})); if (!r.ok || !(j.permissions && j.permissions.push)) throw 0; c.branch = j.default_branch || c.branch; M.store.set(GHK, c); token = "gh"; M.store.sset("mmadmin.token", token); await ghLoad(); start(); }
+        try { const r = await gh("", {}, c), j = await r.json().catch(() => ({})); if (!r.ok || !(j.permissions && j.permissions.push)) throw 0; c.branch = j.default_branch || c.branch; M.store.set(GHK, c); token = "gh"; M.store.sset("mmadmin.token", token); if (npw) { try { await sealToken(npw); toast(T("pw_set_ok"), "ok"); } catch (e2) {} } ghTok = false; await ghLoad(); start(); }
         catch (err) { $("#lerr").textContent = T("gh_bad"); }
       } else if (M.api) {
         try { const r = await api("login", { method: "POST", body: JSON.stringify({ password: pw }) }); token = r.token; M.store.sset("mmadmin.token", token); M.mustChange = r.mustChange; start(); }
@@ -592,9 +615,9 @@
     $("#rst", root).onclick = async () => { if (!(await ask(T("reset_q")))) return; D = M.clone(window.MM_DEFAULT); markDirty(); render(); };
   };
 
-  V.account = () => GHM() ? card(T("gh"), `<p class="muted">${T("gh_on")}: <b dir="ltr">${esc(ghCfg().owner)}/${esc(ghCfg().repo)}</b> · ${esc(ghCfg().branch)}</p><p class="muted">${T("gh_help")}</p><button class="btn dan" id="ghOut">${T("logout")}</button>`) : M.api ? card(T("pw_change"), `<form id="pwf" class="narrow"><label class="fld"><span>${T("pw_old")}</span><input class="inp" type="password" id="pwo" autocomplete="current-password"></label><label class="fld"><span>${T("pw_new")}</span><input class="inp" type="password" id="pwn" autocomplete="new-password" minlength="8"></label><button class="btn pri">${T("pw_change")}</button></form>`)
+  V.account = () => GHM() ? card(T("gh"), `<p class="muted">${T("gh_on")}: <b dir="ltr">${esc(ghCfg().owner)}/${esc(ghCfg().repo)}</b> · ${esc(ghCfg().branch)}</p><p class="muted">${T("gh_help")}</p><button class="btn dan" id="ghOut">${T("logout")}</button>`) + card(T("pw_change"), `<form id="ghpw" class="narrow"><label class="fld"><span>${T("set_pw")}</span><input class="inp" type="password" id="ghnpw" autocomplete="new-password" minlength="8" required><small>${T("set_pw_h")}</small></label><button class="btn pri">${T("pw_change")}</button></form>`) : M.api ? card(T("pw_change"), `<form id="pwf" class="narrow"><label class="fld"><span>${T("pw_old")}</span><input class="inp" type="password" id="pwo" autocomplete="current-password"></label><label class="fld"><span>${T("pw_new")}</span><input class="inp" type="password" id="pwn" autocomplete="new-password" minlength="8"></label><button class="btn pri">${T("pw_change")}</button></form>`)
     : card(T("pw_change"), `<form id="pwf" class="narrow"><label class="fld"><span>${T("pw_new")}</span><input class="inp" type="password" id="pwn" minlength="4"></label><button class="btn pri">${T("pw_change")}</button><p class="muted">${T("local_note")}</p></form>`);
-  V.account.after = (root) => GHM() ? ($("#ghOut", root).onclick = () => { M.store.set(GHK, Object.assign(ghCfg(), { token: "" })); token = null; M.store.sset("mmadmin.token", ""); loginView(); }) : ($("#pwf", root).onsubmit = async (e) => {
+  V.account.after = (root) => GHM() ? (($("#ghpw", root).onsubmit = async (e) => { e.preventDefault(); const v = $("#ghnpw").value; if (v.length < 8) return toast(T("pw_short"), "err"); try { await sealToken(v); toast(T("pw_set_ok"), "ok"); $("#ghnpw").value = ""; } catch (er) { if (er.message !== "login") toast(String(er.message), "err"); } }), $("#ghOut", root).onclick = () => { M.store.set(GHK, Object.assign(ghCfg(), { token: "" })); token = null; M.store.sset("mmadmin.token", ""); loginView(); }) : ($("#pwf", root).onsubmit = async (e) => {
     e.preventDefault();
     if (!M.api) { M.store.set("mmadmin.localpw", $("#pwn").value); toast(T("saved"), "ok"); return; }
     try { await api("password", { method: "POST", body: JSON.stringify({ old: $("#pwo").value, next: $("#pwn").value }) }); toast(T("pw_changed"), "ok"); token = null; M.store.sset("mmadmin.token", ""); setTimeout(loginView, 900); } catch (er) { toast(String(er.message), "err"); }

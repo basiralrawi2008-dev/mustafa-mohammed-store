@@ -282,7 +282,7 @@
         <div class="s3-stage" id="s3" tabindex="0" aria-label="360°">
           <div class="s3-halo"></div><div class="s3-beam"></div>
           <i class="s3-lamp back" id="s3LampB"></i>
-          <div class="s3-spin" id="s3Spin"><img class="s3-f" id="s3F" src="${esc(M.src(p.cut))}" alt="" draggable="false"><img class="s3-b${p.back ? " real" : ""}" id="s3B" src="${esc(M.src(p.back || p.cut))}" alt="" draggable="false"></div>
+          <div class="s3-spin" id="s3Spin">${Array.from({ length: 13 }, (_, i) => `<img class="s3-l" style="--z:${(i - 6) * 4}px;--k:${(0.16 + 0.05 * Math.cos((i - 6) / 6 * 1.4)).toFixed(3)}" src="${esc(M.src(p.cut))}" alt="" draggable="false">`).join("")}<img class="s3-f" id="s3F" src="${esc(M.src(p.cut))}" alt="" draggable="false"><img class="s3-b${p.back ? " real" : ""}" id="s3B" src="${esc(M.src(p.back || p.cut))}" alt="" draggable="false"></div>
           <i class="s3-lamp front" id="s3LampF"></i>
           <div class="s3-floor"><i class="s3-ring" id="s3Ring"></i><i class="s3-pool"></i></div>
           <div class="s3-deg" id="s3Deg">0°</div>
@@ -307,7 +307,7 @@
     function pick(i) {
       if (i === cur) return; cur = i; const p = items[i];
       spin.classList.add("swap");
-      setTimeout(() => { F.src = M.src(p.cut); B.src = M.src(p.back || p.cut); B.classList.toggle("real", !!p.back); spin.classList.remove("swap"); vel = 9; }, 260);
+      setTimeout(() => { F.src = M.src(p.cut); B.src = M.src(p.back || p.cut); $$(".s3-l", spin).forEach((l) => (l.src = M.src(p.cut))); B.classList.toggle("real", !!p.back); spin.classList.remove("swap"); vel = 9; }, 260);
       info();
     }
     function paint() {

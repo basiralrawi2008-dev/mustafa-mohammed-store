@@ -168,7 +168,7 @@ window.MM_DEFAULT = {
       name: { ar: "بدلة كحلي ثلاث قطع", en: "Navy three-piece suit", ckb: "قاتی سێ پارچەی شینی تاریک" },
       desc: { ar: "اللون الكلاسيكي اللي يصلح لكل مناسبة: الدوام، العرس، والسهرة. جاكيت وصدرية وبنطلون من نفس القماش.", en: "The classic colour for every occasion: work, weddings and evenings. Jacket, waistcoat and trousers in one fabric.", ckb: "ڕەنگی کلاسیکی بۆ هەموو بۆنەیەک: کار، شایی و ئێوارە. چاکەت و جلێت و پانتۆڵ لە یەک قوماش." },
       badge: { ar: "الأكثر طلباً", en: "Best seller", ckb: "داواکراوترین" },
-      images: ["assets/img/card-navy.jpg", "assets/img/suit-navy.jpg"], cut: "assets/img/cut-navy.webp", back: "",
+      images: ["assets/img/shop-navy.jpg", "assets/img/card-navy.jpg"], cut: "assets/img/ghost-navy.webp", back: "assets/img/ghost-back-navy.webp",
       details: {
         material: { ar: "قماش بدلات فاخر بملمس ناعم، جاكيت وصدرية وبنطلون من نفس القماش.", en: "Fine suiting fabric with a soft hand; jacket, waistcoat and trousers from one cloth.", ckb: "قوماشی قاتی نایاب بە هەستێکی نەرم؛ چاکەت و جلێت و پانتۆڵ لە یەک قوماش." },
         care: { ar: "تنظيف جاف أو غسل خفيف، وكيّ على حرارة متوسطة.", en: "Dry clean or gentle wash; iron on medium heat.", ckb: "پاککردنەوەی وشک یان شۆردنی سووک؛ ئوتوو بە گەرمی مامناوەند." },
@@ -179,7 +179,7 @@ window.MM_DEFAULT = {
       name: { ar: "بدلة سوداء ثلاث قطع", en: "Black three-piece suit", ckb: "قاتی سێ پارچەی ڕەش" },
       desc: { ar: "الأناقة الرسمية الكاملة، اختيار العرسان والمناسبات الكبيرة.", en: "Complete formal elegance, the choice for grooms and big occasions.", ckb: "شیکی فەرمی تەواو، هەڵبژاردەی زاوا و بۆنە گەورەکان." },
       badge: { ar: "", en: "", ckb: "" },
-      images: ["assets/img/card-black.jpg", "assets/img/ig-5.jpg", "assets/img/ig-2.jpg"], cut: "assets/img/cut-black.webp", back: "",
+      images: ["assets/img/shop-black.jpg", "assets/img/card-black.jpg"], cut: "assets/img/ghost-black.webp", back: "assets/img/ghost-back-black.webp",
       details: {
         material: { ar: "قماش بدلات فاخر بملمس ناعم، جاكيت وصدرية وبنطلون من نفس القماش.", en: "Fine suiting fabric with a soft hand; jacket, waistcoat and trousers from one cloth.", ckb: "قوماشی قاتی نایاب بە هەستێکی نەرم؛ چاکەت و جلێت و پانتۆڵ لە یەک قوماش." },
         care: { ar: "تنظيف جاف أو غسل خفيف، وكيّ على حرارة متوسطة.", en: "Dry clean or gentle wash; iron on medium heat.", ckb: "پاککردنەوەی وشک یان شۆردنی سووک؛ ئوتوو بە گەرمی مامناوەند." },
@@ -190,7 +190,7 @@ window.MM_DEFAULT = {
       name: { ar: "بدلة فحمي ثلاث قطع", en: "Charcoal three-piece suit", ckb: "قاتی سێ پارچەی خۆڵەمێشی تاریک" },
       desc: { ar: "رمادي غامق راقي، أهدأ من الأسود وأفخم للدوام اليومي.", en: "A refined dark grey, softer than black and smarter for everyday work.", ckb: "خۆڵەمێشییەکی تاریکی ڕێکوپێک، نەرمتر لە ڕەش و شیکتر بۆ کاری ڕۆژانە." },
       badge: { ar: "", en: "", ckb: "" },
-      images: ["assets/img/card-charcoal.jpg", "assets/img/ig-1.jpg"], cut: "assets/img/cut-charcoal.webp", back: "",
+      images: ["assets/img/shop-charcoal.jpg"], cut: "assets/img/ghost-charcoal.webp", back: "assets/img/ghost-back-charcoal.webp",
       details: {
         material: { ar: "قماش بدلات فاخر بملمس ناعم، جاكيت وصدرية وبنطلون من نفس القماش.", en: "Fine suiting fabric with a soft hand; jacket, waistcoat and trousers from one cloth.", ckb: "قوماشی قاتی نایاب بە هەستێکی نەرم؛ چاکەت و جلێت و پانتۆڵ لە یەک قوماش." },
         care: { ar: "تنظيف جاف أو غسل خفيف، وكيّ على حرارة متوسطة.", en: "Dry clean or gentle wash; iron on medium heat.", ckb: "پاککردنەوەی وشک یان شۆردنی سووک؛ ئوتوو بە گەرمی مامناوەند." },
@@ -201,7 +201,7 @@ window.MM_DEFAULT = {
       name: { ar: "بدلة أزرق ملكي ثلاث قطع", en: "Royal blue three-piece suit", ckb: "قاتی سێ پارچەی شینی شاهانە" },
       desc: { ar: "لون جريء ولافت للي يحب يتميز بالحفلات والأعراس.", en: "A bold, eye-catching colour for those who like to stand out at parties and weddings.", ckb: "ڕەنگێکی بوێر و سەرنجڕاکێش بۆ ئەوانەی حەز دەکەن لە ئاهەنگ و شاییەکان جیاواز بن." },
       badge: { ar: "جديد", en: "New", ckb: "نوێ" },
-      images: ["assets/img/card-royal.jpg", "assets/img/ig-3.jpg"], cut: "assets/img/cut-royal.webp", back: "",
+      images: ["assets/img/shop-royal.jpg"], cut: "assets/img/ghost-royal.webp", back: "assets/img/ghost-back-royal.webp",
       details: {
         material: { ar: "قماش بدلات فاخر بملمس ناعم، جاكيت وصدرية وبنطلون من نفس القماش.", en: "Fine suiting fabric with a soft hand; jacket, waistcoat and trousers from one cloth.", ckb: "قوماشی قاتی نایاب بە هەستێکی نەرم؛ چاکەت و جلێت و پانتۆڵ لە یەک قوماش." },
         care: { ar: "تنظيف جاف أو غسل خفيف، وكيّ على حرارة متوسطة.", en: "Dry clean or gentle wash; iron on medium heat.", ckb: "پاککردنەوەی وشک یان شۆردنی سووک؛ ئوتوو بە گەرمی مامناوەند." },
@@ -212,7 +212,7 @@ window.MM_DEFAULT = {
       name: { ar: "بدلة بيج ثلاث قطع", en: "Beige three-piece suit", ckb: "قاتی سێ پارچەی بێژ" },
       desc: { ar: "خفيفة ومشرقة، مثالية للمناسبات النهارية والصيف.", en: "Light and bright, ideal for daytime occasions and summer.", ckb: "سووک و گەش، گونجاو بۆ بۆنەکانی ڕۆژ و هاوین." },
       badge: { ar: "", en: "", ckb: "" },
-      images: ["assets/img/card-beige.jpg", "assets/img/ig-4.jpg"], cut: "assets/img/cut-beige.webp", back: "",
+      images: ["assets/img/shop-beige.jpg"], cut: "assets/img/ghost-beige.webp", back: "assets/img/ghost-back-beige.webp",
       details: {
         material: { ar: "قماش بدلات فاخر بملمس ناعم، جاكيت وصدرية وبنطلون من نفس القماش.", en: "Fine suiting fabric with a soft hand; jacket, waistcoat and trousers from one cloth.", ckb: "قوماشی قاتی نایاب بە هەستێکی نەرم؛ چاکەت و جلێت و پانتۆڵ لە یەک قوماش." },
         care: { ar: "تنظيف جاف أو غسل خفيف، وكيّ على حرارة متوسطة.", en: "Dry clean or gentle wash; iron on medium heat.", ckb: "پاککردنەوەی وشک یان شۆردنی سووک؛ ئوتوو بە گەرمی مامناوەند." },
@@ -223,7 +223,7 @@ window.MM_DEFAULT = {
       name: { ar: "بدلة عاجي فاتح ثلاث قطع", en: "Light ivory three-piece suit", ckb: "قاتی سێ پارچەی عاجی کاڵ" },
       desc: { ar: "رمادي فاتح مائل للعاجي، إطلالة هادئة وفخمة للمناسبات الصيفية.", en: "A pale grey leaning to ivory, a calm and luxurious look for summer occasions.", ckb: "خۆڵەمێشییەکی کاڵ بەرەو عاجی، شێوەیەکی هێمن و نایاب بۆ بۆنەکانی هاوین." },
       badge: { ar: "", en: "", ckb: "" },
-      images: ["assets/img/card-ivory.jpg"], cut: "assets/img/cut-ivory.webp", back: "",
+      images: ["assets/img/shop-ivory.jpg"], cut: "assets/img/ghost-ivory.webp", back: "assets/img/ghost-back-ivory.webp",
       details: {
         material: { ar: "قماش بدلات فاخر بملمس ناعم، جاكيت وصدرية وبنطلون من نفس القماش.", en: "Fine suiting fabric with a soft hand; jacket, waistcoat and trousers from one cloth.", ckb: "قوماشی قاتی نایاب بە هەستێکی نەرم؛ چاکەت و جلێت و پانتۆڵ لە یەک قوماش." },
         care: { ar: "تنظيف جاف أو غسل خفيف، وكيّ على حرارة متوسطة.", en: "Dry clean or gentle wash; iron on medium heat.", ckb: "پاککردنەوەی وشک یان شۆردنی سووک؛ ئوتوو بە گەرمی مامناوەند." },
