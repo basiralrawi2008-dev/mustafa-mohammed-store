@@ -1207,3 +1207,9 @@ em.hl{transition:background-size 1s .35s cubic-bezier(.65,0,.25,1)}
 .v3-s .sec-h p,.ring-s .sec-h p{color:#c9c7c0;font-size:16px;max-width:52ch}
 .sec-h p{line-height:1.8}
 @media (max-width:900px){.rk-bar{padding-inline-end:76px}.v3-views{bottom:4px}}
+/* v10: real 3D suit model */
+.v3-stage.gl .v3-fb{opacity:0;visibility:hidden}
+.v3-stage.loading::after{content:"";position:absolute;z-index:4;left:50%;bottom:5%;width:120px;height:2px;translate:-50% 0;background:linear-gradient(90deg,transparent,rgba(255,236,205,.9),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:v3load 1.1s linear infinite}
+@keyframes v3load{from{background-position:-100% 0}to{background-position:200% 0}}
+.v3-credit{margin-top:14px;font-size:11px;color:#8d8b85;text-align:center}
+.v3-credit a{color:inherit;text-decoration:underline}

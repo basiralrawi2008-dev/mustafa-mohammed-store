@@ -298,7 +298,7 @@
   }
 
   /* ================= 360° viewer: one suit, turn it all the way round, colours underneath ================= */
-  const in360 = () => visible().filter((p) => p.in360 !== false && (p.cut || (p.spin || []).length));
+  const in360 = () => visible().filter((p) => p.in360 !== false && (p.cut || p.color || (p.spin || []).length));
   function showroom(S, items) {
     return `<section class="v3-s" id="showroom">${secHead(S.title, S.sub, "360°")}
       <div class="wrap v3-w">
@@ -315,6 +315,7 @@
           ${items.length > 1 ? `<div class="v3-sw" role="radiogroup" aria-label="${t("pick_color")}">${items.map((p, i) => `<button role="radio" aria-checked="${i ? "false" : "true"}" class="v3-c${i ? "" : " on"}" data-c="${i}" style="--c:${esc(p.color || "#888")}" title="${esc(M.plain(L(p.name)))}"><i></i></button>`).join("")}</div>` : ""}
           <div class="v3-info" id="v3Info" aria-live="polite"></div>
         </div>
+        <p class="v3-credit" dir="ltr">3D model: <a href="https://sketchfab.com/3d-models/man-black-business-suit-7a669a06fb954d459985ccaa98672177" target="_blank" rel="noopener">“Man Black Business Suit”</a> by Style3D CG, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, recoloured.</p>
       </div></section>`;
   }
   function ringRun(items) {
@@ -333,8 +334,8 @@
       frames = (p.spin || []).length >= 8 ? p.spin.map((u) => M.src(u)) : null;
       stage.classList.toggle("frames", !!frames);
       if (frames) { frames.forEach((u) => { const im = new Image(); im.src = u; }); paint(); return; }
-      fb.src = M.src(p.cut);
-      if (g3) { stage.classList.add("swap"); g3.load(M.src(p.cut), p.back ? M.src(p.back) : "").then(() => { stage.classList.remove("swap"); vel = 6; }, () => stage.classList.remove("swap")); }
+      if (p.cut) fb.src = M.src(p.cut);
+      if (g3) { g3.color(p.color || "#1f2a48"); vel = 5; }
     }
     function paint() {
       const d = ((a % 360) + 360) % 360, r = (d * Math.PI) / 180;
@@ -366,7 +367,14 @@
     $$(".v3-views button", stage).forEach((b) => (b.onclick = () => { const f = +b.dataset.face, base = Math.round((a - f) / 360) * 360; goal = base + f; stage.classList.add("used"); }));
     $$(".v3-c").forEach((b) => (b.onclick = () => show(+b.dataset.c)));
     if (window.WebGLRenderingContext) {
-      import(M.root() + "assets/js/spin3d.js").then((m) => { g3 = m.mount(host, { depth: 0.78 }); stage.classList.add("gl"); show(cur); }).catch(() => show(cur));
+      const boot = () => import(M.root() + "assets/js/suit3d.js").then((m) => {
+        const v = m.mount(host, { model: M.root() + "assets/models/suit.glb" });
+        stage.classList.add("loading");
+        v.loaded.then(() => { g3 = v; stage.classList.remove("loading"); stage.classList.add("gl"); show(cur); }, () => { v.destroy(); stage.classList.remove("loading"); });
+      }).catch(() => {});
+      let booted = false; const go = () => { if (booted) return; booted = true; io.disconnect(); boot(); };
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) go(); }, { rootMargin: "900px 0px" });
+      io.observe(stage); setTimeout(go, 3500); // the model is small (1.6 MB): fetch it soon after load anyway
     }
     show(0); requestAnimationFrame(tick);
   }
