@@ -835,11 +835,11 @@ window.MM_DEFAULT = {
    "salePrice": 0,
    "hidePrice": false,
    "soldOut": false,
-   "color": "#d9c9ad",
+   "color": "#c5c7c9",
    "name": {
-    "ar": "بدلة بيج ثلاث قطع",
-    "en": "Beige three-piece suit",
-    "ckb": "قاتی سێ پارچەی بێژ"
+    "ar": "بدلة رصاصي فاتح ثلاث قطع",
+    "en": "Light grey three-piece suit",
+    "ckb": "قاتی سێ پارچەی خۆڵەمێشی کاڵ"
    },
    "desc": {
     "ar": "خفيفة ومشرقة، مثالية للمناسبات النهارية والصيف.",
@@ -904,7 +904,7 @@ window.MM_DEFAULT = {
    "salePrice": 0,
    "hidePrice": false,
    "soldOut": false,
-   "color": "#cfd0c8",
+   "color": "#ebe9e1",
    "name": {
     "ar": "بدلة عاجي فاتح ثلاث قطع",
     "en": "Light ivory three-piece suit",
