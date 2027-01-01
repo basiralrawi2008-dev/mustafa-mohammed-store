@@ -138,8 +138,9 @@
  "home": {
   "order": [
    "statement",
-   "teaser",
+   "showroom",
    "shelf",
+   "rail",
    "story",
    "steps",
    "cta",
@@ -147,13 +148,13 @@
   ],
   "sections": {
    "statement": true,
-   "teaser": true,
+   "showroom": true,
    "shelf": true,
+   "rail": true,
    "story": true,
    "steps": true,
    "cta": true,
    "contact": true,
-   "rail": false,
    "doors": false
   },
   "hero": {
@@ -672,28 +673,18 @@
     "ckb": "ئێستا نامەمان بۆ بنێرە، یارمەتیت دەدەین ڕەنگ و قەبارەی گونجاو هەڵبژێریت."
    }
   },
-  "teaser": {
-   "eyebrow": {
-    "ar": "تشريح البدلة · 360°",
-    "en": "Suit anatomy · 360°",
-    "ckb": "پێکهاتەی قات · ٣٦٠°"
-   },
+  "showroom": {
+   "speed": 30,
    "title": {
-    "ar": "شوف بدلتك *من كل الجهات*",
-    "en": "See your suit *from every side*",
-    "ckb": "قاتەکەت *لە هەموو لایەکەوە* ببینە"
+    "ar": "المعرض *بزاوية 360°*",
+    "en": "The showroom *in 360°*",
+    "ckb": "پێشانگا *بە ٣٦٠°*"
    },
    "sub": {
-    "ar": "بدلة ثلاثية الأبعاد تدور قدامك: الياقة، الكتف، الأزرار، الجيوب وكسرة البنطلون. اختار اللون وشوف كل تفصيلة قبل ما تطلب.",
-    "en": "A 3D suit turning in front of you: lapels, shoulders, buttons, pockets and the trouser crease. Pick a colour and see every detail before you order.",
-    "ckb": "قاتێکی سێ ڕەهەندی لە بەردەمت دەسوڕێتەوە: یەخە، شان، دوگمە، گیرفان و چینی پانتۆڵ. ڕەنگ هەڵبژێرە و هەموو وردەکارییەک ببینە پێش داواکردن."
-   },
-   "btn": {
-    "ar": "افتح تشريح البدلة",
-    "en": "Open the suit anatomy",
-    "ckb": "پێکهاتەی قات بکەرەوە"
-   },
-   "image": "assets/img/shop-navy.jpg"
+    "ar": "دوّر المعرض بإصبعك. البدلة اللي تجي قدام تصير تحت الضوء، واضغط عليها حتى تشوف تفاصيلها.",
+    "en": "Turn the showroom with your finger. The suit that comes to the front steps under the light; tap it to see the details.",
+    "ckb": "پێشانگاکە بە پەنجەت بسوڕێنە. ئەو قاتەی دێتە پێشەوە دەکەوێتە ژێر ڕووناکی؛ کرتەی لێ بکە بۆ بینینی وردەکارییەکان."
+   }
   }
  },
  "pages": {
@@ -820,18 +811,7 @@
      "ckb": "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ، عێراق."
     }
    },
-   "in3d": true,
    "rail": true,
-   "m3d": {
-    "pattern": "plain",
-    "lapel": "notch",
-    "vest": true,
-    "shirt": "#f4f3ef",
-    "tie": "#5b1b28",
-    "square": "#f4f3ef",
-    "buttons": 2,
-    "shoes": true
-   },
    "track": true,
    "stock": {
     "42": 3,
@@ -844,7 +824,8 @@
     "56": 4,
     "58": 2,
     "60": 2
-   }
+   },
+   "in360": true
   },
   {
    "id": "black",
@@ -900,18 +881,7 @@
      "ckb": "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ، عێراق."
     }
    },
-   "in3d": true,
    "rail": true,
-   "m3d": {
-    "pattern": "plain",
-    "lapel": "peak",
-    "vest": true,
-    "shirt": "#f4f3ef",
-    "tie": "#2a2a2e",
-    "square": "#f4f3ef",
-    "buttons": 2,
-    "shoes": true
-   },
    "track": true,
    "stock": {
     "42": 3,
@@ -924,7 +894,8 @@
     "56": 4,
     "58": 2,
     "60": 2
-   }
+   },
+   "in360": true
   },
   {
    "id": "charcoal",
@@ -979,18 +950,7 @@
      "ckb": "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ، عێراق."
     }
    },
-   "in3d": true,
    "rail": true,
-   "m3d": {
-    "pattern": "pin",
-    "lapel": "notch",
-    "vest": true,
-    "shirt": "#f4f3ef",
-    "tie": "#3c4a6b",
-    "square": "#f4f3ef",
-    "buttons": 2,
-    "shoes": true
-   },
    "track": true,
    "stock": {
     "42": 3,
@@ -1003,7 +963,8 @@
     "56": 4,
     "58": 2,
     "60": 2
-   }
+   },
+   "in360": true
   },
   {
    "id": "royal",
@@ -1058,18 +1019,7 @@
      "ckb": "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ، عێراق."
     }
    },
-   "in3d": true,
    "rail": true,
-   "m3d": {
-    "pattern": "plain",
-    "lapel": "notch",
-    "vest": true,
-    "shirt": "#f4f3ef",
-    "tie": "#1d2438",
-    "square": "#f4f3ef",
-    "buttons": 2,
-    "shoes": true
-   },
    "track": true,
    "stock": {
     "42": 3,
@@ -1082,7 +1032,8 @@
     "56": 4,
     "58": 2,
     "60": 2
-   }
+   },
+   "in360": true
   },
   {
    "id": "beige",
@@ -1137,18 +1088,7 @@
      "ckb": "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ، عێراق."
     }
    },
-   "in3d": true,
    "rail": true,
-   "m3d": {
-    "pattern": "plain",
-    "lapel": "notch",
-    "vest": true,
-    "shirt": "#f4f3ef",
-    "tie": "#6b4a2a",
-    "square": "#f4f3ef",
-    "buttons": 2,
-    "shoes": true
-   },
    "track": true,
    "stock": {
     "42": 3,
@@ -1161,7 +1101,8 @@
     "56": 4,
     "58": 2,
     "60": 2
-   }
+   },
+   "in360": true
   },
   {
    "id": "ivory",
@@ -1216,18 +1157,7 @@
      "ckb": "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ، عێراق."
     }
    },
-   "in3d": true,
    "rail": true,
-   "m3d": {
-    "pattern": "plain",
-    "lapel": "peak",
-    "vest": true,
-    "shirt": "#f4f3ef",
-    "tie": "#8a6b3a",
-    "square": "#f4f3ef",
-    "buttons": 2,
-    "shoes": true
-   },
    "track": true,
    "stock": {
     "42": 3,
@@ -1240,7 +1170,8 @@
     "56": 4,
     "58": 2,
     "60": 2
-   }
+   },
+   "in360": true
   }
  ],
  "ui": {
@@ -1261,196 +1192,418 @@
    }
   ]
  },
- "anatomy": {
-  "on": true,
-  "speed": 18,
-  "exposure": 1.05,
-  "rail": true,
-  "openFirst": false,
-  "eyebrow": {
-   "ar": "360° · ثلاثي الأبعاد",
-   "en": "360° · 3D",
-   "ckb": "٣٦٠° · سێ ڕەهەندی"
+ "legal": {
+  "updated": "2027-01-01",
+  "owner": {
+   "ar": "شركة مصطفى محمد للألبسة",
+   "en": "Mustafa Mohammed Company",
+   "ckb": "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ"
   },
-  "title": {
-   "ar": "تشريح *البدلة*",
-   "en": "Suit *anatomy*",
-   "ckb": "پێکهاتەی *قات*"
+  "address": {
+   "ar": "جمهورية العراق",
+   "en": "Republic of Iraq",
+   "ckb": "کۆماری عێراق"
   },
-  "sub": {
-   "ar": "دوّر البدلة بإصبعك، واضغط على أي رقم لتعرف سر التفصيلة.",
-   "en": "Turn the suit with your finger, and tap any number to learn what makes that detail.",
-   "ckb": "قاتەکە بە پەنجەت بسوڕێنە و کرتە لە هەر ژمارەیەک بکە بۆ ناسینی وردەکارییەکە."
-  },
-  "partsTitle": {
-   "ar": "أجزاء البدلة",
-   "en": "The parts of the suit",
-   "ckb": "بەشەکانی قات"
-  },
-  "ctaTitle": {
-   "ar": "لقيت *لونك*؟",
-   "en": "Found *your colour*?",
-   "ckb": "*ڕەنگەکەت* دۆزییەوە؟"
-  },
-  "ctaBtn": {
-   "ar": "اذهب إلى المتجر",
-   "en": "Go to the store",
-   "ckb": "بڕۆ بۆ فرۆشگا"
-  },
-  "parts": [
+  "docs": [
    {
-    "id": "lapel",
+    "id": "terms",
     "on": true,
-    "name": {
-     "ar": "الياقة",
-     "en": "Lapel",
-     "ckb": "یەخە"
+    "title": {
+     "ar": "الشروط والأحكام",
+     "en": "Terms and conditions",
+     "ckb": "مەرج و ڕێساکان"
     },
-    "text": {
-     "ar": "ياقة بحافة مضبوطة ترسم خط الصدر وتعطي الجاكيت هيبته.",
-     "en": "A crisp lapel that draws the line of the chest and gives the jacket its presence.",
-     "ckb": "یەخەیەکی ڕێک کە هێڵی سنگ دەکێشێت و شکۆ دەدات بە چاکەتەکە."
-    }
+    "intro": {
+     "ar": "هذه الشروط تنظّم استخدامك لموقعنا وطلبك للمنتجات منّا. اقرأها قبل ما ترسل طلبك.",
+     "en": "These terms govern your use of our website and your orders with us. Please read them before you send an order.",
+     "ckb": "ئەم مەرجانە ڕێکخەری بەکارهێنانی ماڵپەڕەکەمان و داواکارییەکانتن. پێش ناردنی داواکاری بیانخوێنەوە."
+    },
+    "sections": [
+     {
+      "h": {
+       "ar": "من نحن",
+       "en": "Who we are",
+       "ckb": "ئێمە کێین"
+      },
+      "p": {
+       "ar": "هذا الموقع تابع لشركة مصطفى محمد للألبسة، متجر ألبسة يعمل في جمهورية العراق ويبيع البدلات الرجالية والأزياء عبر الطلب المباشر على واتساب.",
+       "en": "This website belongs to Mustafa Mohammed Company, a clothing store operating in the Republic of Iraq that sells men's suits and fashion through direct orders on WhatsApp.",
+       "ckb": "ئەم ماڵپەڕە هی کۆمپانیای مستەفا محەمەدە بۆ جل و بەرگ، فرۆشگایەکی جل و بەرگە لە کۆماری عێراق کار دەکات و قاتی پیاوانە و جل و بەرگ لە ڕێگەی داواکاری ڕاستەوخۆ لە واتسئاپ دەفرۆشێت."
+      }
+     },
+     {
+      "h": {
+       "ar": "قبول الشروط",
+       "en": "Accepting the terms",
+       "ckb": "ڕازیبوون بە مەرجەکان"
+      },
+      "p": {
+       "ar": "باستخدامك للموقع أو إرسالك طلباً، فأنت توافق على هذه الشروط وعلى سياسة الخصوصية وسياسة الاستبدال والإرجاع وسياسة التوصيل.",
+       "en": "By using the website or sending an order, you agree to these terms and to our privacy, exchange and returns, and delivery policies.",
+       "ckb": "بە بەکارهێنانی ماڵپەڕەکە یان ناردنی داواکاری، ڕازیت بەم مەرجانە و بە سیاسەتی تایبەتمەندی و گۆڕینەوە و گەیاندن."
+      }
+     },
+     {
+      "h": {
+       "ar": "المنتجات والأسعار",
+       "en": "Products and prices",
+       "ckb": "بەرهەم و نرخەکان"
+      },
+      "p": {
+       "ar": "- الأسعار معروضة بالدينار العراقي وتشمل سعر القطعة فقط، وأجور التوصيل تُضاف بشكل منفصل وتظهر قبل إرسال الطلب.\n- نحرص أن تكون الصور مطابقة للمنتج، لكن قد يختلف اللون قليلاً حسب الإضاءة وشاشة جهازك.\n- يحق لنا تعديل الأسعار أو إيقاف أي منتج في أي وقت، والسعر المعتمد هو السعر الظاهر وقت إرسال الطلب.",
+       "en": "- Prices are shown in Iraqi dinars and cover the item only; the delivery fee is added separately and shown before you send the order.\n- We make every effort for photos to match the product, but colours may look slightly different depending on lighting and your screen.\n- We may change prices or withdraw a product at any time; the price that applies is the one shown when you send the order.",
+       "ckb": "- نرخەکان بە دیناری عێراقی نیشان دەدرێن و تەنها نرخی پارچەکەن؛ کرێی گەیاندن جیاوازە و پێش ناردنی داواکاری دەردەکەوێت.\n- هەوڵ دەدەین وێنەکان وەک بەرهەمەکە بن، بەڵام لەوانەیە ڕەنگ بەپێی ڕووناکی و شاشەی ئامێرەکەت کەمێک جیاواز بێت.\n- مافی گۆڕینی نرخ یان ڕاگرتنی هەر بەرهەمێکمان هەیە؛ نرخی پەسەندکراو ئەوەیە کە لە کاتی ناردنی داواکاری دیارە."
+      }
+     },
+     {
+      "h": {
+       "ar": "الطلب وتأكيده",
+       "en": "Placing and confirming an order",
+       "ckb": "داواکاری و دڵنیاکردنەوەی"
+      },
+      "p": {
+       "ar": "يتم الطلب بإرسال تفاصيله عبر واتساب. لا يُعتبر الطلب نهائياً إلا بعد أن يتواصل معك فريقنا ويؤكد التوفر والقياس والعنوان. يحق لنا الاعتذار عن أي طلب إذا كانت المعلومات غير كاملة أو نفدت الكمية، ونبلغك بذلك مباشرة.",
+       "en": "You place an order by sending its details on WhatsApp. An order is only final once our team contacts you and confirms availability, size and address. We may decline an order if the details are incomplete or the item is out of stock, and we will tell you directly.",
+       "ckb": "داواکاری بە ناردنی وردەکارییەکانی لە واتسئاپ دەکرێت. داواکاری تەنها دوای ئەوە کۆتایی دێت کە تیمەکەمان پەیوەندیت پێوە بکات و بەردەستبوون و قەبارە و ناونیشان پشتڕاست بکاتەوە. دەتوانین داواکارییەک ڕەت بکەینەوە ئەگەر زانیارییەکان ناتەواو بن یان بەرهەمەکە نەمابێت، و ڕاستەوخۆ پێت دەڵێین."
+      }
+     },
+     {
+      "h": {
+       "ar": "الدفع",
+       "en": "Payment",
+       "ckb": "پارەدان"
+      },
+      "p": {
+       "ar": "الدفع نقداً عند الاستلام فقط. الموقع لا يطلب ولا يحفظ أي بيانات بطاقات مصرفية، ولا نطلب منك تحويل أي مبلغ مقدماً.",
+       "en": "Payment is cash on delivery only. The website does not ask for or store any bank card details, and we never ask you to transfer money in advance.",
+       "ckb": "پارەدان تەنها بە نەختی لە کاتی وەرگرتنە. ماڵپەڕەکە هیچ زانیارییەکی کارتی بانکی داوا ناکات و هەڵی ناگرێت، و هەرگیز داوات لێ ناکەین پارە پێشەکی بنێریت."
+      }
+     },
+     {
+      "h": {
+       "ar": "التوصيل والاستبدال",
+       "en": "Delivery and exchanges",
+       "ckb": "گەیاندن و گۆڕینەوە"
+      },
+      "p": {
+       "ar": "تفاصيل مدة التوصيل وأجوره موجودة في سياسة التوصيل، وشروط الاستبدال والإرجاع موجودة في سياسة الاستبدال والإرجاع، وكلاهما جزء من هذه الشروط.",
+       "en": "Delivery times and fees are set out in the delivery policy, and exchange and return conditions in the exchange and returns policy; both form part of these terms.",
+       "ckb": "ماوە و کرێی گەیاندن لە سیاسەتی گەیاندندا هاتووە، و مەرجەکانی گۆڕینەوە لە سیاسەتی گۆڕینەوە و گەڕاندنەوەدا؛ هەردووکیان بەشێکن لەم مەرجانە."
+      }
+     },
+     {
+      "h": {
+       "ar": "الملكية الفكرية",
+       "en": "Intellectual property",
+       "ckb": "موڵکی هزری"
+      },
+      "p": {
+       "ar": "جميع محتويات الموقع من صور ونصوص وشعار وتصميم مملوكة للشركة أو مستخدمة بإذن، ولا يجوز نسخها أو استخدامها لأغراض تجارية بدون موافقة مكتوبة منا.",
+       "en": "All website content, including photos, text, logo and design, is owned by the company or used with permission, and may not be copied or used commercially without our written consent.",
+       "ckb": "هەموو ناوەڕۆکی ماڵپەڕەکە، وەک وێنە و دەق و لۆگۆ و دیزاین، هی کۆمپانیاکەیە یان بە مۆڵەت بەکارهاتووە، و بەبێ ڕەزامەندی نووسراوی ئێمە ناکرێت کۆپی بکرێت یان بۆ بازرگانی بەکاربهێنرێت."
+      }
+     },
+     {
+      "h": {
+       "ar": "حدود المسؤولية",
+       "en": "Limitation of liability",
+       "ckb": "سنووری بەرپرسیارێتی"
+      },
+      "p": {
+       "ar": "نلتزم بتسليم المنتج كما هو موصوف. لا نتحمل مسؤولية التأخير الناتج عن ظروف خارجة عن إرادتنا مثل العطل الرسمية أو الظروف الجوية أو الأمنية، وفي هذه الحالات نبلغك ونتفق معك على موعد جديد. ولا يؤثر هذا البند على حقوقك التي يكفلها القانون.",
+       "en": "We undertake to deliver the product as described. We are not responsible for delays caused by circumstances beyond our control, such as public holidays, weather or security conditions; in such cases we will inform you and agree a new time with you. This clause does not affect your statutory rights.",
+       "ckb": "پابەندین بە گەیاندنی بەرهەمەکە وەک وەسف کراوە. بەرپرسیار نین لە دواکەوتنی هۆکاری دەرەوەی ویستی ئێمە، وەک پشووی فەرمی یان کەشوهەوا یان بارودۆخی ئەمنی؛ لەو کاتانەدا ئاگادارت دەکەینەوە و کاتێکی نوێ دیاری دەکەین. ئەم بەندە کار ناکاتە سەر مافە یاساییەکانت."
+      }
+     },
+     {
+      "h": {
+       "ar": "القانون المطبّق",
+       "en": "Governing law",
+       "ckb": "یاسای جێبەجێکراو"
+      },
+      "p": {
+       "ar": "تخضع هذه الشروط لقوانين جمهورية العراق، ومنها قانون حماية المستهلك رقم (1) لسنة 2010 وقانون التوقيع الإلكتروني والمعاملات الإلكترونية رقم (78) لسنة 2012. نسعى لحل أي خلاف ودياً أولاً، وإذا تعذّر ذلك تختص به المحاكم العراقية.",
+       "en": "These terms are governed by the laws of the Republic of Iraq, including Consumer Protection Law No. 1 of 2010 and the Electronic Signature and Electronic Transactions Law No. 78 of 2012. We aim to settle any dispute amicably first; failing that, the Iraqi courts have jurisdiction.",
+       "ckb": "ئەم مەرجانە ملکەچی یاساکانی کۆماری عێراقن، لەوانە یاسای پاراستنی بەکاربەر ژمارە (١)ی ساڵی ٢٠١٠ و یاسای واژۆی ئەلیکترۆنی و مامەڵە ئەلیکترۆنییەکان ژمارە (٧٨)ی ساڵی ٢٠١٢. سەرەتا هەوڵ دەدەین هەر ناکۆکییەک بە ئاشتی چارەسەر بکەین؛ ئەگەر نەکرا، دادگاکانی عێراق دەسەڵاتیان هەیە."
+      }
+     },
+     {
+      "h": {
+       "ar": "تعديل الشروط",
+       "en": "Changes to these terms",
+       "ckb": "گۆڕینی مەرجەکان"
+      },
+      "p": {
+       "ar": "قد نحدّث هذه الشروط من وقت لآخر، وتاريخ آخر تحديث مكتوب أعلى الصفحة. الطلبات السابقة تخضع للشروط التي كانت سارية وقت إرسالها.",
+       "en": "We may update these terms from time to time; the date of the last update is shown at the top of the page. Earlier orders remain under the terms in force when they were sent.",
+       "ckb": "لەوانەیە جار جار ئەم مەرجانە نوێ بکەینەوە؛ بەرواری دوایین نوێکردنەوە لە سەرەوەی پەڕەکە نووسراوە. داواکارییە پێشووەکان ملکەچی ئەو مەرجانەن کە لە کاتی ناردنیاندا کارا بوون."
+      }
+     }
+    ]
    },
    {
-    "id": "shoulder",
+    "id": "privacy",
     "on": true,
-    "name": {
-     "ar": "الكتف",
-     "en": "Shoulder",
-     "ckb": "شان"
+    "title": {
+     "ar": "سياسة الخصوصية",
+     "en": "Privacy policy",
+     "ckb": "سیاسەتی تایبەتمەندی"
     },
-    "text": {
-     "ar": "كتف مبطّن بخط مستقيم، يثبت شكله من الأمام ومن الجنب.",
-     "en": "A padded, straight shoulder that holds its shape from the front and the side.",
-     "ckb": "شانێکی ڕێک و پڕکراوە کە شێوەی خۆی لە پێشەوە و لاوە دەپارێزێت."
-    }
+    "intro": {
+     "ar": "نحترم خصوصيتك. هنا نوضّح ما المعلومات التي نستلمها، ولماذا، وكيف نحافظ عليها.",
+     "en": "We respect your privacy. This page explains what information we receive, why, and how we protect it.",
+     "ckb": "ڕێز لە تایبەتمەندیت دەگرین. لێرە ڕوون دەکەینەوە چ زانیارییەک وەردەگرین، بۆچی، و چۆن دەیپارێزین."
+    },
+    "sections": [
+     {
+      "h": {
+       "ar": "المعلومات التي نستلمها",
+       "en": "Information we receive",
+       "ckb": "ئەو زانیارییانەی وەریدەگرین"
+      },
+      "p": {
+       "ar": "عند الطلب تكتب اسمك ورقم هاتفك ومحافظتك وعنوانك وأي ملاحظة. هذه المعلومات تُرسل منك مباشرة إلى رقم واتساب الخاص بالمتجر، ولا يحفظها الموقع في أي قاعدة بيانات.",
+       "en": "When you order, you enter your name, phone number, governorate, address and any note. This information goes from you directly to the store's WhatsApp number; the website does not save it in any database.",
+       "ckb": "لە کاتی داواکاری ناو و ژمارەی تەلەفۆن و پارێزگا و ناونیشان و هەر تێبینییەک دەنووسیت. ئەم زانیارییانە ڕاستەوخۆ لە تۆوە دەچن بۆ ژمارەی واتسئاپی فرۆشگاکە؛ ماڵپەڕەکە لە هیچ بنکەدراوەیەکدا هەڵیان ناگرێت."
+      }
+     },
+     {
+      "h": {
+       "ar": "لماذا نستخدمها",
+       "en": "Why we use it",
+       "ckb": "بۆچی بەکاریدەهێنین"
+      },
+      "p": {
+       "ar": "نستخدم معلوماتك فقط لتأكيد طلبك وتوصيله والتواصل معك بخصوصه، أو للرد على استفساراتك. لا نبيع معلوماتك ولا نؤجّرها لأي جهة.",
+       "en": "We use your information only to confirm and deliver your order, to contact you about it, or to answer your questions. We never sell or rent your information to anyone.",
+       "ckb": "زانیارییەکانت تەنها بۆ پشتڕاستکردنەوە و گەیاندنی داواکارییەکەت و پەیوەندیکردن پێتەوە یان وەڵامدانەوەی پرسیارەکانت بەکاردەهێنین. هەرگیز زانیارییەکانت نافرۆشین و بە کرێ نادەین."
+      }
+     },
+     {
+      "h": {
+       "ar": "مع من نشاركها",
+       "en": "Who we share it with",
+       "ckb": "لەگەڵ کێ بەشی دەکەین"
+      },
+      "p": {
+       "ar": "نشارك الاسم ورقم الهاتف والعنوان مع مندوب أو شركة التوصيل فقط، وبالقدر اللازم لإيصال طلبك.",
+       "en": "We share your name, phone number and address only with the courier or delivery company, and only as far as needed to deliver your order.",
+       "ckb": "ناو و ژمارەی تەلەفۆن و ناونیشان تەنها لەگەڵ گەیەنەر یان کۆمپانیای گەیاندن بەش دەکەین، و تەنها بەو ئەندازەیەی بۆ گەیاندنی داواکارییەکەت پێویستە."
+      }
+     },
+     {
+      "h": {
+       "ar": "ما يحفظه جهازك",
+       "en": "What your device stores",
+       "ckb": "ئەوەی ئامێرەکەت هەڵیدەگرێت"
+      },
+      "p": {
+       "ar": "يحفظ الموقع على جهازك فقط محتويات سلة الطلب واللغة التي اخترتها، حتى تبقى عند رجوعك. لا نستخدم ملفات تعريف إعلانية. تستطيع مسح هذه البيانات من إعدادات المتصفح في أي وقت.",
+       "en": "The website only stores your order bag and chosen language on your device, so they are still there when you return. We use no advertising cookies. You can clear this data from your browser settings at any time.",
+       "ckb": "ماڵپەڕەکە تەنها سەبەتەی داواکاری و زمانی هەڵبژێردراوت لەسەر ئامێرەکەت هەڵدەگرێت، بۆ ئەوەی کاتێک گەڕایتەوە بمێنن. هیچ کووکییەکی ڕیکلام بەکارناهێنین. دەتوانیت هەر کاتێک لە ڕێکخستنی وێبگەڕەکەت ئەم زانیارییانە بسڕیتەوە."
+      }
+     },
+     {
+      "h": {
+       "ar": "خدمات خارجية",
+       "en": "Third-party services",
+       "ckb": "خزمەتگوزارییە دەرەکییەکان"
+      },
+      "p": {
+       "ar": "نستخدم واتساب لاستلام الطلبات، وخرائط Google لعرض موقعنا، وخطوط Google لعرض النصوص. لكل خدمة سياسة خصوصية خاصة بها تنطبق عند استخدامها.",
+       "en": "We use WhatsApp to receive orders, Google Maps to show our location and Google Fonts to display text. Each service has its own privacy policy, which applies when you use it.",
+       "ckb": "واتسئاپ بۆ وەرگرتنی داواکاری، نەخشەی Google بۆ نیشاندانی شوێنەکەمان و فۆنتی Google بۆ نیشاندانی دەق بەکاردەهێنین. هەر خزمەتگوزارییەک سیاسەتی تایبەتمەندی خۆی هەیە."
+      }
+     },
+     {
+      "h": {
+       "ar": "حقوقك",
+       "en": "Your rights",
+       "ckb": "مافەکانت"
+      },
+      "p": {
+       "ar": "يحق لك أن تطلب معرفة المعلومات التي لدينا عنك أو تصحيحها أو حذف محادثة طلبك بعد إتمامه. أرسل طلبك عبر واتساب وننفذه خلال مدة معقولة.",
+       "en": "You may ask to see the information we hold about you, to correct it, or to delete your order conversation once the order is complete. Send your request on WhatsApp and we will act on it within a reasonable time.",
+       "ckb": "مافی ئەوەت هەیە داوا بکەیت ئەو زانیارییانەی لای ئێمەن ببینیت، ڕاستیان بکەیتەوە، یان دوای تەواوبوونی داواکارییەکە گفتوگۆکەی بسڕینەوە. داواکارییەکەت لە واتسئاپ بنێرە و لە ماوەیەکی گونجاودا جێبەجێی دەکەین."
+      }
+     },
+     {
+      "h": {
+       "ar": "حماية المعلومات",
+       "en": "Keeping information safe",
+       "ckb": "پاراستنی زانیاری"
+      },
+      "p": {
+       "ar": "يقتصر الاطلاع على الطلبات على فريق المتجر المسؤول عنها، ونحذف المعلومات التي لم نعد بحاجة إليها.",
+       "en": "Only the store team handling orders can see them, and we delete information we no longer need.",
+       "ckb": "تەنها تیمی فرۆشگا کە بەرپرسی داواکارییەکانە دەتوانێت بیانبینێت، و ئەو زانیارییانەی پێویستمان پێیان نییە دەیانسڕینەوە."
+      }
+     }
+    ]
    },
    {
-    "id": "shirt",
+    "id": "returns",
     "on": true,
-    "name": {
-     "ar": "القميص والربطة",
-     "en": "Shirt and tie",
-     "ckb": "کراس و بۆینباخ"
+    "title": {
+     "ar": "سياسة الاستبدال والإرجاع",
+     "en": "Exchange and returns policy",
+     "ckb": "سیاسەتی گۆڕینەوە و گەڕاندنەوە"
     },
-    "text": {
-     "ar": "قميص أبيض وربطة بلون هادئ، الأساس اللي تنبني عليه الإطلالة.",
-     "en": "A white shirt and a calm tie: the base the whole look is built on.",
-     "ckb": "کراسی سپی و بۆینباخی ڕەنگ ئارام: بنەمای هەموو ستایلەکە."
-    }
+    "intro": {
+     "ar": "نريدك تستلم بدلة تناسبك تماماً. إذا ما ناسبك القياس أو وصلك عيب، هذه الخطوات.",
+     "en": "We want you to receive a suit that fits you perfectly. If the size is wrong or something arrives damaged, here is what to do.",
+     "ckb": "دەمانەوێت قاتێک وەربگریت کە تەواو لەبەرت بێت. ئەگەر قەبارەکە گونجاو نەبوو یان کەموکوڕییەکی تێدابوو، ئەمە هەنگاوەکانە."
+    },
+    "sections": [
+     {
+      "h": {
+       "ar": "افحص طلبك عند الاستلام",
+       "en": "Check your order on delivery",
+       "ckb": "داواکارییەکەت لە کاتی وەرگرتن بپشکنە"
+      },
+      "p": {
+       "ar": "يحق لك فتح الطلب وفحصه أمام المندوب قبل الدفع. إذا كان المنتج مختلفاً عن طلبك أو فيه عيب، تستطيع رفض استلامه ولا تدفع شيئاً.",
+       "en": "You may open and check your order in front of the courier before paying. If the product differs from your order or is faulty, you can refuse it and pay nothing.",
+       "ckb": "مافی ئەوەت هەیە پێش پارەدان لە بەردەم گەیەنەر داواکارییەکە بکەیتەوە و بیپشکنیت. ئەگەر بەرهەمەکە جیاواز بوو لە داواکارییەکەت یان کەموکوڕی تێدابوو، دەتوانیت وەری نەگریت و هیچ پارە نەدەیت."
+      }
+     },
+     {
+      "h": {
+       "ar": "استبدال القياس",
+       "en": "Exchanging the size",
+       "ckb": "گۆڕینەوەی قەبارە"
+      },
+      "p": {
+       "ar": "- تستطيع طلب استبدال القياس خلال 3 أيام من تاريخ الاستلام.\n- يجب أن تكون القطعة بحالتها الأصلية، غير ملبوسة خارج القياس وغير مغسولة، ومع جميع قطعها وملحقاتها.\n- الاستبدال يتم حسب توفر القياس المطلوب، وإذا لم يتوفر نعرض عليك لوناً آخر أو إرجاع المبلغ.",
+       "en": "- You can ask to exchange the size within 3 days of delivery.\n- The item must be in its original condition: not worn beyond trying on, not washed, and with all its pieces and accessories.\n- Exchanges depend on the requested size being in stock; if it is not, we offer another colour or a refund.",
+       "ckb": "- دەتوانیت لە ماوەی ٣ ڕۆژ لە بەرواری وەرگرتن داوای گۆڕینەوەی قەبارە بکەیت.\n- دەبێت پارچەکە لە دۆخی ڕەسەنی خۆیدا بێت: جگە لە تاقیکردنەوە لەبەر نەکرابێت، نەشۆرابێت، و هەموو پارچە و پاشکۆکانی لەگەڵ بێت.\n- گۆڕینەوە بەپێی بەردەستبوونی قەبارەی داواکراوە؛ ئەگەر نەبوو، ڕەنگێکی تر یان گەڕاندنەوەی پارە پێشنیار دەکەین."
+      }
+     },
+     {
+      "h": {
+       "ar": "العيوب",
+       "en": "Faulty items",
+       "ckb": "کەموکوڕی"
+      },
+      "p": {
+       "ar": "إذا لاحظت عيباً في الخياطة أو القماش بعد الاستلام، أبلغنا خلال 48 ساعة مع صورة واضحة. نستبدل القطعة مجاناً ونتحمل أجور التوصيل كاملة.",
+       "en": "If you notice a sewing or fabric fault after delivery, tell us within 48 hours with a clear photo. We replace the item free of charge and cover all delivery costs.",
+       "ckb": "ئەگەر دوای وەرگرتن کەموکوڕییەکت لە دوورین یان قوماشدا بینی، لە ماوەی ٤٨ کاتژمێردا لەگەڵ وێنەیەکی ڕوون ئاگادارمان بکەرەوە. بەخۆڕایی پارچەکە دەگۆڕین و هەموو کرێی گەیاندن دەدەین."
+      }
+     },
+     {
+      "h": {
+       "ar": "أجور التوصيل عند الاستبدال",
+       "en": "Delivery fees for exchanges",
+       "ckb": "کرێی گەیاندن لە کاتی گۆڕینەوە"
+      },
+      "p": {
+       "ar": "عند استبدال القياس بطلب منك، تتحمل أجور توصيل الاستبدال فقط. وإذا كان الخطأ منا في القياس أو اللون أو كان في القطعة عيب، نتحمل الأجور كاملة.",
+       "en": "When you ask to exchange a size, you pay the delivery fee for the exchange only. If we sent the wrong size or colour, or the item is faulty, we cover all fees.",
+       "ckb": "کاتێک بە داوای خۆت قەبارە دەگۆڕیت، تەنها کرێی گەیاندنی گۆڕینەوەکە دەدەیت. ئەگەر هەڵەی ئێمە بوو لە قەبارە یان ڕەنگدا، یان پارچەکە کەموکوڕی تێدابوو، هەموو کرێکان دەدەین."
+      }
+     },
+     {
+      "h": {
+       "ar": "ما لا يمكن استبداله",
+       "en": "Items that cannot be exchanged",
+       "ckb": "ئەوەی ناگۆڕدرێتەوە"
+      },
+      "p": {
+       "ar": "- القطع التي جرى عليها تعديل أو تقصير بطلب من الزبون.\n- القطع الملبوسة أو المغسولة أو التي أُزيلت علاماتها.\n- القطع المباعة ضمن تخفيضات نهائية إذا ذُكر ذلك بوضوح وقت الطلب، مع بقاء حقك في حال وجود عيب.",
+       "en": "- Items altered or shortened at the customer's request.\n- Items that have been worn, washed or had their labels removed.\n- Items sold in a final sale when this was clearly stated at the time of the order; your right to a remedy for a fault still applies.",
+       "ckb": "- پارچەکانی بە داوای کڕیار دەستکاری یان کورت کراون.\n- پارچەکانی لەبەرکراو، شۆراو یان نیشانەکانیان لابراوە.\n- پارچەکانی لە داشکاندنی کۆتاییدا فرۆشراون ئەگەر لە کاتی داواکاریدا بە ڕوونی وترابێت؛ مافت لە حاڵەتی کەموکوڕیدا دەمێنێت."
+      }
+     },
+     {
+      "h": {
+       "ar": "كيف تطلب الاستبدال",
+       "en": "How to request an exchange",
+       "ckb": "چۆن داوای گۆڕینەوە دەکەیت"
+      },
+      "p": {
+       "ar": "راسلنا على واتساب واذكر اسمك ورقم الطلب أو رقم هاتفك والقياس الذي تريده. نرتب معك موعد استلام القطعة وتسليم البديلة.",
+       "en": "Message us on WhatsApp with your name, order or phone number and the size you want. We will arrange a time to collect the item and deliver the replacement.",
+       "ckb": "لە واتسئاپ نامەمان بۆ بنێرە و ناو و ژمارەی داواکاری یان تەلەفۆن و ئەو قەبارەیەی دەتەوێت بنووسە. کاتێک بۆ وەرگرتنی پارچەکە و گەیاندنی جێگرەوەکە ڕێک دەخەین."
+      }
+     }
+    ]
    },
    {
-    "id": "vest",
+    "id": "shipping",
     "on": true,
-    "name": {
-     "ar": "الصدرية",
-     "en": "Waistcoat",
-     "ckb": "جلێت"
+    "title": {
+     "ar": "سياسة التوصيل",
+     "en": "Delivery policy",
+     "ckb": "سیاسەتی گەیاندن"
     },
-    "text": {
-     "ar": "من نفس القماش، ترسم الخصر وتكمّل القطع الثلاث.",
-     "en": "Cut from the same cloth; it shapes the waist and completes the three pieces.",
-     "ckb": "لە هەمان قوماش؛ کەمەر ڕێک دەکات و سێ پارچەکە تەواو دەکات."
-    }
-   },
-   {
-    "id": "pocket",
-    "on": true,
-    "name": {
-     "ar": "جيب الصدر",
-     "en": "Breast pocket",
-     "ckb": "گیرفانی سنگ"
+    "intro": {
+     "ar": "نوصل لكل محافظات العراق، والدفع عند الاستلام.",
+     "en": "We deliver to every governorate in Iraq, with cash on delivery.",
+     "ckb": "بۆ هەموو پارێزگاکانی عێراق دەگەیەنین، پارەدان لە کاتی وەرگرتن."
     },
-    "text": {
-     "ar": "مكان منديل الجيب، لمسة صغيرة يعرفها أصحاب الذوق.",
-     "en": "Home of the pocket square, a small touch people of taste notice.",
-     "ckb": "شوێنی دەسمالی گیرفان، وردەکارییەکی بچووک کە خاوەن سەلیقەکان دەیناسن."
-    }
-   },
-   {
-    "id": "buttons",
-    "on": true,
-    "name": {
-     "ar": "الأزرار",
-     "en": "Buttons",
-     "ckb": "دوگمەکان"
-    },
-    "text": {
-     "ar": "زرّان بخياطة متقنة. القاعدة: الزر السفلي يبقى مفتوح.",
-     "en": "Two neatly sewn buttons. The rule: leave the bottom one undone.",
-     "ckb": "دوو دوگمەی بە وردی دوورراو. یاسا: دوگمەی خوارەوە کراوە بهێڵە."
-    }
-   },
-   {
-    "id": "flaps",
-    "on": true,
-    "name": {
-     "ar": "الجيوب الجانبية",
-     "en": "Flap pockets",
-     "ckb": "گیرفانەکانی لاتەنیشت"
-    },
-    "text": {
-     "ar": "جيوب بغطاء تحافظ على خط الجاكيت نظيف.",
-     "en": "Flap pockets that keep the line of the jacket clean.",
-     "ckb": "گیرفانی سەرپۆشدار کە هێڵی چاکەتەکە پاک دەهێڵێتەوە."
-    }
-   },
-   {
-    "id": "cuff",
-    "on": true,
-    "name": {
-     "ar": "طرف الكم",
-     "en": "Sleeve cuff",
-     "ckb": "سەری قۆڵ"
-    },
-    "text": {
-     "ar": "طول مضبوط يبيّن سنتيمتر من القميص، مع أزرار الكم.",
-     "en": "The right length to show a centimetre of shirt, with cuff buttons.",
-     "ckb": "درێژییەکی ڕێک کە سانتیمەترێک لە کراسەکە نیشان دەدات، لەگەڵ دوگمەی قۆڵ."
-    }
-   },
-   {
-    "id": "trousers",
-    "on": true,
-    "name": {
-     "ar": "كسرة البنطلون",
-     "en": "Trouser crease",
-     "ckb": "چینی پانتۆڵ"
-    },
-    "text": {
-     "ar": "كسرة مستقيمة من الخصر للقدم، تطوّل القامة.",
-     "en": "A straight crease from waist to shoe that lengthens the figure.",
-     "ckb": "چینێکی ڕاست لە کەمەرەوە بۆ پێ کە باڵا درێژتر نیشان دەدات."
-    }
-   },
-   {
-    "id": "vent",
-    "on": true,
-    "name": {
-     "ar": "الفتحة الخلفية",
-     "en": "Back vent",
-     "ckb": "کونی پشتەوە"
-    },
-    "text": {
-     "ar": "فتحة بالظهر تخلي الجاكيت مرتاح وأنت قاعد أو ماشي.",
-     "en": "A vent at the back so the jacket sits easy when you sit or walk.",
-     "ckb": "کونێک لە پشتەوە بۆ ئەوەی چاکەتەکە لە دانیشتن و ڕۆیشتندا ئاسوودە بێت."
-    }
-   },
-   {
-    "id": "collar",
-    "on": true,
-    "name": {
-     "ar": "الياقة الخلفية",
-     "en": "Back collar",
-     "ckb": "یەخەی پشتەوە"
-    },
-    "text": {
-     "ar": "ياقة تلتف على الرقبة بدون فراغ، علامة الخياطة الجيدة.",
-     "en": "A collar that hugs the neck with no gap, the mark of good tailoring.",
-     "ckb": "یەخەیەک کە بێ بۆشایی دەورەی مل دەدات، نیشانەی دوورینی باش."
-    }
+    "sections": [
+     {
+      "h": {
+       "ar": "مناطق التوصيل",
+       "en": "Where we deliver",
+       "ckb": "ناوچەکانی گەیاندن"
+      },
+      "p": {
+       "ar": "نوصل إلى جميع محافظات العراق الثماني عشرة، بما فيها محافظات إقليم كوردستان.",
+       "en": "We deliver to all eighteen governorates of Iraq, including the governorates of the Kurdistan Region.",
+       "ckb": "بۆ هەموو هەژدە پارێزگاکەی عێراق دەگەیەنین، لەوانە پارێزگاکانی هەرێمی کوردستان."
+      }
+     },
+     {
+      "h": {
+       "ar": "أجور التوصيل",
+       "en": "Delivery fee",
+       "ckb": "کرێی گەیاندن"
+      },
+      "p": {
+       "ar": "أجور التوصيل 5,000 دينار عراقي للطلب الواحد إلى أي محافظة، وتظهر في ملخص الطلب قبل إرساله.",
+       "en": "The delivery fee is 5,000 Iraqi dinars per order to any governorate, and it is shown in the order summary before you send it.",
+       "ckb": "کرێی گەیاندن ٥٬٠٠٠ دیناری عێراقییە بۆ هەر داواکارییەک بۆ هەر پارێزگایەک، و پێش ناردن لە پوختەی داواکاریدا دەردەکەوێت."
+      }
+     },
+     {
+      "h": {
+       "ar": "مدة التوصيل",
+       "en": "Delivery time",
+       "ckb": "ماوەی گەیاندن"
+      },
+      "p": {
+       "ar": "- بغداد: خلال يوم إلى يومي عمل من تأكيد الطلب.\n- باقي المحافظات: خلال يومين إلى خمسة أيام عمل.\nهذه المدد تقديرية وقد تتأخر في العطل الرسمية أو الظروف الاستثنائية، ونبلغك بأي تأخير.",
+       "en": "- Baghdad: one to two working days after the order is confirmed.\n- Other governorates: two to five working days.\nThese times are estimates and may be longer during public holidays or exceptional circumstances; we will tell you about any delay.",
+       "ckb": "- بەغدا: یەک بۆ دوو ڕۆژی کار دوای پشتڕاستکردنەوەی داواکاری.\n- پارێزگاکانی تر: دوو بۆ پێنج ڕۆژی کار.\nئەم ماوانە خەمڵێنراون و لەوانەیە لە پشووە فەرمییەکان یان بارودۆخی نائاسایی درێژتر بن؛ ئاگادارت دەکەینەوە."
+      }
+     },
+     {
+      "h": {
+       "ar": "الاستلام",
+       "en": "Receiving your order",
+       "ckb": "وەرگرتنی داواکاری"
+      },
+      "p": {
+       "ar": "يتصل بك المندوب قبل الوصول. افحص الطلب أمامه ثم ادفع المبلغ نقداً. تأكد أن رقم هاتفك صحيح وأنه متاح للاتصال.",
+       "en": "The courier calls you before arriving. Check the order in front of them, then pay in cash. Make sure your phone number is correct and reachable.",
+       "ckb": "گەیەنەر پێش گەیشتن پەیوەندیت پێوە دەکات. لە بەردەمی داواکارییەکە بپشکنە و پاشان بە نەختی پارە بدە. دڵنیابە ژمارەی تەلەفۆنەکەت دروستە و بەردەستە."
+      }
+     },
+     {
+      "h": {
+       "ar": "تعذّر التوصيل",
+       "en": "If delivery fails",
+       "ckb": "ئەگەر گەیاندن نەکرا"
+      },
+      "p": {
+       "ar": "إذا تعذّر الوصول إليك بعد محاولتين، أو رفضت الطلب بدون سبب يتعلق بالمنتج، نلغي الطلب، وقد نطلب أجور التوصيل عند إعادة إرساله.",
+       "en": "If we cannot reach you after two attempts, or you refuse the order for a reason unrelated to the product, we cancel the order and may charge the delivery fee if it is sent again.",
+       "ckb": "ئەگەر دوای دوو هەوڵ نەگەیشتینە تۆ، یان بەبێ هۆکارێکی پەیوەست بە بەرهەمەکە داواکارییەکەت ڕەتکردەوە، داواکارییەکە هەڵدەوەشێنینەوە و لەوانەیە لە ناردنەوەیدا کرێی گەیاندن داوا بکەین."
+      }
+     }
+    ]
    }
   ]
  }

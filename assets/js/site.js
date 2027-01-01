@@ -22,7 +22,7 @@
   const socLinks = () => { const c = D.company; return [["instagram", c.instagram, "Instagram"], ["facebook", c.facebook, "Facebook"], ["wa", waHello(), t("whatsapp")], ["pin", c.mapUrl || (c.lat ? `https://maps.google.com/?q=${c.lat},${c.lng}` : ""), t("location")]].filter((x) => x[1]).map(([k, u, l]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(l)}" title="${esc(l)}">${I(k)}</a>`).join(""); };
   function header() {
     const c = D.company, here = (p) => (page === p ? ' aria-current="page"' : "");
-    const links = `<a href="index.html"${here("home")}>${t("home")}</a>${(D.anatomy || {}).on !== false ? `<a href="suit.html"${here("suit")}>${t("anatomy")}</a>` : ""}<a href="shop.html"${page === "shop" || page === "men" || page === "women" ? ' aria-current="page"' : ""}>${t("shop")}</a><a href="index.html#contact">${t("contact")}</a>`;
+    const links = `<a href="index.html"${here("home")}>${t("home")}</a><a href="shop.html"${page === "shop" || page === "men" || page === "women" ? ' aria-current="page"' : ""}>${t("shop")}</a><a href="index.html#contact">${t("contact")}</a>`;
     $("#hdr").innerHTML = `<div class="hdr-in">
       <a class="brand" href="index.html" aria-label="${esc(L(c.name))}"><img src="${esc(M.src(c.logo))}" alt="" width="44" height="44"><span><b>${esc(L(c.short))}</b><small>${esc(L(c.tagline))}</small></span></a>
       <nav class="nav" id="nav">${links}<div class="nav-soc">${socLinks()}</div><div class="nav-langs">${Object.keys(M.LANGS).map((l) => `<button data-lang="${l}" class="${M.lang === l ? "on" : ""}">${M.LANGS[l].label}</button>`).join("")}</div></nav>
@@ -42,8 +42,9 @@
     const c = D.company, soc = [["instagram", c.instagram], ["facebook", c.facebook], ["tiktok", c.tiktok]].filter((x) => x[1]);
     $("#ftr").innerHTML = `<div class="wrap ftr-in">
       <div class="ftr-brand"><img src="${esc(M.src(c.logo))}" alt="" width="60" height="60"><div><b>${esc(L(c.name))}</b><span>${esc(L(c.tagline))}</span></div></div>
-      <div class="ftr-col"><h4>${t("pages")}</h4><a href="index.html">${t("home")}</a>${(D.anatomy || {}).on !== false ? `<a href="suit.html">${t("anatomy")}</a>` : ""}<a href="shop.html">${t("shop")}</a></div><div class="ftr-col"><h4>${t("shop")}</h4><a href="shop.html#men">${t("sec_men")}</a><a href="shop.html#women">${t("sec_women")}</a></div>
+      <div class="ftr-col"><h4>${t("pages")}</h4><a href="index.html">${t("home")}</a><a href="shop.html">${t("shop")}</a></div><div class="ftr-col"><h4>${t("shop")}</h4><a href="shop.html#men">${t("sec_men")}</a><a href="shop.html#women">${t("sec_women")}</a></div>
       <div class="ftr-col"><h4>${t("contact")}</h4><a href="tel:${esc(c.phone.replace(/\s/g, ""))}" dir="ltr">${esc(c.phone)}</a><a href="${esc(waHello())}" target="_blank" rel="noopener">${t("whatsapp")}</a>${c.mapUrl ? `<a href="${esc(c.mapUrl)}" target="_blank" rel="noopener">${t("location")}</a>` : ""}</div>
+      <div class="ftr-col"><h4>${t("legal")}</h4>${legalDocs().map((d) => `<a href="${esc(d.id)}.html">${esc(L(d.title))}</a>`).join("")}</div>
       <div class="ftr-col"><h4>${t("follow")}</h4><div class="soc">${socLinks()}</div></div>
     </div><div class="wrap ftr-bot"><span>© ${new Date().getFullYear()} ${esc(L(c.name))} · ${t("rights")}</span><span class="ftr-en">${esc(c.name.en)}</span></div>`;
   }
@@ -90,13 +91,13 @@
   function home() {
     const H = D.home, S = H.sections || {};
     let h = hero(H);
-    const order = (H.order && H.order.length ? H.order : ["statement", "teaser", "shelf", "story", "steps", "cta", "contact"]);
+    const order = (H.order && H.order.length ? H.order : ["statement", "showroom", "shelf", "rail", "story", "steps", "cta", "contact"]);
     const B = {
       statement: () => `<section class="statement wrap" id="statement"><p class="st-words ${on("statement") ? "" : "lit-all"}">${words(L(H.statement))}</p>
         <div class="figs">${H.figures.map((f, i) => `<div class="fig rv" style="--d:${i * 80}ms"><b>${esc(f.value)}</b><span>${esc(L(f.label))}</span></div>`).join("")}</div></section>`,
       story: () => story(H.story),
       cats: () => catsHome(H.cats || {}),
-      teaser: () => teaser(H.teaser || {}),
+      showroom: () => { const it = in360(); return it.length > 2 ? showroom(H.showroom || {}, it) : ""; },
       rail: () => { const it = visible().filter((p) => p.cut && p.rail !== false); return it.length ? rail(H.rail || {}, it) : ""; },
       doors: () => doors(H.doors),
       shelf: () => { const list = visible().filter((p) => p.featured !== false).slice(0, Number(H.shelf.count) || 4); return list.length ? `<section class="shelf-s" id="shelf">${secHead(H.shelf.title, H.shelf.sub, t("store"))}<div class="wrap">${shelf(list)}</div><div class="center rv"><a class="btn btn-line" href="shop.html">${t("view_all")}${I("arrow", "flip")}</a></div></section>` : ""; },
@@ -108,6 +109,7 @@
     $("#main").innerHTML = h;
     heroRun(); statementRun();
     if ($("#story")) storyRun(H.story);
+    if ($("#ringStage")) ringRun(in360());
     if ($("#railBox")) railRun(visible().filter((p) => p.cut && p.rail !== false));
     doorsRun(); stackRun();
   }
@@ -274,83 +276,70 @@
     addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); paint();
   }
 
-  /* ================= suit anatomy: a real 3D suit with labelled parts ================= */
-  const in3d = () => visible().filter((p) => p.in3d !== false && p.cat === "men");
-  const m3dOf = (p) => Object.assign({}, p.m3d || {}, { color: (p.m3d && p.m3d.color) || p.color || "#1f2a48" });
-  function anatomyPage() {
-    const A = D.anatomy || {}, items = in3d(), parts = (A.parts || []).filter((x) => x.on !== false);
-    if (A.on === false || !items.length) { $("#main").innerHTML = `<section class="wrap empty-s"><h1 class="h2">${t("coming")}</h1></section>`; return; }
-    const railItems = visible().filter((p) => p.cut && p.rail !== false);
-    $("#main").innerHTML = `<section class="pg-hero type suit-hero"><div class="pg-shade"></div><div class="wrap pg-c"><span class="eyebrow">${esc(L(A.eyebrow) || "360°")}</span><h1 class="display">${hl(L(A.title))}</h1><p class="lead">${esc(L(A.sub))}</p></div></section>
-      <section class="ana wrap" id="ana">
-        <div class="ana-stage" id="anaStage" tabindex="0" aria-label="360°">
-          <div class="ana-glow"></div><div class="ana-gl" id="anaGl"><img class="ana-fb" src="${esc(M.src((items[0].images || [])[0] || ""))}" alt=""></div>
-          <div class="ana-dots" id="anaDots">${parts.map((x, i) => `<button class="ana-dot" data-part="${esc(x.id)}" aria-label="${esc(L(x.name))}"><i>${i + 1}</i><span>${esc(L(x.name))}</span></button>`).join("")}</div>
-          <div class="ana-bar"><button class="ana-b" data-turn="-45" aria-label="-45°">${I("right", "flip-rtl")}</button><span class="ana-deg" id="anaDeg">0°</span><button class="ana-b" id="anaPlay" aria-label="play">${I("rotate")}</button><button class="ana-b" data-turn="45" aria-label="+45°">${I("right", "flip-ltr")}</button></div>
-          <div class="drag-hint">${I("rotate")}<span>${t("drag")}</span></div>
+  /* ================= 360° showroom: the real suit photos on a lit turntable ring ================= */
+  const in360 = () => visible().filter((p) => p.in360 !== false && (p.images || [])[0]);
+  function showroom(S, items) {
+    return `<section class="ring-s" id="showroom">${secHead(S.title, S.sub, "360°")}
+      <div class="wrap ring-w">
+        <div class="ring-stage" id="ringStage" tabindex="0" aria-label="360°" style="--n:${items.length}">
+          <div class="ring-beam" aria-hidden="true"></div><div class="ring-flare" aria-hidden="true"></div>
+          <div class="ring" id="ring">${items.map((p, i) => `<button class="rg-it" data-i="${i}" aria-label="${esc(M.plain(L(p.name)))}"><img src="${esc(M.src(p.images[0]))}" alt="" draggable="false" loading="lazy"><span class="rg-sheen"></span></button>`).join("")}</div>
+          <div class="ring-floor" aria-hidden="true"><i></i></div>
+          <div class="ring-ctl"><button class="ana-b" data-step="-1" aria-label="${t("prev")}">${I("right", "flip-rtl")}</button><span class="ring-deg" id="ringDeg">0°</span><button class="ana-b" data-step="1" aria-label="${t("next")}">${I("right", "flip-ltr")}</button></div>
         </div>
-        <aside class="ana-side">
-          <div class="ana-prod" id="anaProd"></div>
-          <h3 class="ana-h">${esc(L(A.partsTitle) || t("parts"))}</h3>
-          <ol class="ana-parts">${parts.map((x, i) => `<li><button data-part="${esc(x.id)}"><i>${String(i + 1).padStart(2, "0")}</i><span><b>${esc(L(x.name))}</b><small>${esc(L(x.text))}</small></span></button></li>`).join("")}</ol>
-        </aside>
-      </section>
-      ${A.rail !== false && railItems.length ? rail(D.home.rail || {}, railItems) : ""}
-      <section class="go-store"><div class="wrap go-in rv"><h2 class="h2">${hl(L(A.ctaTitle) || t("store"))}</h2><a class="btn btn-gold" href="shop.html">${esc(L(A.ctaBtn) || t("go_store"))}${I("arrow", "flip")}</a></div></section>${contact()}`;
-    anaRun(items, parts);
-    if ($("#railBox")) railRun(railItems);
+        <div class="ring-info" id="ringInfo" aria-live="polite"></div>
+      </div></section>`;
   }
-  function anaRun(items, parts) {
-    const stage = $("#anaStage"), host = $("#anaGl"), dots = $("#anaDots"), A = D.anatomy || {};
-    const speed = clamp(Number(A.speed) || 18, 6, 80);
-    let g = null, a = 20, vel = 0, drag = null, cur = 0, goal = null, auto = on("ringSpin"), last = performance.now(), hold = 0, active = "";
-    function info() {
-      const p = items[cur];
-      $("#anaProd").innerHTML = `<span class="eyebrow">${t("pick_color")}</span><h2>${esc(M.plain(L(p.name)))}</h2><div class="rm-row">${priceHtml(p, "big")}</div>
-        ${items.length > 1 ? `<div class="sw-row">${items.map((x, i) => `<button class="sw${i === cur ? " on" : ""}" style="--c:${esc(m3dOf(x).color)}" data-sw="${i}" title="${esc(M.plain(L(x.name)))}"></button>`).join("")}</div>` : ""}
-        <div class="row-btns"><button class="btn btn-line sm" data-open="${esc(p.id)}">${t("details")}</button>${p.soldOut ? "" : `<button class="btn btn-wa sm" data-wa="${esc(p.id)}">${I("wa")}${t("order_wa")}</button>`}</div>`;
-      $$("[data-sw]").forEach((b) => (b.onclick = () => pick(+b.dataset.sw)));
+  function ringRun(items) {
+    const stage = $("#ringStage"), ring = $("#ring"), els = $$(".rg-it", ring), n = items.length, step = 360 / n;
+    const speed = clamp(Number((D.home.showroom || {}).speed) || 30, 8, 120), auto = on("ringSpin");
+    let a = 0, vel = 0, drag = null, goal = null, hold = 0, last = performance.now(), cur = -1, R = 0;
+    function layout() {
+      const w = els[0] ? els[0].offsetWidth : 240;
+      R = Math.round((w / 2) / Math.tan(Math.PI / Math.max(n, 3)) * 1.18 + 20);
+      els.forEach((el, i) => (el.style.transform = `rotateY(${i * step}deg) translateZ(${R}px)`));
+      ring.style.setProperty("--r", R + "px");
     }
-    function pick(i) { cur = i; info(); if (g) { stage.classList.add("swap"); g.load(m3dOf(items[i])).then(() => setTimeout(() => stage.classList.remove("swap"), 120)); } }
-    function focus(id) {
-      active = id; $$("[data-part]").forEach((b) => b.classList.toggle("on", b.dataset.part === id));
-      if (!g) return;
-      let t0 = g.faceAngle(id), d = ((t0 - a) % 360 + 540) % 360 - 180; goal = a + d; hold = performance.now() + 4000;
+    function info(i) {
+      const p = items[i];
+      $("#ringInfo").innerHTML = `<span class="rm-n">${String(i + 1).padStart(2, "0")} <i>/ ${String(n).padStart(2, "0")}</i></span><h3>${esc(M.plain(L(p.name)))}</h3><p>${esc(L(p.desc))}</p>
+        <div class="rm-row">${priceHtml(p, "big")}</div>
+        <div class="row-btns"><button class="btn btn-gold" data-open="${esc(p.id)}">${t("details")}</button>${p.soldOut ? `<span class="flag out">${t("sold_out")}</span>` : `<button class="btn btn-wa" data-wa="${esc(p.id)}">${I("wa")}${t("order_wa")}</button>`}</div>`;
     }
-    $$("[data-part]").forEach((b) => (b.onclick = (e) => { e.stopPropagation(); focus(b.dataset.part === active ? "" : b.dataset.part); }));
-    $$("[data-turn]", stage).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); goal = a + Number(b.dataset.turn) * (document.dir === "rtl" ? -1 : 1); hold = performance.now() + 2500; }));
-    $("#anaPlay").onclick = (e) => { e.stopPropagation(); auto = !auto; $("#anaPlay").classList.toggle("off", !auto); };
-    function place() {
-      if (!g) return;
-      for (const sp of g.spots()) {
-        const b = dots.querySelector(`[data-part="${sp.id}"]`); if (!b) continue;
-        b.style.transform = `translate(${sp.x.toFixed(1)}px,${sp.y.toFixed(1)}px)`; b.classList.toggle("vis", sp.vis);
-      }
+    function paint() {
+      ring.style.transform = `translateZ(calc(var(--r) * -1)) rotateY(${(-a).toFixed(2)}deg)`;
+      let best = 0, bv = -2;
+      els.forEach((el, i) => {
+        const c = Math.cos(((i * step - a) * Math.PI) / 180);
+        if (c > bv) { bv = c; best = i; }
+        el.style.setProperty("--lit", Math.max(0, c).toFixed(3));
+      });
+      if (best !== cur) { cur = best; els.forEach((el, i) => el.classList.toggle("front", i === cur)); info(cur); }
+      $("#ringDeg").textContent = Math.round(((a % 360) + 360) % 360) + "°";
     }
+    const snap = () => { goal = Math.round(a / step) * step; };
     function tick(now) {
       if (!document.body.contains(stage)) return;
       requestAnimationFrame(tick);
       const dt = Math.min(50, now - last); last = now;
       if (!drag) {
-        if (goal !== null) { a += (goal - a) * 0.12; if (Math.abs(goal - a) < 0.05) { a = goal; goal = null; } }
-        else if (Math.abs(vel) > 0.05) { a += vel; vel *= 0.94; hold = now + 1200; }
-        else if (auto && now > hold) a += (360 / (speed * 1000)) * dt;
+        if (goal !== null) { a += (goal - a) * 0.1; if (Math.abs(goal - a) < 0.05) { a = goal; goal = null; hold = now + 2600; } }
+        else if (Math.abs(vel) > 0.08) { a += vel; vel *= 0.93; if (Math.abs(vel) <= 0.08) snap(); }
+        else if (auto && now > hold && !stage.matches(":hover")) a += (360 / (speed * 1000)) * dt;
       }
-      $("#anaDeg").textContent = Math.round(((a % 360) + 360) % 360) + "°";
-      if (g) { g.set(a); if (g.render()) place(); }
+      paint();
     }
-    stage.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; drag = { x: e.clientX, a, lx: e.clientX }; vel = 0; goal = null; stage.setPointerCapture(e.pointerId); stage.classList.add("grab"); });
-    stage.addEventListener("pointermove", (e) => { if (!drag) return; vel = (e.clientX - drag.lx) * 0.45; drag.lx = e.clientX; a = drag.a + (e.clientX - drag.x) * 0.45; });
-    const end = () => { if (!drag) return; drag = null; hold = performance.now() + 1500; stage.classList.remove("grab"); };
-    stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
-    stage.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") vel = -7; if (e.key === "ArrowRight") vel = 7; });
-    info(); requestAnimationFrame(tick);
-    if (!window.WebGLRenderingContext) return;
-    import(new URL("assets/js/suit3d.js", document.baseURI).href).then((m) => {
-      if (!document.body.contains(stage)) return;
-      g = m.mount(host, { exposure: Number(A.exposure) || 1.05 });
-      return g.load(m3dOf(items[cur])).then(() => { stage.classList.add("gl"); if (parts[0] && A.openFirst) focus(parts[0].id); });
-    }).catch((e) => console.warn("3D off", e));
+    const dir = document.dir === "rtl" ? -1 : 1;
+    stage.addEventListener("pointerdown", (e) => { if (e.target.closest(".ring-ctl")) return; drag = { x: e.clientX, a, lx: e.clientX, moved: 0 }; vel = 0; goal = null; stage.classList.add("grab"); });
+    addEventListener("pointermove", (e) => { if (!drag) return; const dx = e.clientX - drag.lx; drag.moved += Math.abs(dx); vel = -dx * 0.25; drag.lx = e.clientX; a = drag.a - (e.clientX - drag.x) * 0.25; });
+    addEventListener("pointerup", (e) => {
+      if (!drag) return; const moved = drag.moved; drag = null; stage.classList.remove("grab");
+      if (moved < 6) { const it = e.target.closest && e.target.closest(".rg-it"); if (it) { const i = +it.dataset.i; if (i === cur) openProduct(items[i].id); else { const d = ((i * step - a) % 360 + 540) % 360 - 180; goal = a + d; } return; } }
+      if (Math.abs(vel) <= 0.08) snap();
+    });
+    $$("[data-step]", stage).forEach((b) => (b.onclick = () => { goal = Math.round(a / step) * step + Number(b.dataset.step) * step * dir; }));
+    stage.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") goal = Math.round(a / step) * step - step; if (e.key === "ArrowRight") goal = Math.round(a / step) * step + step; if (e.key === "Enter") openProduct(items[cur].id); });
+    layout(); addEventListener("resize", layout); paint(); requestAnimationFrame(tick);
   }
 
   /* ================= clothes rail (reel DhYKknYAgDw) ================= */
@@ -487,13 +476,17 @@
     </div></section>`;
   }
 
-  function teaser(T) {
-    if ((D.anatomy || {}).on === false) return "";
-    const img = T.image || "assets/img/shop-navy.jpg";
-    return `<section class="teaser" id="teaser"><div class="wrap tz-in">
-      <a class="tz-img rv" href="suit.html"><img src="${esc(M.src(img))}" alt="" loading="lazy"><span class="tz-360">360°</span></a>
-      <div class="tz-txt rv"><span class="eyebrow">${esc(L(T.eyebrow) || t("anatomy"))}</span><h2 class="h2">${hl(L(T.title))}</h2><p class="lead">${esc(L(T.sub))}</p>
-        <div class="row-btns"><a class="btn btn-gold" href="suit.html">${esc(L(T.btn) || t("anatomy"))}${I("arrow", "flip")}</a><a class="btn btn-line" href="shop.html">${t("go_store")}</a></div></div></div></section>`;
+  /* ================= legal pages (Iraq) ================= */
+  const legalDocs = () => ((D.legal || {}).docs || []).filter((d) => d.on !== false);
+  function legalPage() {
+    const G = D.legal || {}, docs = legalDocs(), id = document.body.dataset.doc, d = docs.find((x) => x.id === id) || docs[0];
+    if (!d) { $("#main").innerHTML = `<section class="wrap empty-s"><h1 class="h2">${t("coming")}</h1></section>`; return; }
+    const c = D.company;
+    $("#main").innerHTML = `<section class="pg-hero type lg-hero"><div class="wrap pg-c"><h1 class="display">${esc(L(d.title))}</h1><p class="lead">${esc(L(d.intro))}</p><p class="lg-date">${t("updated")}: <time>${esc(G.updated || "")}</time></p></div></section>
+      <section class="legal wrap"><nav class="lg-nav" aria-label="${t("legal")}">${docs.map((x) => `<a href="${esc(x.id)}.html"${x.id === d.id ? ' aria-current="page"' : ""}>${esc(L(x.title))}</a>`).join("")}</nav>
+        <article class="lg-doc">${(d.sections || []).map((x, i) => `<section class="lg-sec" id="s${i + 1}"><h2>${esc(L(x.h))}</h2>${String(L(x.p) || "").split(/\n+/).filter(Boolean).map((para) => /^[-•]\s*/.test(para) ? `<p class="lg-li">${esc(para.replace(/^[-•]\s*/, ""))}</p>` : `<p>${esc(para)}</p>`).join("")}</section>`).join("")}
+          <aside class="lg-card"><h2>${t("legal_who")}</h2><p><b>${esc(L(G.owner) || L(c.name))}</b></p>${L(c.address) || L(G.address) ? `<p>${esc(L(c.address) || L(G.address))}</p>` : ""}<p>${t("phone")}: <a href="tel:${esc(c.phone.replace(/\s/g, ""))}" dir="ltr">${esc(c.phone)}</a></p><p><a class="btn btn-wa sm" target="_blank" rel="noopener" href="${esc(waHello())}">${I("wa")}${t("whatsapp")}</a></p></aside>
+        </article></section>`;
   }
 
   /* ================= categories ================= */
@@ -659,7 +652,7 @@
         <input name="addr" placeholder="${t("address")}">
         <textarea name="note" rows="2" placeholder="${t("note")}"></textarea>
         <div class="dr-sum" id="drSum"></div><p class="err" id="drErr" hidden></p>
-        <button class="btn btn-wa full" type="submit">${I("wa")}${t("send_order")}</button><p class="hint">${t("cod")}</p></form></aside>`, "drawer");
+        <p class="dr-agree">${t("agree_pre")} <a href="terms.html">${t("terms")}</a> · <a href="returns.html">${t("returns")}</a> · <a href="privacy.html">${t("privacy")}</a></p><button class="btn btn-wa full" type="submit">${I("wa")}${t("send_order")}</button><p class="hint">${t("cod")}</p></form></aside>`, "drawer");
     const draw = () => {
       const items = M.bag.items();
       $("#drList", el).innerHTML = items.length ? items.map((x, i) => { const p = D.products.find((q) => q.id === x.id), pr = M.price(p);
@@ -746,11 +739,12 @@
   }
 
   function render() {
-    const titles = { home: L(D.company.tagline), shop: t("shop"), men: t("men"), women: t("women"), suit: t("anatomy") };
+    const doc = legalDocs().find((d) => d.id === document.body.dataset.doc);
+    const titles = { home: L(D.company.tagline), shop: t("shop"), men: t("men"), women: t("women"), legal: doc ? L(doc.title) : t("legal") };
     document.title = L(D.company.name) + " | " + (titles[page] || "");
     D.products.forEach((p) => { if (p.track && p.stock) { const sz = sizesOf(p); if (sz.length && sz.every((x) => Number(p.stock[x] || 0) <= 0)) p.soldOut = true; } });
     header(); footer(); waFloat();
-    if (page === "home") home(); else if (page === "suit") anatomyPage(); else shopPage();
+    if (page === "home") home(); else if (page === "legal") legalPage(); else shopPage();
     delegates(); motion();
   }
   document.addEventListener("mm:lang", () => { const y = scrollY; closeLayer(true); render(); scrollTo(0, y); });

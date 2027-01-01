@@ -43,6 +43,10 @@
     color3d: ["لون البدلة بالـ3D", "Suit colour in 3D"], preview3d: ["معاينة مباشرة", "Live preview"], teaser_home: ["بطاقة «تشريح البدلة» بالرئيسية", "“Suit anatomy” card on the home page"],
     s_teaser: ["بطاقة تشريح البدلة", "Suit anatomy card"], shelf_n: ["عدد القطع بالرف", "Pieces on the shelf"], rail_pick: ["البدلات اللي على الراك", "Suits on the rail"], rail_help: ["فعّل البدلات اللي تريدها تنعلق على الراك. البدلة لازم يكون إلها «صورة مقصوصة» بصفحة المنتج.", "Tick the suits you want hanging on the rail. A suit needs a cut-out image in its product page."],
     pt_lapel: ["الياقة", "Lapel"], pt_pocket: ["جيب الصدر", "Breast pocket"], pt_buttons: ["الأزرار", "Buttons"], pt_vest: ["الصدرية", "Waistcoat"], pt_shirt: ["القميص والربطة", "Shirt and tie"], pt_shoulder: ["الكتف", "Shoulder"], pt_cuff: ["طرف الكم", "Cuff"], pt_flaps: ["الجيوب الجانبية", "Flap pockets"], pt_trousers: ["البنطلون", "Trousers"], pt_vent: ["الفتحة الخلفية", "Back vent"], pt_collar: ["الياقة الخلفية", "Back collar"],
+    legal: ["الصفحات القانونية", "Legal pages"], legal_help: ["الشروط والأحكام، الخصوصية، الاستبدال والتوصيل. تظهر روابطها أسفل كل صفحة وبنموذج الطلب. راجعها مع محامٍ قبل الاعتماد النهائي.", "Terms, privacy, exchanges and delivery. Their links appear at the bottom of every page and in the order form. Have a lawyer review them before relying on them."],
+    l_updated: ["تاريخ آخر تحديث", "Last updated"], l_owner: ["اسم صاحب المتجر / الشركة", "Store / company name"], l_address: ["العنوان الرسمي", "Registered address"], l_doc: ["الصفحة", "Page"], l_sections: ["الفقرات", "Sections"], l_heading: ["عنوان الفقرة", "Section heading"], l_text: ["نص الفقرة (كل سطر يبدأ بـ - يصير نقطة)", "Section text (a line starting with - becomes a bullet)"], new_sec: ["فقرة جديدة", "New section"], intro_t: ["مقدمة قصيرة", "Short intro"],
+    showroom: ["المعرض 360°", "360° showroom"], show_help: ["حلقة من صور البدلات الحقيقية تدور 360° تحت الضوء. تظهر فيها صورة أول صورة من كل منتج مفعّل له «يظهر بالمعرض 360°».", "A ring of real suit photos turning 360° under the light. It uses the first image of every product with “show in the 360° showroom” turned on."],
+    in360: ["يظهر بالمعرض 360°", "Show in the 360° showroom"], ring_speed: ["سرعة الدوران (ثانية لكل لفّة)", "Turn speed (seconds per turn)"], s_showroom: ["المعرض 360°", "360° showroom"], showing: ["العرض بالموقع", "Where it shows"],
     hero_sl: ["الواجهة السينمائية (سلايدر)", "Cinematic hero (slider)"], hero_help: ["كل شريحة: صورة موديل بدون خلفية + خلفية + عنوان ونص وزرين. الشرائح تتبدل وحدها ويقدر الزبون يسحبها.", "Each slide: a cut-out model + background + title, text and two buttons. Slides change by themselves and can be swiped."],
     slide: ["شريحة", "Slide"], new_slide: ["شريحة جديدة", "New slide"], slide_fig: ["صورة الموديل بدون خلفية (PNG شفاف)", "Model cut-out (transparent PNG)"], slide_bg: ["صورة الخلفية", "Background image"],
     btn1: ["نص الزر الأول", "First button text"], btn2: ["نص الزر الثاني", "Second button text"], link1: ["رابط الزر الأول", "First button link"], link2: ["رابط الزر الثاني", "Second button link"],
@@ -97,7 +101,7 @@
     mo_kenburns: ["تقريب بطيء لصور الواجهة", "Slow zoom on hero photos"], mo_kenburns_h: ["حركة سينمائية خفيفة على الصورة.", "A light cinematic move on the photo."],
     mo_reveal: ["ظهور العناصر عند السكرول", "Reveal items on scroll"], mo_reveal_h: ["النصوص والبطاقات تطلع بنعومة.", "Texts and cards fade up softly."],
     mo_statement: ["إضاءة الجملة الكبيرة كلمة كلمة", "Light the big statement word by word"], mo_statement_h: ["تنور الكلمات مع السكرول.", "Words light up as you scroll."],
-    mo_story: ["تشغيل سكرول تشريح البدلة", "Run the suit anatomy scroll"], mo_story_h: ["إذا أطفأته تظهر الفصول كبطاقات عادية.", "When off, the chapters show as plain cards."],
+    mo_story: ["تشغيل سكرول حكاية البدلة", "Run the suit story scroll"], mo_story_h: ["إذا أطفأته تظهر الفصول كبطاقات عادية.", "When off, the chapters show as plain cards."],
     mo_storyGrade: ["اللون الأزرق الليلي على الصورة", "Blue night grade on the photo"], mo_storyGrade_h: ["مثل الفيديو: أزرق بالتفاصيل وألوان حقيقية بالإطلالة الكاملة.", "Like the reel: blue on details, true colour on the full look."],
     mo_storyLength: ["طول السكرول لكل فصل", "Scroll length per chapter"], mo_storyLength_h: ["أكبر = حركة أبطأ وأهدأ.", "Bigger = slower, calmer motion."],
     mo_ring: ["المعرض ثلاثي الأبعاد", "3D showroom"], mo_ring_h: ["إذا أطفأته يظهر كشبكة صور.", "When off it shows as a grid."],
@@ -109,7 +113,7 @@
     mo_slideOrder: ["اسحب للطلب", "Slide to order"], mo_slideOrder_h: ["بدل زر واتساب عادي، الزبون يسحب الزر للطلب.", "Instead of a plain button, the customer slides to order."],
     mo_stack: ["تكديس بطاقات الخطوات", "Stacking step cards"], mo_stack_h: ["البطاقات تتراكب فوق بعض مع السكرول.", "Cards stack on each other as you scroll."],
     sec_order: ["ترتيب وإظهار أقسام الصفحة الرئيسية", "Order and show home page sections"], words: ["الكلمات المتبدلة (افصل بـ |)", "Rotating words (separate with |)"],
-    s_story: ["تشريح البدلة (سكرول)", "Suit anatomy (scroll)"], s_doors: ["الأبواب", "Doors"], s_shelf: ["الرف", "Shelf"],
+    s_story: ["حكاية البدلة (سكرول)", "Suit story (scroll)"], s_doors: ["الأبواب", "Doors"], s_shelf: ["الرف", "Shelf"],
     story: ["سكرول «تشريح البدلة»", "“Anatomy of a suit” scroll"], story_h: ["كل فصل = شاشة. اختار فصل «تقريب» واضغط على الصورة لتحديد مكان الكاميرا.", "Each chapter is one screen. Pick a “zoom” chapter and click the photo to set where the camera looks."],
     chapter: ["فصل", "Chapter"], new_ch: ["فصل جديد", "New chapter"], ch_type: ["نوع الفصل", "Chapter type"], t_title: ["عنوان افتتاحي", "Opening title"], t_zoom: ["تقريب على تفصيل", "Zoom on a detail"], t_lineup: ["صف الألوان (كل المنتجات)", "Colour lineup (all products)"], t_end: ["الخاتمة مع الأزرار", "Ending with buttons"],
     zoom: ["التقريب (1 = الصورة كاملة)", "Zoom (1 = whole photo)"], tone: ["اللون", "Colour"], tone_blue: ["أزرق ليلي", "Night blue"], tone_mid: ["نص", "Half"], tone_real: ["ألوان حقيقية", "True colour"], spec: ["سطر التفاصيل الصغير", "Small detail line"], place: ["تحديد المكان", "Set the spot"],
@@ -130,7 +134,7 @@
   const src = (u) => (!u ? "" : /^(data:|https?:|blob:)/.test(u) ? u : (typeof ghPrev !== "undefined" && ghPrev[u]) || "../" + u);
   const ml0 = () => ({ ar: "", en: "", ckb: "" });
   const IC = {
-    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>', layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/>', cube: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M3 7l9 5 9-5"/>', grid: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>', layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>', file: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>', layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/>', cube: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M3 7l9 5 9-5"/>', grid: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>', layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
     pages: '<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M3 7v14h12"/>', build: '<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/>', wa: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     type: '<path d="M4 7V5h16v2M9 19h6M12 5v14"/>', brush: '<path d="M14 4l6 6-9 9H5v-6z"/>', lang: '<path d="M4 5h9M8.5 3v2M6 5c0 5 4 8 7 9M11 5c-1 5-4 8-7 9"/><path d="M13 21l4-9 4 9M14.5 18h5"/>', save: '<path d="M5 3h12l4 4v14H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>',
     up: '<path d="M12 19V5M6 11l6-6 6 6"/>', down: '<path d="M12 5v14M6 13l6 6 6-6"/>', copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>', trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3"/>',
@@ -396,7 +400,7 @@
   }
 
   /* ---------------- shell ---------------- */
-  const NAV = [["g_main", [["dashboard", "home"], ["products", "box"], ["categories", "grid"], ["inventory", "layers"], ["shop", "tag"]]], ["g_site", [["home", "layout"], ["anatomy", "cube"], ["motion", "spark"], ["pages", "pages"], ["company", "build"], ["orders", "wa"], ["log", "chart"], ["ui", "type"], ["look", "brush"]]], ["g_sys", [["translate", "lang"], ["backup", "save"], ["account", "user"]]]];
+  const NAV = [["g_main", [["dashboard", "home"], ["products", "box"], ["categories", "grid"], ["inventory", "layers"], ["shop", "tag"]]], ["g_site", [["home", "layout"], ["motion", "spark"], ["pages", "pages"], ["company", "build"], ["orders", "wa"], ["log", "chart"], ["ui", "type"], ["look", "brush"], ["legal", "file"]]], ["g_sys", [["translate", "lang"], ["backup", "save"], ["account", "user"]]]];
   function shell() {
     applyAL();
     $("#app").innerHTML = `<div class="shell"><aside class="side" id="side"><div class="s-brand"><img src="${esc(src(D.company.logo))}" alt=""><div>${esc(M.L(D.company.short))}<small>${T("panel")}</small></div></div>
@@ -440,41 +444,20 @@
   const PARTS3D = ["lapel", "shoulder", "shirt", "vest", "pocket", "buttons", "flaps", "cuff", "trousers", "vent", "collar"];
   const M3D = { pattern: "plain", lapel: "notch", vest: true, shirt: "#f4f3ef", tie: "#5b1b28", square: "#f4f3ef", buttons: 2, shoes: true, color: "" };
   const prep = (p) => {
-    p.m3d = Object.assign({}, M3D, p.m3d || {}); if (!p.m3d.color) p.m3d.color = p.color || "#1f2a48";
-    if (p.in3d === undefined) p.in3d = p.cat === "men"; if (p.rail === undefined) p.rail = !!p.cut;
+    if (p.in360 === undefined) p.in360 = true; if (p.rail === undefined) p.rail = !!p.cut;
     p.stock = p.stock && typeof p.stock === "object" && !Array.isArray(p.stock) ? p.stock : {};
     return p;
   };
   const sizesP = (p) => (p.sizes && p.sizes.length ? p.sizes : p.cat === "women" ? D.shop.womenSizes : D.shop.sizes) || [];
   const totalP = (p) => sizesP(p).reduce((a, z) => a + (Number(p.stock[z]) || 0), 0);
-  function look3d(base, p) {
-    const b = base + ".m3d";
-    return `<div class="pbox l3d"><div class="l3d-h"><b>${T("look3d")}</b><div class="row wrap">${sw(T("in3d"), base + ".in3d")}${sw(T("on_rail"), base + ".rail")}</div></div>
-      <div class="l3d-g"><div class="l3d-f">
-        <div class="grid2">${fld(T("pattern"), b + ".pattern", { select: [["plain", T("p_plain")], ["pin", T("p_pin")], ["check", T("p_check")]] })}${fld(T("lapel_t"), b + ".lapel", { select: [["notch", T("l_notch")], ["peak", T("l_peak")]] })}</div>
-        <div class="grid2">${fld(T("btn_n"), b + ".buttons", { select: [["1", "1"], ["2", "2"], ["3", "3"]] })}${fld(T("color3d"), b + ".color", { type: "color" })}</div>
-        <div class="grid3">${fld(T("shirt_c"), b + ".shirt", { type: "color" })}${fld(T("tie_c"), b + ".tie", { type: "color" })}${fld(T("square_c"), b + ".square", { type: "color" })}</div>
-        <div class="row wrap">${sw(T("vest_on"), b + ".vest")}${sw(T("shoes_on"), b + ".shoes")}</div>
-      </div><div class="l3d-v"><div class="l3d-box" id="l3dBox"></div><small>${T("preview3d")}</small></div></div></div>`;
+  function showBox(base) {
+    return `<div class="pbox"><b>${T("showing")}</b><div class="row wrap">${sw(T("in360"), base + ".in360")}${sw(T("on_rail"), base + ".rail")}</div><p class="muted">${T("rail_help")}</p></div>`;
   }
   function stockBox(base, p) {
     return `<div class="pbox"><div class="row between wrap"><b>${T("stock")}</b>${sw(T("track"), base + ".track")}</div>
       <div class="stk-grid">${sizesP(p).map((z) => { const n = Number(p.stock[z]) || 0; return `<label class="stk-c${n <= 0 ? " out" : n <= (Number((D.shop.stock || {}).low) || 2) ? " low" : ""}"><span>${esc(z)}</span><input class="inp sm" type="number" min="0" data-num="1" data-path="${base}.stock.${esc(z)}" value="${n}"></label>`; }).join("")}</div>
       <p class="muted">${T("total")}: <b id="stkT">${totalP(p)}</b> ${T("pieces")}</p></div>`;
   }
-  let l3d = null, l3dT = 0;
-  function preview3d(dr, p) {
-    const box = $("#l3dBox", dr); if (!box || !window.WebGLRenderingContext) return;
-    const opts = () => Object.assign({}, p.m3d, { color: p.m3d.color || p.color || "#1f2a48", buttons: +p.m3d.buttons || 2 });
-    const go = (m) => {
-      if (l3d) { l3d.g.destroy(); cancelAnimationFrame(l3d.raf); }
-      const g = m.mount(box), st = { g, a: 20, raf: 0 }; l3d = st; g.load(opts());
-      const tick = () => { if (!document.body.contains(box)) { g.destroy(); l3d = null; return; } st.a += 0.5; g.set(st.a); g.render(); st.raf = requestAnimationFrame(tick); };
-      tick(); st.reload = () => g.load(opts());
-    };
-    import(new URL("../assets/js/suit3d.js", location.href).href).then(go).catch(() => (box.textContent = "3D"));
-  }
-
   /* inventory */
   let invF = "all";
   V.inventory = () => {
@@ -506,23 +489,18 @@
     $$("[data-path='shop.stock.low']", root).forEach((el) => el.addEventListener("change", () => render()));
   };
 
-  /* suit anatomy (3D page) */
-  V.anatomy = () => {
-    const A = D.anatomy = D.anatomy || { on: true, parts: [] };
-    ["eyebrow", "title", "sub", "partsTitle", "ctaTitle", "ctaBtn"].forEach((k) => { if (!A[k]) A[k] = ml0(); });
-    A.parts = A.parts || []; A.parts.forEach((x) => { x.name = x.name || ml0(); x.text = x.text || ml0(); if (x.on === undefined) x.on = true; });
-    D.products.forEach(prep);
-    const men = D.products.map((p, i) => ({ p, i })).filter(({ p }) => p.cat === "men");
-    return `<div class="note">${T("ana_help")}</div>
-      ${card(T("ana_page"), `<div class="row wrap">${sw(T("on"), "anatomy.on")}${sw(T("rail_on"), "anatomy.rail")}<a class="btn sm" target="_blank" href="../suit.html">${I("ext")}${T("open_p")}</a></div>
-        <div class="grid2">${fld(T("speed3d"), "anatomy.speed", { num: true, min: 6, step: 1 })}${fld(T("exposure"), "anatomy.exposure", { num: true, min: 0.6, step: 0.05 })}</div>
-        ${ml(T("eyebrow"), "anatomy.eyebrow")}${ml(T("title"), "anatomy.title", { help: T("hl_help") })}${ml(T("sub"), "anatomy.sub", { area: true })}${ml(T("parts_t"), "anatomy.partsTitle")}${ml(T("cta_t"), "anatomy.ctaTitle", { help: T("hl_help") })}${ml(T("cta_b"), "anatomy.ctaBtn")}`)}
-      ${card(T("look3d"), `<div class="inv-3d">${men.map(({ p, i }) => `<div class="i3"><span class="dot" style="background:${esc(p.m3d.color || p.color || "#999")}"></span><b>${esc(M.plain(p.name.ar || p.name.en))}</b>${sw(T("in3d"), "products." + i + ".in3d")}${sw(T("on_rail"), "products." + i + ".rail")}<button class="btn sm" data-pedit3="${i}">${I("cube")}${T("look3d")}</button></div>`).join("")}</div><p class="muted">${T("rail_help")}</p>`)}
-      ${card(T("parts"), rep("anatomy.parts", T("parts"), (p) => `<div class="grid2">${fld(T("part_at"), p + ".id", { select: PARTS3D.map((k) => [k, T("pt_" + k)]) })}<div class="row">${sw(T("on"), p + ".on")}</div></div>${ml(T("name"), p + ".name")}${ml(T("desc"), p + ".text", { area: true, rows: 2 })}`, null, T("new_part")))}`;
+  /* legal pages */
+  V.legal = () => {
+    const G = D.legal = D.legal || { updated: "", docs: [] };
+    G.owner = G.owner || ml0(); G.address = G.address || ml0(); G.docs = G.docs || [];
+    return `<div class="note">${T("legal_help")}</div>
+      ${card(T("legal"), `<div class="grid2">${fld(T("l_updated"), "legal.updated", { type: "date" })}<div></div></div>${ml(T("l_owner"), "legal.owner")}${ml(T("l_address"), "legal.address")}`)}
+      ${G.docs.map((d, i) => { const b = "legal.docs." + i; d.title = d.title || ml0(); d.intro = d.intro || ml0(); d.sections = d.sections || []; d.sections.forEach((x) => { x.h = x.h || ml0(); x.p = x.p || ml0(); }); BLANK[b + ".sections"] = { h: ml0(), p: ml0() };
+        return card(M.plain(d.title.ar || d.id), `<div class="row wrap">${sw(T("on"), b + ".on")}<a class="btn sm" target="_blank" href="../${esc(d.id)}.html">${I("ext")}${T("open_p")}</a></div>${ml(T("title"), b + ".title")}${ml(T("intro_t"), b + ".intro", { area: true, rows: 2 })}
+          ${rep(b + ".sections", T("l_sections"), (p) => `${ml(T("l_heading"), p + ".h")}${ml(T("l_text"), p + ".p", { area: true, rows: 4 })}`, null, T("new_sec"))}`); }).join("")}`;
   };
-  V.anatomy.after = (root) => { $$("[data-pedit3]", root).forEach((b) => (b.onclick = () => editProduct(+b.dataset.pedit3))); };
 
-  /* categories */
+  /* categories */  /* categories */
   const catName = (c) => M.plain((c.name && (c.name.ar || c.name.en)) || "") || c.id;
   const catsFor = (g) => (D.categories || []).filter((c) => c.gender === g);
   V.categories = () => {
@@ -595,11 +573,10 @@
           ${imgList(base + ".images", T("images"))}
           <div class="grid2">${imgOne(base + ".cut", { label: T("cut_img"), png: true })}${imgOne(base + ".back", { label: T("back_img"), png: true })}</div><p class="muted">${T("back_h")}</p>
           ${stockBox(base, p)}
-          ${look3d(base, p)}
+          ${showBox(base)}
           <div class="pbox"><b>${T("details")}</b>${["material", "care", "fit", "origin"].map((k) => ml(T("d_" + k), base + ".details." + k, { area: true, rows: 2 })).join("")}</div>
         </div><div class="dr-f"><button class="btn pri" data-dclose>${T("done")}</button></div></div>`;
-      bind(dr, (path) => { if (/\.(cat|sizes)$/.test(path)) draw(); else if (/\.(price|salePrice|hidePrice|soldOut)$/.test(path)) $("#pPrev", dr).innerHTML = prev(); else if (/\.stock\./.test(path)) { const t = $("#stkT", dr); if (t) t.textContent = totalP(p); } else if (/\.(m3d\.|color$)/.test(path) && l3d && l3d.reload) { clearTimeout(l3dT); l3dT = setTimeout(() => l3d && l3d.reload(), 120); } }); bindMedia(dr, draw);
-      preview3d(dr, p);
+      bind(dr, (path) => { if (/\.(cat|sizes)$/.test(path)) draw(); else if (/\.(price|salePrice|hidePrice|soldOut)$/.test(path)) $("#pPrev", dr).innerHTML = prev(); else if (/\.stock\./.test(path)) { const t = $("#stkT", dr); if (t) t.textContent = totalP(p); } }); bindMedia(dr, draw);
       $$("[data-dclose]", dr).forEach((b) => (b.onclick = closeDrawer));
     };
     draw();
@@ -627,7 +604,7 @@
   V.motion.after = (root) => { const r = $("[data-path='motion.storyLength']", root); if (r) r.addEventListener("input", () => ($("#slV", root).textContent = r.value)); };
 
   /* home page */
-  const SEC = ["statement", "teaser", "shelf", "story", "steps", "cta", "contact", "rail", "doors"];
+  const SEC = ["statement", "showroom", "shelf", "rail", "story", "steps", "cta", "contact", "doors"];
   let chSel = 1;
   V.home = () => {
     const H = "home", order = (D.home.order || SEC).filter((k) => SEC.includes(k)).concat(SEC.filter((k) => !(D.home.order || []).includes(k)));
@@ -636,11 +613,11 @@
     const hh = D.home.hero || (D.home.hero = { interval: 7, slides: [] });
     hh.slides = (hh.slides || []).map((x) => (typeof x === "string" ? Object.assign(M.clone(BLANK["home.hero.slides"]), { bg: x }) : x));
     D.home.rail = D.home.rail || { title: ml0(), sub: ml0(), marquee: ml0() };
-    D.home.teaser = D.home.teaser || { eyebrow: ml0(), title: ml0(), sub: ml0(), btn: ml0(), image: "" };
+    D.home.showroom = D.home.showroom || { speed: 30, title: ml0(), sub: ml0() };
     const tones = [["1", T("tone_blue")], ["0.5", T("tone_mid")], ["0", T("tone_real")]];
     return `<div class="note">${T("tr_help")}</div>
       ${card(T("sec_order"), `<div class="ord">${order.map((k, i) => `<div class="ord-i"><span class="n">${i + 1}</span>${sw(T("s_" + k), `home.sections.${k}`)}<div class="row"><button type="button" class="ib" data-ord="${i}" data-d="-1" title="${T("up")}">${I("up")}</button><button type="button" class="ib" data-ord="${i}" data-d="1" title="${T("down")}">${I("down")}</button></div></div>`).join("")}</div>`)}
-      ${card(T("teaser_home"), `${ml(T("eyebrow"), H + ".teaser.eyebrow")}${ml(T("title"), H + ".teaser.title", { help: T("hl_help") })}${ml(T("sub"), H + ".teaser.sub", { area: true })}${ml(T("btn_txt"), H + ".teaser.btn")}${imgOne(H + ".teaser.image", { label: T("cover") })}<div class="grid2">${fld(T("shelf_n"), H + ".shelf.count", { num: true, min: 1 })}<div></div></div>`)}
+      ${card(T("showroom"), `<p class="muted">${T("show_help")}</p>${ml(T("title"), H + ".showroom.title", { help: T("hl_help") })}${ml(T("sub"), H + ".showroom.sub", { area: true })}<div class="grid2">${fld(T("ring_speed"), H + ".showroom.speed", { num: true, min: 8 })}${fld(T("shelf_n"), H + ".shelf.count", { num: true, min: 1 })}</div>`)}
       ${card(T("hero_sl"), `<p class="muted">${T("hero_help")}</p>${fld(T("interval"), H + ".hero.interval", { num: true, min: 3, step: 1 })}
         ${rep(H + ".hero.slides", T("slide"), (p) => `<div class="grid2">${imgOne(p + ".image", { label: T("slide_fig"), png: true })}${imgOne(p + ".bg", { label: T("slide_bg") })}</div>
           ${ml(T("eyebrow"), p + ".eyebrow")}${ml(T("title"), p + ".title", { area: true, help: T("hl_help") })}${ml(T("text"), p + ".text", { area: true })}
@@ -662,7 +639,6 @@
   const BLANK = {
     "home.figures": { value: "", label: ml0() },
     categories: { id: "", gender: "men", on: true, cover: "", name: ml0(), sub: ml0() },
-    "anatomy.parts": { id: "lapel", on: true, name: ml0(), text: ml0() },
     "home.hero.slides": { image: "", bg: "", eyebrow: ml0(), title: ml0(), text: ml0(), btn: ml0(), link: "shop.html", btn2: ml0(), link2: "wa" },
     "home.story.chapters": { type: "zoom", x: 50, y: 40, zoom: 2, tone: 1, eyebrow: ml0(), title: ml0(), text: ml0(), spec: ml0() },
     "home.doors.items": { label: ml0(), color: "#1d3c8f", image: "", link: "shop.html" },
