@@ -22,7 +22,7 @@
   const socLinks = () => { const c = D.company; return [["instagram", c.instagram, "Instagram"], ["facebook", c.facebook, "Facebook"], ["wa", waHello(), t("whatsapp")], ["pin", c.mapUrl || (c.lat ? `https://maps.google.com/?q=${c.lat},${c.lng}` : ""), t("location")]].filter((x) => x[1]).map(([k, u, l]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(l)}" title="${esc(l)}">${I(k)}</a>`).join(""); };
   function header() {
     const c = D.company, here = (p) => (page === p ? ' aria-current="page"' : "");
-    const links = `<a href="index.html"${here("home")}>${t("home")}</a><a href="shop.html"${here("shop")}>${t("shop")}</a>${D.pages.men.on ? `<a href="men.html"${here("men")}>${t("men")}</a>` : ""}${D.pages.women.on ? `<a href="women.html"${here("women")}>${t("women")}</a>` : ""}<a href="index.html#contact">${t("contact")}</a>`;
+    const links = `<a href="index.html"${here("home")}>${t("home")}</a>${(D.anatomy || {}).on !== false ? `<a href="suit.html"${here("suit")}>${t("anatomy")}</a>` : ""}<a href="shop.html"${page === "shop" || page === "men" || page === "women" ? ' aria-current="page"' : ""}>${t("shop")}</a><a href="index.html#contact">${t("contact")}</a>`;
     $("#hdr").innerHTML = `<div class="hdr-in">
       <a class="brand" href="index.html" aria-label="${esc(L(c.name))}"><img src="${esc(M.src(c.logo))}" alt="" width="44" height="44"><span><b>${esc(L(c.short))}</b><small>${esc(L(c.tagline))}</small></span></a>
       <nav class="nav" id="nav">${links}<div class="nav-soc">${socLinks()}</div><div class="nav-langs">${Object.keys(M.LANGS).map((l) => `<button data-lang="${l}" class="${M.lang === l ? "on" : ""}">${M.LANGS[l].label}</button>`).join("")}</div></nav>
@@ -42,7 +42,7 @@
     const c = D.company, soc = [["instagram", c.instagram], ["facebook", c.facebook], ["tiktok", c.tiktok]].filter((x) => x[1]);
     $("#ftr").innerHTML = `<div class="wrap ftr-in">
       <div class="ftr-brand"><img src="${esc(M.src(c.logo))}" alt="" width="60" height="60"><div><b>${esc(L(c.name))}</b><span>${esc(L(c.tagline))}</span></div></div>
-      <div class="ftr-col"><h4>${t("shop")}</h4><a href="shop.html">${t("shop")}</a>${D.pages.men.on ? `<a href="men.html">${t("men")}</a>` : ""}${D.pages.women.on ? `<a href="women.html">${t("women")}</a>` : ""}</div>
+      <div class="ftr-col"><h4>${t("pages")}</h4><a href="index.html">${t("home")}</a>${(D.anatomy || {}).on !== false ? `<a href="suit.html">${t("anatomy")}</a>` : ""}<a href="shop.html">${t("shop")}</a></div><div class="ftr-col"><h4>${t("shop")}</h4><a href="shop.html#men">${t("sec_men")}</a><a href="shop.html#women">${t("sec_women")}</a></div>
       <div class="ftr-col"><h4>${t("contact")}</h4><a href="tel:${esc(c.phone.replace(/\s/g, ""))}" dir="ltr">${esc(c.phone)}</a><a href="${esc(waHello())}" target="_blank" rel="noopener">${t("whatsapp")}</a>${c.mapUrl ? `<a href="${esc(c.mapUrl)}" target="_blank" rel="noopener">${t("location")}</a>` : ""}</div>
       <div class="ftr-col"><h4>${t("follow")}</h4><div class="soc">${socLinks()}</div></div>
     </div><div class="wrap ftr-bot"><span>© ${new Date().getFullYear()} ${esc(L(c.name))} · ${t("rights")}</span><span class="ftr-en">${esc(c.name.en)}</span></div>`;
@@ -90,16 +90,16 @@
   function home() {
     const H = D.home, S = H.sections || {};
     let h = hero(H);
-    const order = (H.order && H.order.length ? H.order : ["cats", "carousel", "rail", "statement", "story", "shelf", "steps", "cta", "contact"]);
+    const order = (H.order && H.order.length ? H.order : ["statement", "teaser", "shelf", "story", "steps", "cta", "contact"]);
     const B = {
       statement: () => `<section class="statement wrap" id="statement"><p class="st-words ${on("statement") ? "" : "lit-all"}">${words(L(H.statement))}</p>
         <div class="figs">${H.figures.map((f, i) => `<div class="fig rv" style="--d:${i * 80}ms"><b>${esc(f.value)}</b><span>${esc(L(f.label))}</span></div>`).join("")}</div></section>`,
       story: () => story(H.story),
       cats: () => catsHome(H.cats || {}),
-      carousel: () => { const it = visible().filter((p) => p.featured !== false && p.cut); return it.length ? showroom(it) : ""; },
-      rail: () => { const it = visible().filter((p) => p.cut); return it.length ? rail(H.rail || {}, it) : ""; },
+      teaser: () => teaser(H.teaser || {}),
+      rail: () => { const it = visible().filter((p) => p.cut && p.rail !== false); return it.length ? rail(H.rail || {}, it) : ""; },
       doors: () => doors(H.doors),
-      shelf: () => { const list = visible().filter((p) => p.featured !== false).slice(0, 10); return list.length ? `<section class="shelf-s" id="shelf">${secHead(H.shelf.title, H.shelf.sub, t("store"))}<div class="wrap">${shelf(list)}</div><div class="center rv"><a class="btn btn-line" href="shop.html">${t("view_all")}${I("arrow", "flip")}</a></div></section>` : ""; },
+      shelf: () => { const list = visible().filter((p) => p.featured !== false).slice(0, Number(H.shelf.count) || 4); return list.length ? `<section class="shelf-s" id="shelf">${secHead(H.shelf.title, H.shelf.sub, t("store"))}<div class="wrap">${shelf(list)}</div><div class="center rv"><a class="btn btn-line" href="shop.html">${t("view_all")}${I("arrow", "flip")}</a></div></section>` : ""; },
       steps: () => steps(H.steps),
       cta: () => `<section class="cta"><div class="cta-bg" style="background-image:url('${esc(M.src(H.cta.image))}')"></div><div class="cta-shade"></div><div class="wrap cta-c rv"><h2 class="display">${hl(L(H.cta.title))}</h2><p>${esc(L(H.cta.text))}</p><div class="row-btns"><a class="btn btn-gold" href="shop.html">${t("store")}${I("arrow", "flip")}</a><a class="btn btn-glass" target="_blank" rel="noopener" href="${esc(waHello())}">${I("wa")}${t("ask_wa")}</a></div></div></section>`,
       contact: () => contact()
@@ -108,8 +108,7 @@
     $("#main").innerHTML = h;
     heroRun(); statementRun();
     if ($("#story")) storyRun(H.story);
-    if ($("#s3")) s360Run(visible().filter((p) => p.featured !== false && p.cut));
-    if ($("#railBox")) railRun(visible().filter((p) => p.cut));
+    if ($("#railBox")) railRun(visible().filter((p) => p.cut && p.rail !== false));
     doorsRun(); stackRun();
   }
 
@@ -275,89 +274,83 @@
     addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); paint();
   }
 
-  /* ================= 360°: one cut-out suit turning under a moving light ================= */
-  function showroom(items) {
-    const H = D.home, p = items[0];
-    return `<section class="s360" id="showroom">${secHead(H.carousel.title, H.carousel.sub, "360°")}
-      <div class="s3-wrap wrap">
-        <div class="s3-stage" id="s3" tabindex="0" aria-label="360°">
-          <div class="s3-halo"></div><div class="s3-beam"></div>
-          <i class="s3-lamp back" id="s3LampB"></i>
-          <div class="s3-spin" id="s3Spin">${Array.from({ length: 13 }, (_, i) => `<img class="s3-l" style="--z:${(i - 6) * 4}px;--k:${(0.16 + 0.05 * Math.cos((i - 6) / 6 * 1.4)).toFixed(3)}" src="${esc(M.src(p.cut))}" alt="" draggable="false">`).join("")}<img class="s3-f" id="s3F" src="${esc(M.src(p.cut))}" alt="" draggable="false"><img class="s3-b${p.back ? " real" : ""}" id="s3B" src="${esc(M.src(p.back || p.cut))}" alt="" draggable="false"></div>
-          <i class="s3-lamp front" id="s3LampF"></i>
-          <div class="s3-floor"><i class="s3-ring" id="s3Ring"></i><i class="s3-pool"></i></div>
-          <div class="s3-deg" id="s3Deg">0°</div>
+  /* ================= suit anatomy: a real 3D suit with labelled parts ================= */
+  const in3d = () => visible().filter((p) => p.in3d !== false && p.cat === "men");
+  const m3dOf = (p) => Object.assign({}, p.m3d || {}, { color: (p.m3d && p.m3d.color) || p.color || "#1f2a48" });
+  function anatomyPage() {
+    const A = D.anatomy || {}, items = in3d(), parts = (A.parts || []).filter((x) => x.on !== false);
+    if (A.on === false || !items.length) { $("#main").innerHTML = `<section class="wrap empty-s"><h1 class="h2">${t("coming")}</h1></section>`; return; }
+    const railItems = visible().filter((p) => p.cut && p.rail !== false);
+    $("#main").innerHTML = `<section class="pg-hero type suit-hero"><div class="pg-shade"></div><div class="wrap pg-c"><span class="eyebrow">${esc(L(A.eyebrow) || "360°")}</span><h1 class="display">${hl(L(A.title))}</h1><p class="lead">${esc(L(A.sub))}</p></div></section>
+      <section class="ana wrap" id="ana">
+        <div class="ana-stage" id="anaStage" tabindex="0" aria-label="360°">
+          <div class="ana-glow"></div><div class="ana-gl" id="anaGl"><img class="ana-fb" src="${esc(M.src((items[0].images || [])[0] || ""))}" alt=""></div>
+          <div class="ana-dots" id="anaDots">${parts.map((x, i) => `<button class="ana-dot" data-part="${esc(x.id)}" aria-label="${esc(L(x.name))}"><i>${i + 1}</i><span>${esc(L(x.name))}</span></button>`).join("")}</div>
+          <div class="ana-bar"><button class="ana-b" data-turn="-45" aria-label="-45°">${I("right", "flip-rtl")}</button><span class="ana-deg" id="anaDeg">0°</span><button class="ana-b" id="anaPlay" aria-label="play">${I("rotate")}</button><button class="ana-b" data-turn="45" aria-label="+45°">${I("right", "flip-ltr")}</button></div>
           <div class="drag-hint">${I("rotate")}<span>${t("drag")}</span></div>
         </div>
-        <div class="s3-info" id="s3Info"></div>
-      </div></section>`;
+        <aside class="ana-side">
+          <div class="ana-prod" id="anaProd"></div>
+          <h3 class="ana-h">${esc(L(A.partsTitle) || t("parts"))}</h3>
+          <ol class="ana-parts">${parts.map((x, i) => `<li><button data-part="${esc(x.id)}"><i>${String(i + 1).padStart(2, "0")}</i><span><b>${esc(L(x.name))}</b><small>${esc(L(x.text))}</small></span></button></li>`).join("")}</ol>
+        </aside>
+      </section>
+      ${A.rail !== false && railItems.length ? rail(D.home.rail || {}, railItems) : ""}
+      <section class="go-store"><div class="wrap go-in rv"><h2 class="h2">${hl(L(A.ctaTitle) || t("store"))}</h2><a class="btn btn-gold" href="shop.html">${esc(L(A.ctaBtn) || t("go_store"))}${I("arrow", "flip")}</a></div></section>${contact()}`;
+    anaRun(items, parts);
+    if ($("#railBox")) railRun(railItems);
   }
-  function s360Run(items) {
-    const stage = $("#s3"), spin = $("#s3Spin"), F = $("#s3F"), B = $("#s3B"), lf = $("#s3LampF"), lb = $("#s3LampB"), ring = $("#s3Ring"), deg = $("#s3Deg");
-    const speed = clamp(Number(D.home.carousel.speed) || 14, 4, 60), live = on("ring"), auto = on("ringSpin");
-    let a = 0, vel = 0, drag = null, cur = 0, raf = 0, last = performance.now(), hold = 0, g3 = null;
+  function anaRun(items, parts) {
+    const stage = $("#anaStage"), host = $("#anaGl"), dots = $("#anaDots"), A = D.anatomy || {};
+    const speed = clamp(Number(A.speed) || 18, 6, 80);
+    let g = null, a = 20, vel = 0, drag = null, cur = 0, goal = null, auto = on("ringSpin"), last = performance.now(), hold = 0, active = "";
     function info() {
       const p = items[cur];
-      $("#s3Info").innerHTML = `<span class="rm-n">${String(cur + 1).padStart(2, "0")} <i>/ ${String(items.length).padStart(2, "0")}</i></span>
-        <h3>${esc(M.plain(L(p.name)))}</h3><p class="s3-d">${esc(L(p.desc))}</p>
-        <div class="rm-row">${priceHtml(p, "big")}</div>
-        ${items.length > 1 ? `<div class="sw-row">${items.map((x, i) => `<button class="sw${i === cur ? " on" : ""}" style="--c:${esc(x.color || "#999")}" data-s3="${i}" title="${esc(M.plain(L(x.name)))}"></button>`).join("")}</div>` : ""}
-        <div class="row-btns"><button class="btn btn-line sm" data-open="${esc(p.id)}">${t("under_light")}</button>${p.soldOut ? "" : `<button class="btn btn-wa sm" data-wa="${esc(p.id)}">${I("wa")}${t("order_wa")}</button>`}</div>`;
-      $$("[data-s3]").forEach((b) => (b.onclick = () => pick(+b.dataset.s3)));
+      $("#anaProd").innerHTML = `<span class="eyebrow">${t("pick_color")}</span><h2>${esc(M.plain(L(p.name)))}</h2><div class="rm-row">${priceHtml(p, "big")}</div>
+        ${items.length > 1 ? `<div class="sw-row">${items.map((x, i) => `<button class="sw${i === cur ? " on" : ""}" style="--c:${esc(m3dOf(x).color)}" data-sw="${i}" title="${esc(M.plain(L(x.name)))}"></button>`).join("")}</div>` : ""}
+        <div class="row-btns"><button class="btn btn-line sm" data-open="${esc(p.id)}">${t("details")}</button>${p.soldOut ? "" : `<button class="btn btn-wa sm" data-wa="${esc(p.id)}">${I("wa")}${t("order_wa")}</button>`}</div>`;
+      $$("[data-sw]").forEach((b) => (b.onclick = () => pick(+b.dataset.sw)));
     }
-    function pick(i) {
-      if (i === cur) return; cur = i; const p = items[i];
-      spin.classList.add("swap");
-      setTimeout(() => { F.src = M.src(p.cut); B.src = M.src(p.back || p.cut); $$(".s3-l", spin).forEach((l) => (l.src = M.src(p.cut))); B.classList.toggle("real", !!p.back); spin.classList.remove("swap"); vel = 9; }, 260);
-      if (g3) { stage.classList.add("gl-swap"); g3.load(M.src(p.cut), p.back ? M.src(p.back) : "").then(() => stage.classList.remove("gl-swap"), () => stage.classList.remove("gl-swap")); }
-      info();
+    function pick(i) { cur = i; info(); if (g) { stage.classList.add("swap"); g.load(m3dOf(items[i])).then(() => setTimeout(() => stage.classList.remove("swap"), 120)); } }
+    function focus(id) {
+      active = id; $$("[data-part]").forEach((b) => b.classList.toggle("on", b.dataset.part === id));
+      if (!g) return;
+      let t0 = g.faceAngle(id), d = ((t0 - a) % 360 + 540) % 360 - 180; goal = a + d; hold = performance.now() + 4000;
     }
-    function paint() {
-      const r = (a * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r), front = c >= 0;
-      spin.style.transform = `rotateY(${a.toFixed(2)}deg)`;
-      const lit = 0.42 + 0.62 * Math.abs(c);
-      const rim = `drop-shadow(${(-s * 9).toFixed(1)}px 0 10px rgba(255,205,140,${(0.25 + 0.45 * Math.abs(s)).toFixed(2)}))`;
-      const realB = B.classList.contains("real");
-      (front ? F : B).style.filter = front || realB ? `brightness(${lit.toFixed(2)}) ${rim}` : `brightness(.07) contrast(1.3) drop-shadow(${(-s * 6).toFixed(1)}px 0 3px rgba(255,210,150,.85)) drop-shadow(0 0 18px rgba(255,200,130,.35))`;
-      /* the lamp circles the suit: in front of it for half a turn, behind it for the other half */
-      const lx = (-s * 46).toFixed(2), lz = c;
-      lf.style.opacity = lz > 0 ? (0.35 + 0.65 * lz).toFixed(2) : 0; lb.style.opacity = lz <= 0 ? (0.3 - 0.5 * lz).toFixed(2) : 0;
-      lf.style.transform = lb.style.transform = `translateX(${lx}%) scale(${(0.8 + 0.3 * Math.abs(lz)).toFixed(2)})`;
-      ring.style.transform = `rotate(${(-a).toFixed(1)}deg)`;
-      stage.style.setProperty("--flare", Math.pow(Math.abs(s), 8).toFixed(3));
-      deg.textContent = Math.round(((a % 360) + 360) % 360) + "°";
+    $$("[data-part]").forEach((b) => (b.onclick = (e) => { e.stopPropagation(); focus(b.dataset.part === active ? "" : b.dataset.part); }));
+    $$("[data-turn]", stage).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); goal = a + Number(b.dataset.turn) * (document.dir === "rtl" ? -1 : 1); hold = performance.now() + 2500; }));
+    $("#anaPlay").onclick = (e) => { e.stopPropagation(); auto = !auto; $("#anaPlay").classList.toggle("off", !auto); };
+    function place() {
+      if (!g) return;
+      for (const sp of g.spots()) {
+        const b = dots.querySelector(`[data-part="${sp.id}"]`); if (!b) continue;
+        b.style.transform = `translate(${sp.x.toFixed(1)}px,${sp.y.toFixed(1)}px)`; b.classList.toggle("vis", sp.vis);
+      }
     }
     function tick(now) {
-      raf = requestAnimationFrame(tick);
-      if (!document.body.contains(stage)) return cancelAnimationFrame(raf);
+      if (!document.body.contains(stage)) return;
+      requestAnimationFrame(tick);
       const dt = Math.min(50, now - last); last = now;
       if (!drag) {
-        if (Math.abs(vel) > 0.05) { a += vel; vel *= 0.95; hold = now; }
-        else if (auto && live && now - hold > 1200) {
-          /* slower facing the viewer, quicker across the thin side views */
-          const r = (a * Math.PI) / 180, k = 0.55 + 0.9 * Math.pow(Math.abs(Math.sin(r)), 2);
-          a += (360 / (speed * 1000)) * dt * k;
-        }
+        if (goal !== null) { a += (goal - a) * 0.12; if (Math.abs(goal - a) < 0.05) { a = goal; goal = null; } }
+        else if (Math.abs(vel) > 0.05) { a += vel; vel *= 0.94; hold = now + 1200; }
+        else if (auto && now > hold) a += (360 / (speed * 1000)) * dt;
       }
-      paint();
-      if (g3) { g3.set(a); g3.render(); }
+      $("#anaDeg").textContent = Math.round(((a % 360) + 360) % 360) + "°";
+      if (g) { g.set(a); if (g.render()) place(); }
     }
-    stage.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, a, lx: e.clientX }; vel = 0; stage.setPointerCapture(e.pointerId); stage.classList.add("grab"); });
-    stage.addEventListener("pointermove", (e) => { if (!drag) return; vel = (e.clientX - drag.lx) * 0.5; drag.lx = e.clientX; a = drag.a + (e.clientX - drag.x) * 0.5; });
-    const end = () => { if (!drag) return; drag = null; hold = performance.now(); stage.classList.remove("grab"); };
+    stage.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; drag = { x: e.clientX, a, lx: e.clientX }; vel = 0; goal = null; stage.setPointerCapture(e.pointerId); stage.classList.add("grab"); });
+    stage.addEventListener("pointermove", (e) => { if (!drag) return; vel = (e.clientX - drag.lx) * 0.45; drag.lx = e.clientX; a = drag.a + (e.clientX - drag.x) * 0.45; });
+    const end = () => { if (!drag) return; drag = null; hold = performance.now() + 1500; stage.classList.remove("grab"); };
     stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
-    stage.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") vel = -8; if (e.key === "ArrowRight") vel = 8; });
-    info(); paint(); cancelAnimationFrame(window.__s3raf || 0); raf = requestAnimationFrame(tick); window.__s3raf = raf;
-    if (!live) { cancelAnimationFrame(raf); paint(); }
-    /* real 3D body (WebGL). The layered photo stays as the fallback until it is ready. */
-    if (D.home.carousel.real3d !== false && window.WebGLRenderingContext) {
-      const host = document.createElement("div"); host.className = "s3-glh"; stage.insertBefore(host, $("#s3LampF"));
-      import(new URL("assets/js/suit3d.js", document.baseURI).href).then((m) => {
-        if (!document.body.contains(stage)) return;
-        const g = m.mount(host), p = items[cur];
-        return g.load(M.src(p.cut), p.back ? M.src(p.back) : "").then(() => { g3 = g; stage.classList.add("gl"); g3.set(a); g3.render(); if (!live) { const k = () => { if (!document.body.contains(stage)) return; g3.set(a); g3.render(); requestAnimationFrame(k); }; k(); } });
-      }).catch((e) => { host.remove(); console.warn("3D off", e); });
-    }
+    stage.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") vel = -7; if (e.key === "ArrowRight") vel = 7; });
+    info(); requestAnimationFrame(tick);
+    if (!window.WebGLRenderingContext) return;
+    import(new URL("assets/js/suit3d.js", document.baseURI).href).then((m) => {
+      if (!document.body.contains(stage)) return;
+      g = m.mount(host, { exposure: Number(A.exposure) || 1.05 });
+      return g.load(m3dOf(items[cur])).then(() => { stage.classList.add("gl"); if (parts[0] && A.openFirst) focus(parts[0].id); });
+    }).catch((e) => console.warn("3D off", e));
   }
 
   /* ================= clothes rail (reel DhYKknYAgDw) ================= */
@@ -393,11 +386,11 @@
       $("#rlSide").innerHTML = `<button class="x rl-x" id="rlBack" aria-label="${t("close")}">${I("x")}</button>
         <h3 class="rl-t">${esc(M.plain(L(p.name)))}</h3><p class="rl-d">${esc(L(p.desc))}</p>
         <div class="rl-p">${priceHtml(p, "big")}</div>
-        ${p.soldOut ? `<div class="sold">${t("sold_out")}</div>` : `<div class="lbl">${t("size")}</div><div class="sizes" id="rlSizes">${sizesOf(p).map((s) => `<button data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+        ${p.soldOut ? `<div class="sold">${t("sold_out")}</div>` : `<div class="lbl">${t("size")}</div><div class="sizes" id="rlSizes">${sizeBtns(p)}</div>
         <div class="row-btns"><button class="btn btn-gold" id="rlAdd">${I("bag")}${t("add_bag")}</button><button class="btn btn-wa" id="rlWa">${I("wa")}${t("order_wa")}</button></div>`}
         <div class="rl-nav"><button id="rlPrev" aria-label="${t("prev")}">${I("left", "flip-rtl")}</button><span>${String(cur + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span><button id="rlNext" aria-label="${t("next")}">${I("right", "flip-rtl")}</button></div>`;
       st = { size: null };
-      $$("#rlSizes button").forEach((b) => (b.onclick = () => { st.size = b.dataset.s; $$("#rlSizes button").forEach((x) => x.classList.toggle("on", x === b)); }));
+      $$("#rlSizes button").forEach((b) => (b.onclick = () => { st.size = b.dataset.s; $$("#rlSizes button").forEach((x) => x.classList.toggle("on", x === b)); lowNote(b, p); }));
       const need = () => { if (st.size) return false; const z = $("#rlSizes"); if (z) { z.classList.remove("shake"); void z.offsetWidth; z.classList.add("shake"); } toast(t("size_first")); return true; };
       const add = $("#rlAdd"); if (add) add.onclick = () => { if (need()) return; M.bag.add(p.id, st.size, 1); toast(t("added")); };
       const wa = $("#rlWa"); if (wa) wa.onclick = () => { if (need()) return; M.openWa(M.productText(p, st.size, 1), { src: "rail", id: p.id }); };
@@ -494,6 +487,15 @@
     </div></section>`;
   }
 
+  function teaser(T) {
+    if ((D.anatomy || {}).on === false) return "";
+    const img = T.image || "assets/img/shop-navy.jpg";
+    return `<section class="teaser" id="teaser"><div class="wrap tz-in">
+      <a class="tz-img rv" href="suit.html"><img src="${esc(M.src(img))}" alt="" loading="lazy"><span class="tz-360">360°</span></a>
+      <div class="tz-txt rv"><span class="eyebrow">${esc(L(T.eyebrow) || t("anatomy"))}</span><h2 class="h2">${hl(L(T.title))}</h2><p class="lead">${esc(L(T.sub))}</p>
+        <div class="row-btns"><a class="btn btn-gold" href="suit.html">${esc(L(T.btn) || t("anatomy"))}${I("arrow", "flip")}</a><a class="btn btn-line" href="shop.html">${t("go_store")}</a></div></div></div></section>`;
+  }
+
   /* ================= categories ================= */
   const catsOf = (g) => (D.categories || []).filter((c) => c.on !== false && c.gender === g);
   const inCat = (c) => visible().filter((p) => p.cat === c.gender && p.group === c.id);
@@ -555,6 +557,12 @@
   }
 
   /* ================= spotlight product stage (shoe reel) ================= */
+  const stockOf = (p, s) => (p.track && p.stock ? Number(p.stock[s] || 0) : null);
+  function sizeBtns(p) { return sizesOf(p).map((s) => { const n = stockOf(p, s), out = n !== null && n <= 0; return `<button data-s="${esc(s)}"${out ? ` disabled class="out" title="${t("size_out")}"` : ""}>${esc(s)}</button>`; }).join(""); }
+  function lowNote(btn, p) {
+    const box = btn.parentElement; let n = box.nextElementSibling; if (!n || !n.classList.contains("low-n")) { n = document.createElement("small"); n.className = "low-n"; box.after(n); }
+    const k = stockOf(p, btn.dataset.s), S = D.shop.stock || {}; n.textContent = k !== null && S.showLow !== false && k > 0 && k <= (Number(S.low) || 2) ? t("left_n").replace("{n}", k) : "";
+  }
   function sizesOf(p) { return (p.sizes && p.sizes.length ? p.sizes : p.cat === "women" ? D.shop.womenSizes : D.shop.sizes) || []; }
   function openProduct(id, ids, focusOrder) {
     let list = (ids && ids.length ? ids : null) || ((document.querySelector(".shelf") && document.querySelector(".shelf").dataset.ids) || "").split(",").filter(Boolean);
@@ -589,7 +597,7 @@
       $("#spPanel", el).innerHTML = `<div class="sp-price">${priceHtml(p, "big")}${pr.show && pr.pct ? `<span class="save">${t("save_pct")} ${M.money(pr.was - pr.now)}</span>` : ""}</div>
         ${sibs.length > 1 ? `<div class="lbl">${t("other_colors")}</div><div class="sw-row">${sibs.map((x) => `<button class="sw${x.id === p.id ? " on" : ""}" style="--c:${esc(x.color)}" data-sib="${esc(x.id)}" title="${esc(M.plain(L(x.name)))}"></button>`).join("")}</div>` : ""}
         ${p.soldOut ? `<div class="sold">${t("sold_out")}</div><a class="btn btn-glass full" target="_blank" rel="noopener" href="${esc(waHello())}">${I("wa")}${t("ask_wa")}</a>` : `
-        <div class="lbl">${t("size")}</div><div class="sizes" id="spSizes">${sizesOf(p).map((s) => `<button data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+        <div class="lbl">${t("size")}</div><div class="sizes" id="spSizes">${sizeBtns(p)}</div>
         <div class="sp-row"><div class="qty"><button data-q="1" aria-label="+">${I("plus")}</button><span id="spQ">1</span><button data-q="-1" aria-label="−">${I("minus")}</button></div><button class="btn btn-line grow" id="spAdd">${I("bag")}${t("add_bag")}</button></div>
         ${on("slideOrder") ? `<div class="slide" id="slide"><span class="sl-fill"></span><span class="sl-txt">${t("slide_order")}</span><button class="sl-knob" id="slKnob" aria-label="${t("order_wa")}">${I("wa")}</button></div>` : `<button class="btn btn-wa full" id="spWa">${I("wa")}${t("order_wa")}</button>`}
         <div class="sp-sum" id="spSum"></div>`}`;
@@ -607,7 +615,7 @@
     const order = () => { if (need()) return false; const p = list[cur]; M.openWa(M.productText(p, st.size, st.qty), { src: "product", id: p.id }); return true; };
     function bind() {
       $$("[data-sib]", el).forEach((b) => (b.onclick = () => { const k = list.findIndex((p) => p.id === b.dataset.sib); if (k >= 0) go(k); else { closeLayer(true); openProduct(b.dataset.sib); } }));
-      $$("#spSizes button", el).forEach((b) => (b.onclick = () => { st.size = b.dataset.s; $$("#spSizes button", el).forEach((x) => x.classList.toggle("on", x === b)); }));
+      $$("#spSizes button", el).forEach((b) => (b.onclick = () => { st.size = b.dataset.s; $$("#spSizes button", el).forEach((x) => x.classList.toggle("on", x === b)); lowNote(b, list[cur]); }));
       $$("[data-q]", el).forEach((b) => (b.onclick = () => { st.qty = clamp(st.qty + +b.dataset.q, 1, 20); sum(); }));
       $$("[data-im]", el).forEach((b) => (b.onclick = () => { st.img = +b.dataset.im; $("img", items[cur]).src = M.src(list[cur].images[st.img]); $$("[data-im]", el).forEach((x) => x.classList.toggle("on", x === b)); }));
       const add = $("#spAdd", el); if (add) add.onclick = () => { if (need()) return; M.bag.add(list[cur].id, st.size, st.qty); toast(t("added")); };
@@ -738,10 +746,11 @@
   }
 
   function render() {
-    const titles = { home: L(D.company.tagline), shop: t("shop"), men: t("men"), women: t("women") };
+    const titles = { home: L(D.company.tagline), shop: t("shop"), men: t("men"), women: t("women"), suit: t("anatomy") };
     document.title = L(D.company.name) + " | " + (titles[page] || "");
+    D.products.forEach((p) => { if (p.track && p.stock) { const sz = sizesOf(p); if (sz.length && sz.every((x) => Number(p.stock[x] || 0) <= 0)) p.soldOut = true; } });
     header(); footer(); waFloat();
-    if (page === "home") home(); else shopPage();
+    if (page === "home") home(); else if (page === "suit") anatomyPage(); else shopPage();
     delegates(); motion();
   }
   document.addEventListener("mm:lang", () => { const y = scrollY; closeLayer(true); render(); scrollTo(0, y); });

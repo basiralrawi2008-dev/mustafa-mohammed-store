@@ -82,9 +82,13 @@
    "ckb": "*فرۆشگا*"
   },
   "sub": {
-   "ar": "كل القطع على رف واحد. اضغط على أي بدلة لتشوفها تحت الضوء وتطلبها على واتساب.",
-   "en": "Every piece on one shelf. Tap any suit to see it under the light and order on WhatsApp.",
-   "ckb": "هەموو پارچەکان لەسەر یەک ڕەف. کرتە لە هەر قاتێک بکە بۆ بینینی لە ژێر ڕووناکی و داواکردنی لە واتسئاپ."
+   "ar": "تصفّح حسب القسم والفئة، واطلب قطعتك على واتساب.",
+   "en": "Browse by section and category, and order your piece on WhatsApp.",
+   "ckb": "بەپێی بەش و پۆل بگەڕێ و پارچەکەت لە واتسئاپ داوا بکە."
+  },
+  "stock": {
+   "low": 2,
+   "showLow": true
   }
  },
  "whatsapp": {
@@ -133,45 +137,24 @@
  },
  "home": {
   "order": [
-   "cats",
-   "carousel",
-   "rail",
    "statement",
-   "story",
+   "teaser",
    "shelf",
+   "story",
    "steps",
    "cta",
-   "contact",
-   "doors"
+   "contact"
   ],
-  "cats": {
-   "title": {
-    "ar": "تسوّق *حسب الفئة*",
-    "en": "Shop *by category*",
-    "ckb": "بازاڕ *بەپێی پۆل*"
-   },
-   "sub": {
-    "ar": "اختار القسم والفئة، وتوصل للمنتجات رأساً.",
-    "en": "Pick a section and a category and go straight to the pieces.",
-    "ckb": "بەش و پۆل هەڵبژێرە و ڕاستەوخۆ بگە بە بەرهەمەکان."
-   },
-   "btn": {
-    "ar": "اذهب إلى المتجر",
-    "en": "Go to the store",
-    "ckb": "بڕۆ بۆ فرۆشگا"
-   }
-  },
   "sections": {
-   "cats": true,
    "statement": true,
-   "story": true,
-   "carousel": true,
-   "rail": true,
-   "doors": false,
+   "teaser": true,
    "shelf": true,
+   "story": true,
    "steps": true,
    "cta": true,
-   "contact": true
+   "contact": true,
+   "rail": false,
+   "doors": false
   },
   "hero": {
    "interval": 7,
@@ -325,9 +308,9 @@
       "ckb": "مستەفا محەمەد"
      },
      "title": {
-      "ar": "تشريح\n*البدلة*",
-      "en": "The anatomy\n*of a suit*",
-      "ckb": "پێکهاتەی\n*قات*"
+      "ar": "حكاية\n*البدلة*",
+      "en": "The story\n*of the suit*",
+      "ckb": "چیرۆکی\n*قات*"
      },
      "text": {
       "ar": "مرّر ببطء، وخلّينا نفصّلها قطعة قطعة.",
@@ -551,9 +534,9 @@
     "ckb": "لەسەر *ڕاکەکە*"
    },
    "sub": {
-    "ar": "اختار بدلة من الراك، واسحب البطاقة حتى تشوف تفاصيلها.",
+    "ar": "اختار بدلة من الراك، واسحب بطاقتها لتقرأ التفاصيل.",
     "en": "Pick a suit from the rail, then pull its tag to read the details.",
-    "ckb": "قاتێک لە ڕاکەکە هەڵبژێرە، پاشان کارتەکەی ڕابکێشە بۆ وردەکارییەکان."
+    "ckb": "قاتێک لە ڕاکەکە هەڵبژێرە، پاشان کارتەکەی ڕابکێشە بۆ خوێندنەوەی وردەکارییەکان."
    },
    "marquee": {
     "ar": "تفصيل ثلاث قطع · توصيل لكل العراق · الدفع عند الاستلام · قياسات 42–60",
@@ -581,7 +564,7 @@
      },
      "color": "#1d3c8f",
      "image": "assets/img/card-navy.jpg",
-     "link": "men.html"
+     "link": "shop.html#men"
     },
     {
      "label": {
@@ -591,7 +574,7 @@
      },
      "color": "#6b2532",
      "image": "",
-     "link": "women.html"
+     "link": "shop.html#women"
     },
     {
      "label": {
@@ -617,21 +600,22 @@
   },
   "shelf": {
    "title": {
-    "ar": "على *الرف*",
-    "en": "On *the shelf*",
-    "ckb": "لەسەر *ڕەفەکە*"
+    "ar": "مختارات *هذا الموسم*",
+    "en": "This season's *picks*",
+    "ckb": "هەڵبژاردەی *ئەم وەرزە*"
    },
    "sub": {
-    "ar": "اضغط على أي بدلة لتشوفها تحت الضوء.",
-    "en": "Tap any suit to see it under the light.",
-    "ckb": "کرتە لە هەر قاتێک بکە بۆ بینینی لە ژێر ڕووناکی."
-   }
+    "ar": "أكثر البدلات طلباً. اضغط على أي قطعة لتشوفها عن قرب.",
+    "en": "Our most-ordered suits. Tap any piece for a closer look.",
+    "ckb": "داواکراوترین قاتەکان. کرتە لە هەر پارچەیەک بکە بۆ بینینی نزیکتر."
+   },
+   "count": 4
   },
   "steps": {
    "title": {
-    "ar": "الطلب *بثلاث خطوات*",
-    "en": "Order *in three steps*",
-    "ckb": "داواکردن *بە سێ هەنگاو*"
+    "ar": "اطلب *بثلاث خطوات*",
+    "en": "Order in *three steps*",
+    "ckb": "داواکردن بە *سێ هەنگاو*"
    },
    "items": [
     {
@@ -642,9 +626,9 @@
       "ckb": "قات و قەبارەکەت هەڵبژێرە"
      },
      "text": {
-      "ar": "من المتجر أو صفحة الرجالي والنسائي.",
-      "en": "From the store or the men's and women's pages.",
-      "ckb": "لە فرۆشگا یان پەڕەی پیاوان و ئافرەتان."
+      "ar": "تصفّح المتجر حسب القسم والفئة، واختار قياسك.",
+      "en": "Browse the store by section and category, then pick your size.",
+      "ckb": "فرۆشگاکە بەپێی بەش و پۆل بگەڕێ و قەبارەکەت هەڵبژێرە."
      }
     },
     {
@@ -655,9 +639,9 @@
       "ckb": "لە واتسئاپ داوا بکە"
      },
      "text": {
-      "ar": "طلبك يوصل لفريق الطلبات مباشرة ويتأكد وياك.",
-      "en": "Your order goes straight to our order team, who confirm it with you.",
-      "ckb": "داواکارییەکەت ڕاستەوخۆ دەگاتە تیمی داواکاری و لەگەڵت پشتڕاستی دەکەنەوە."
+      "ar": "يوصل طلبك لفريقنا مباشرة، ونتواصل وياك لتأكيده.",
+      "en": "Your order reaches our team directly and we contact you to confirm it.",
+      "ckb": "داواکارییەکەت ڕاستەوخۆ دەگاتە تیمەکەمان و بۆ دڵنیاکردنەوە پەیوەندیت پێوە دەکەین."
      }
     },
     {
@@ -683,10 +667,33 @@
     "ckb": "قاتی داهاتووت *چاوەڕێتە*"
    },
    "text": {
-    "ar": "راسلنا الآن ونساعدك تختار اللون والقياس المناسب.",
+    "ar": "راسلنا الآن، ونساعدك تختار اللون والقياس المناسبين.",
     "en": "Message us now and we'll help you choose the right colour and size.",
-    "ckb": "ئێستا نامەمان بۆ بنێرە و یارمەتیت دەدەین ڕەنگ و قەبارەی گونجاو هەڵبژێریت."
+    "ckb": "ئێستا نامەمان بۆ بنێرە، یارمەتیت دەدەین ڕەنگ و قەبارەی گونجاو هەڵبژێریت."
    }
+  },
+  "teaser": {
+   "eyebrow": {
+    "ar": "تشريح البدلة · 360°",
+    "en": "Suit anatomy · 360°",
+    "ckb": "پێکهاتەی قات · ٣٦٠°"
+   },
+   "title": {
+    "ar": "شوف بدلتك *من كل الجهات*",
+    "en": "See your suit *from every side*",
+    "ckb": "قاتەکەت *لە هەموو لایەکەوە* ببینە"
+   },
+   "sub": {
+    "ar": "بدلة ثلاثية الأبعاد تدور قدامك: الياقة، الكتف، الأزرار، الجيوب وكسرة البنطلون. اختار اللون وشوف كل تفصيلة قبل ما تطلب.",
+    "en": "A 3D suit turning in front of you: lapels, shoulders, buttons, pockets and the trouser crease. Pick a colour and see every detail before you order.",
+    "ckb": "قاتێکی سێ ڕەهەندی لە بەردەمت دەسوڕێتەوە: یەخە، شان، دوگمە، گیرفان و چینی پانتۆڵ. ڕەنگ هەڵبژێرە و هەموو وردەکارییەک ببینە پێش داواکردن."
+   },
+   "btn": {
+    "ar": "افتح تشريح البدلة",
+    "en": "Open the suit anatomy",
+    "ckb": "پێکهاتەی قات بکەرەوە"
+   },
+   "image": "assets/img/shop-navy.jpg"
   }
  },
  "pages": {
@@ -698,9 +705,9 @@
     "ckb": "جلی *پیاوان*"
    },
    "sub": {
-    "ar": "بدلات ثلاث قطع بقياسات من 42 إلى 60.",
-    "en": "Three-piece suits in sizes 42 to 60.",
-    "ckb": "قاتی سێ پارچە بە قەبارەی ٤٢ تا ٦٠."
+    "ar": "بدلات ثلاث قطع بقياسات من 42 إلى 60، بألوان تناسب كل مناسبة.",
+    "en": "Three-piece suits in sizes 42 to 60, in colours for every occasion.",
+    "ckb": "قاتی سێ پارچە بە قەبارەی ٤٢ تا ٦٠، بە ڕەنگی گونجاو بۆ هەموو بۆنەیەک."
    },
    "on": true
   },
@@ -812,6 +819,31 @@
      "en": "Mustafa Mohammed Company, Iraq.",
      "ckb": "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ، عێراق."
     }
+   },
+   "in3d": true,
+   "rail": true,
+   "m3d": {
+    "pattern": "plain",
+    "lapel": "notch",
+    "vest": true,
+    "shirt": "#f4f3ef",
+    "tie": "#5b1b28",
+    "square": "#f4f3ef",
+    "buttons": 2,
+    "shoes": true
+   },
+   "track": true,
+   "stock": {
+    "42": 3,
+    "44": 5,
+    "46": 6,
+    "48": 8,
+    "50": 8,
+    "52": 6,
+    "54": 5,
+    "56": 4,
+    "58": 2,
+    "60": 2
    }
   },
   {
@@ -867,6 +899,31 @@
      "en": "Mustafa Mohammed Company, Iraq.",
      "ckb": "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ، عێراق."
     }
+   },
+   "in3d": true,
+   "rail": true,
+   "m3d": {
+    "pattern": "plain",
+    "lapel": "peak",
+    "vest": true,
+    "shirt": "#f4f3ef",
+    "tie": "#2a2a2e",
+    "square": "#f4f3ef",
+    "buttons": 2,
+    "shoes": true
+   },
+   "track": true,
+   "stock": {
+    "42": 3,
+    "44": 5,
+    "46": 6,
+    "48": 8,
+    "50": 8,
+    "52": 6,
+    "54": 5,
+    "56": 4,
+    "58": 2,
+    "60": 2
    }
   },
   {
@@ -921,6 +978,31 @@
      "en": "Mustafa Mohammed Company, Iraq.",
      "ckb": "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ، عێراق."
     }
+   },
+   "in3d": true,
+   "rail": true,
+   "m3d": {
+    "pattern": "pin",
+    "lapel": "notch",
+    "vest": true,
+    "shirt": "#f4f3ef",
+    "tie": "#3c4a6b",
+    "square": "#f4f3ef",
+    "buttons": 2,
+    "shoes": true
+   },
+   "track": true,
+   "stock": {
+    "42": 3,
+    "44": 5,
+    "46": 6,
+    "48": 8,
+    "50": 8,
+    "52": 6,
+    "54": 5,
+    "56": 4,
+    "58": 2,
+    "60": 2
    }
   },
   {
@@ -975,6 +1057,31 @@
      "en": "Mustafa Mohammed Company, Iraq.",
      "ckb": "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ، عێراق."
     }
+   },
+   "in3d": true,
+   "rail": true,
+   "m3d": {
+    "pattern": "plain",
+    "lapel": "notch",
+    "vest": true,
+    "shirt": "#f4f3ef",
+    "tie": "#1d2438",
+    "square": "#f4f3ef",
+    "buttons": 2,
+    "shoes": true
+   },
+   "track": true,
+   "stock": {
+    "42": 3,
+    "44": 5,
+    "46": 6,
+    "48": 8,
+    "50": 8,
+    "52": 6,
+    "54": 5,
+    "56": 4,
+    "58": 2,
+    "60": 2
    }
   },
   {
@@ -1029,6 +1136,31 @@
      "en": "Mustafa Mohammed Company, Iraq.",
      "ckb": "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ، عێراق."
     }
+   },
+   "in3d": true,
+   "rail": true,
+   "m3d": {
+    "pattern": "plain",
+    "lapel": "notch",
+    "vest": true,
+    "shirt": "#f4f3ef",
+    "tie": "#6b4a2a",
+    "square": "#f4f3ef",
+    "buttons": 2,
+    "shoes": true
+   },
+   "track": true,
+   "stock": {
+    "42": 3,
+    "44": 5,
+    "46": 6,
+    "48": 8,
+    "50": 8,
+    "52": 6,
+    "54": 5,
+    "56": 4,
+    "58": 2,
+    "60": 2
    }
   },
   {
@@ -1083,6 +1215,31 @@
      "en": "Mustafa Mohammed Company, Iraq.",
      "ckb": "کۆمپانیای مستەفا محەمەد بۆ جل و بەرگ، عێراق."
     }
+   },
+   "in3d": true,
+   "rail": true,
+   "m3d": {
+    "pattern": "plain",
+    "lapel": "peak",
+    "vest": true,
+    "shirt": "#f4f3ef",
+    "tie": "#8a6b3a",
+    "square": "#f4f3ef",
+    "buttons": 2,
+    "shoes": true
+   },
+   "track": true,
+   "stock": {
+    "42": 3,
+    "44": 5,
+    "46": 6,
+    "48": 8,
+    "50": 8,
+    "52": 6,
+    "54": 5,
+    "56": 4,
+    "58": 2,
+    "60": 2
    }
   }
  ],
@@ -1101,6 +1258,199 @@
     "ar": "مصطفى محمد",
     "en": "Mustafa Mohammed",
     "ckb": "مستەفا محەمەد"
+   }
+  ]
+ },
+ "anatomy": {
+  "on": true,
+  "speed": 18,
+  "exposure": 1.05,
+  "rail": true,
+  "openFirst": false,
+  "eyebrow": {
+   "ar": "360° · ثلاثي الأبعاد",
+   "en": "360° · 3D",
+   "ckb": "٣٦٠° · سێ ڕەهەندی"
+  },
+  "title": {
+   "ar": "تشريح *البدلة*",
+   "en": "Suit *anatomy*",
+   "ckb": "پێکهاتەی *قات*"
+  },
+  "sub": {
+   "ar": "دوّر البدلة بإصبعك، واضغط على أي رقم لتعرف سر التفصيلة.",
+   "en": "Turn the suit with your finger, and tap any number to learn what makes that detail.",
+   "ckb": "قاتەکە بە پەنجەت بسوڕێنە و کرتە لە هەر ژمارەیەک بکە بۆ ناسینی وردەکارییەکە."
+  },
+  "partsTitle": {
+   "ar": "أجزاء البدلة",
+   "en": "The parts of the suit",
+   "ckb": "بەشەکانی قات"
+  },
+  "ctaTitle": {
+   "ar": "لقيت *لونك*؟",
+   "en": "Found *your colour*?",
+   "ckb": "*ڕەنگەکەت* دۆزییەوە؟"
+  },
+  "ctaBtn": {
+   "ar": "اذهب إلى المتجر",
+   "en": "Go to the store",
+   "ckb": "بڕۆ بۆ فرۆشگا"
+  },
+  "parts": [
+   {
+    "id": "lapel",
+    "on": true,
+    "name": {
+     "ar": "الياقة",
+     "en": "Lapel",
+     "ckb": "یەخە"
+    },
+    "text": {
+     "ar": "ياقة بحافة مضبوطة ترسم خط الصدر وتعطي الجاكيت هيبته.",
+     "en": "A crisp lapel that draws the line of the chest and gives the jacket its presence.",
+     "ckb": "یەخەیەکی ڕێک کە هێڵی سنگ دەکێشێت و شکۆ دەدات بە چاکەتەکە."
+    }
+   },
+   {
+    "id": "shoulder",
+    "on": true,
+    "name": {
+     "ar": "الكتف",
+     "en": "Shoulder",
+     "ckb": "شان"
+    },
+    "text": {
+     "ar": "كتف مبطّن بخط مستقيم، يثبت شكله من الأمام ومن الجنب.",
+     "en": "A padded, straight shoulder that holds its shape from the front and the side.",
+     "ckb": "شانێکی ڕێک و پڕکراوە کە شێوەی خۆی لە پێشەوە و لاوە دەپارێزێت."
+    }
+   },
+   {
+    "id": "shirt",
+    "on": true,
+    "name": {
+     "ar": "القميص والربطة",
+     "en": "Shirt and tie",
+     "ckb": "کراس و بۆینباخ"
+    },
+    "text": {
+     "ar": "قميص أبيض وربطة بلون هادئ، الأساس اللي تنبني عليه الإطلالة.",
+     "en": "A white shirt and a calm tie: the base the whole look is built on.",
+     "ckb": "کراسی سپی و بۆینباخی ڕەنگ ئارام: بنەمای هەموو ستایلەکە."
+    }
+   },
+   {
+    "id": "vest",
+    "on": true,
+    "name": {
+     "ar": "الصدرية",
+     "en": "Waistcoat",
+     "ckb": "جلێت"
+    },
+    "text": {
+     "ar": "من نفس القماش، ترسم الخصر وتكمّل القطع الثلاث.",
+     "en": "Cut from the same cloth; it shapes the waist and completes the three pieces.",
+     "ckb": "لە هەمان قوماش؛ کەمەر ڕێک دەکات و سێ پارچەکە تەواو دەکات."
+    }
+   },
+   {
+    "id": "pocket",
+    "on": true,
+    "name": {
+     "ar": "جيب الصدر",
+     "en": "Breast pocket",
+     "ckb": "گیرفانی سنگ"
+    },
+    "text": {
+     "ar": "مكان منديل الجيب، لمسة صغيرة يعرفها أصحاب الذوق.",
+     "en": "Home of the pocket square, a small touch people of taste notice.",
+     "ckb": "شوێنی دەسمالی گیرفان، وردەکارییەکی بچووک کە خاوەن سەلیقەکان دەیناسن."
+    }
+   },
+   {
+    "id": "buttons",
+    "on": true,
+    "name": {
+     "ar": "الأزرار",
+     "en": "Buttons",
+     "ckb": "دوگمەکان"
+    },
+    "text": {
+     "ar": "زرّان بخياطة متقنة. القاعدة: الزر السفلي يبقى مفتوح.",
+     "en": "Two neatly sewn buttons. The rule: leave the bottom one undone.",
+     "ckb": "دوو دوگمەی بە وردی دوورراو. یاسا: دوگمەی خوارەوە کراوە بهێڵە."
+    }
+   },
+   {
+    "id": "flaps",
+    "on": true,
+    "name": {
+     "ar": "الجيوب الجانبية",
+     "en": "Flap pockets",
+     "ckb": "گیرفانەکانی لاتەنیشت"
+    },
+    "text": {
+     "ar": "جيوب بغطاء تحافظ على خط الجاكيت نظيف.",
+     "en": "Flap pockets that keep the line of the jacket clean.",
+     "ckb": "گیرفانی سەرپۆشدار کە هێڵی چاکەتەکە پاک دەهێڵێتەوە."
+    }
+   },
+   {
+    "id": "cuff",
+    "on": true,
+    "name": {
+     "ar": "طرف الكم",
+     "en": "Sleeve cuff",
+     "ckb": "سەری قۆڵ"
+    },
+    "text": {
+     "ar": "طول مضبوط يبيّن سنتيمتر من القميص، مع أزرار الكم.",
+     "en": "The right length to show a centimetre of shirt, with cuff buttons.",
+     "ckb": "درێژییەکی ڕێک کە سانتیمەترێک لە کراسەکە نیشان دەدات، لەگەڵ دوگمەی قۆڵ."
+    }
+   },
+   {
+    "id": "trousers",
+    "on": true,
+    "name": {
+     "ar": "كسرة البنطلون",
+     "en": "Trouser crease",
+     "ckb": "چینی پانتۆڵ"
+    },
+    "text": {
+     "ar": "كسرة مستقيمة من الخصر للقدم، تطوّل القامة.",
+     "en": "A straight crease from waist to shoe that lengthens the figure.",
+     "ckb": "چینێکی ڕاست لە کەمەرەوە بۆ پێ کە باڵا درێژتر نیشان دەدات."
+    }
+   },
+   {
+    "id": "vent",
+    "on": true,
+    "name": {
+     "ar": "الفتحة الخلفية",
+     "en": "Back vent",
+     "ckb": "کونی پشتەوە"
+    },
+    "text": {
+     "ar": "فتحة بالظهر تخلي الجاكيت مرتاح وأنت قاعد أو ماشي.",
+     "en": "A vent at the back so the jacket sits easy when you sit or walk.",
+     "ckb": "کونێک لە پشتەوە بۆ ئەوەی چاکەتەکە لە دانیشتن و ڕۆیشتندا ئاسوودە بێت."
+    }
+   },
+   {
+    "id": "collar",
+    "on": true,
+    "name": {
+     "ar": "الياقة الخلفية",
+     "en": "Back collar",
+     "ckb": "یەخەی پشتەوە"
+    },
+    "text": {
+     "ar": "ياقة تلتف على الرقبة بدون فراغ، علامة الخياطة الجيدة.",
+     "en": "A collar that hugs the neck with no gap, the mark of good tailoring.",
+     "ckb": "یەخەیەک کە بێ بۆشایی دەورەی مل دەدات، نیشانەی دوورینی باش."
+    }
    }
   ]
  }

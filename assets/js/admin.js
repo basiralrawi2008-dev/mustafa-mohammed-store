@@ -28,6 +28,21 @@
     category: ["الفئة", "Category"], no_cat: ["بدون فئة", "No category"], gender: ["القسم (رجالي / نسائي)", "Section (men / women)"], new_cat: ["فئة جديدة", "New category"], cover: ["صورة الغلاف", "Cover image"],
     cat_count: ["منتج بهاي الفئة", "products in it"], cat_sub: ["وصف قصير", "Short description"], s_cats: ["تسوّق حسب الفئة", "Shop by category"], cats_home: ["قسم «تسوّق حسب الفئة» بالرئيسية", "“Shop by category” on the home page"],
     btn_txt: ["نص الزر", "Button text"], move_to: ["نقل المحدد إلى فئة", "Move selected to category"], moved: ["انتقلت المنتجات", "Products moved"], cats_of: ["الفئات", "Categories"],
+    inventory: ["الجرد والمخزون", "Inventory"], inv_help: ["اكتب كم قطعة عندك من كل قياس. القياس اللي يصير صفر ينقفل بالموقع، ولما كل القياسات تخلص المنتج يصير «نفذت الكمية» تلقائياً.", "Type how many pieces you have in each size. A size at zero is closed on the site; when all sizes run out the product shows “sold out” by itself."],
+    track: ["تتبّع المخزون لهذا المنتج", "Track stock for this product"], stock: ["المخزون حسب القياس", "Stock by size"], total: ["المجموع", "Total"], pieces: ["قطعة", "pieces"],
+    low_at: ["تنبيه «باقي قليل» عند", "Show “only a few left” at"], show_low: ["اعرض «باقي قطعتين» للزبون", "Show “only a few left” to customers"], low_n: ["قليلة", "Low"], out_n: ["نافذة", "Out"],
+    set_all: ["اجعل كل القياسات", "Set every size to"], apply: ["طبّق", "Apply"], all_prod: ["كل المنتجات", "All products"], inv_sum: ["ملخص المخزون", "Stock summary"], sizes_out: ["قياسات نافذة", "sizes sold out"],
+    anatomy: ["تشريح البدلة 3D", "Suit anatomy 3D"], ana_help: ["صفحة تشريح البدلة: بدلة ثلاثية الأبعاد تدور، عليها أرقام لأجزاء البدلة. كل منتج مفعّل له «يظهر بالـ3D» يصير لون تختاره الزبون.", "The anatomy page: a turning 3D suit with numbered parts. Every product with “show in 3D” becomes a colour visitors can pick."],
+    ana_page: ["نصوص الصفحة", "Page texts"], parts: ["أجزاء البدلة (الأرقام)", "Suit parts (numbers)"], part_at: ["مكان الرقم على البدلة", "Where the number sits"], new_part: ["جزء جديد", "New part"],
+    speed3d: ["سرعة الدوران (ثانية لكل لفّة)", "Turn speed (seconds per turn)"], exposure: ["قوة الإضاءة", "Light strength"], rail_on: ["اعرض الراك تحت البدلة", "Show the rail under the suit"],
+    eyebrow: ["العنوان الصغير", "Small heading"], parts_t: ["عنوان قائمة الأجزاء", "Parts list heading"], cta_t: ["عنوان آخر الصفحة", "Closing heading"], cta_b: ["نص زر المتجر", "Store button text"],
+    look3d: ["شكل البدلة بالـ3D", "3D suit look"], in3d: ["يظهر بصفحة الـ3D", "Show in the 3D page"], on_rail: ["يظهر على الراك", "Show on the rail"],
+    pattern: ["نقشة القماش", "Fabric pattern"], p_plain: ["سادة", "Plain"], p_pin: ["مقلّم", "Pinstripe"], p_check: ["كاروهات خفيفة", "Fine check"],
+    lapel_t: ["نوع الياقة", "Lapel"], l_notch: ["ياقة عادية", "Notch"], l_peak: ["ياقة مدببة", "Peak"], vest_on: ["مع صدرية", "With waistcoat"], shoes_on: ["مع حذاء", "With shoes"],
+    shirt_c: ["لون القميص", "Shirt colour"], tie_c: ["لون الربطة", "Tie colour"], square_c: ["لون منديل الجيب", "Pocket square colour"], btn_n: ["عدد أزرار الجاكيت", "Jacket buttons"],
+    color3d: ["لون البدلة بالـ3D", "Suit colour in 3D"], preview3d: ["معاينة مباشرة", "Live preview"], teaser_home: ["بطاقة «تشريح البدلة» بالرئيسية", "“Suit anatomy” card on the home page"],
+    s_teaser: ["بطاقة تشريح البدلة", "Suit anatomy card"], shelf_n: ["عدد القطع بالرف", "Pieces on the shelf"], rail_pick: ["البدلات اللي على الراك", "Suits on the rail"], rail_help: ["فعّل البدلات اللي تريدها تنعلق على الراك. البدلة لازم يكون إلها «صورة مقصوصة» بصفحة المنتج.", "Tick the suits you want hanging on the rail. A suit needs a cut-out image in its product page."],
+    pt_lapel: ["الياقة", "Lapel"], pt_pocket: ["جيب الصدر", "Breast pocket"], pt_buttons: ["الأزرار", "Buttons"], pt_vest: ["الصدرية", "Waistcoat"], pt_shirt: ["القميص والربطة", "Shirt and tie"], pt_shoulder: ["الكتف", "Shoulder"], pt_cuff: ["طرف الكم", "Cuff"], pt_flaps: ["الجيوب الجانبية", "Flap pockets"], pt_trousers: ["البنطلون", "Trousers"], pt_vent: ["الفتحة الخلفية", "Back vent"], pt_collar: ["الياقة الخلفية", "Back collar"],
     hero_sl: ["الواجهة السينمائية (سلايدر)", "Cinematic hero (slider)"], hero_help: ["كل شريحة: صورة موديل بدون خلفية + خلفية + عنوان ونص وزرين. الشرائح تتبدل وحدها ويقدر الزبون يسحبها.", "Each slide: a cut-out model + background + title, text and two buttons. Slides change by themselves and can be swiped."],
     slide: ["شريحة", "Slide"], new_slide: ["شريحة جديدة", "New slide"], slide_fig: ["صورة الموديل بدون خلفية (PNG شفاف)", "Model cut-out (transparent PNG)"], slide_bg: ["صورة الخلفية", "Background image"],
     btn1: ["نص الزر الأول", "First button text"], btn2: ["نص الزر الثاني", "Second button text"], link1: ["رابط الزر الأول", "First button link"], link2: ["رابط الزر الثاني", "Second button link"],
@@ -115,7 +130,7 @@
   const src = (u) => (!u ? "" : /^(data:|https?:|blob:)/.test(u) ? u : (typeof ghPrev !== "undefined" && ghPrev[u]) || "../" + u);
   const ml0 = () => ({ ar: "", en: "", ckb: "" });
   const IC = {
-    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>', grid: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>', layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>', layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/>', cube: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M3 7l9 5 9-5"/>', grid: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>', layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
     pages: '<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M3 7v14h12"/>', build: '<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/>', wa: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     type: '<path d="M4 7V5h16v2M9 19h6M12 5v14"/>', brush: '<path d="M14 4l6 6-9 9H5v-6z"/>', lang: '<path d="M4 5h9M8.5 3v2M6 5c0 5 4 8 7 9M11 5c-1 5-4 8-7 9"/><path d="M13 21l4-9 4 9M14.5 18h5"/>', save: '<path d="M5 3h12l4 4v14H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>',
     up: '<path d="M12 19V5M6 11l6-6 6 6"/>', down: '<path d="M12 5v14M6 13l6 6 6-6"/>', copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>', trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3"/>',
@@ -381,7 +396,7 @@
   }
 
   /* ---------------- shell ---------------- */
-  const NAV = [["g_main", [["dashboard", "home"], ["products", "box"], ["categories", "grid"], ["shop", "tag"]]], ["g_site", [["home", "layout"], ["motion", "spark"], ["pages", "pages"], ["company", "build"], ["orders", "wa"], ["log", "chart"], ["ui", "type"], ["look", "brush"]]], ["g_sys", [["translate", "lang"], ["backup", "save"], ["account", "user"]]]];
+  const NAV = [["g_main", [["dashboard", "home"], ["products", "box"], ["categories", "grid"], ["inventory", "layers"], ["shop", "tag"]]], ["g_site", [["home", "layout"], ["anatomy", "cube"], ["motion", "spark"], ["pages", "pages"], ["company", "build"], ["orders", "wa"], ["log", "chart"], ["ui", "type"], ["look", "brush"]]], ["g_sys", [["translate", "lang"], ["backup", "save"], ["account", "user"]]]];
   function shell() {
     applyAL();
     $("#app").innerHTML = `<div class="shell"><aside class="side" id="side"><div class="s-brand"><img src="${esc(src(D.company.logo))}" alt=""><div>${esc(M.L(D.company.short))}<small>${T("panel")}</small></div></div>
@@ -420,6 +435,92 @@
       ${card(T("quick"), `<div class="row wrap"><a class="btn" href="#products" data-go="products">${I("plus")}${T("new_product")}</a><a class="btn" href="#shop" data-go="shop">${I("tag")}${T("shop")}</a><a class="btn" href="#home" data-go="home">${I("layout")}${T("home")}</a><a class="btn" href="#motion" data-go="motion">${I("spark")}${T("motion")}</a><a class="btn" href="#orders" data-go="orders">${I("wa")}${T("orders")}</a><a class="btn" href="../index.html" target="_blank">${I("ext")}${T("view_site")}</a></div>`)}`;
   };
   V.dashboard.after = (root) => $$("[data-go]", root).forEach((a) => (a.onclick = (e) => { e.preventDefault(); $(`[data-v="${a.dataset.go}"]`).click(); if (a.dataset.go === "products") setTimeout(() => $("#newP") && $("#newP").click(), 50); }));
+
+  /* 3D look, rail and stock */
+  const PARTS3D = ["lapel", "shoulder", "shirt", "vest", "pocket", "buttons", "flaps", "cuff", "trousers", "vent", "collar"];
+  const M3D = { pattern: "plain", lapel: "notch", vest: true, shirt: "#f4f3ef", tie: "#5b1b28", square: "#f4f3ef", buttons: 2, shoes: true, color: "" };
+  const prep = (p) => {
+    p.m3d = Object.assign({}, M3D, p.m3d || {}); if (!p.m3d.color) p.m3d.color = p.color || "#1f2a48";
+    if (p.in3d === undefined) p.in3d = p.cat === "men"; if (p.rail === undefined) p.rail = !!p.cut;
+    p.stock = p.stock && typeof p.stock === "object" && !Array.isArray(p.stock) ? p.stock : {};
+    return p;
+  };
+  const sizesP = (p) => (p.sizes && p.sizes.length ? p.sizes : p.cat === "women" ? D.shop.womenSizes : D.shop.sizes) || [];
+  const totalP = (p) => sizesP(p).reduce((a, z) => a + (Number(p.stock[z]) || 0), 0);
+  function look3d(base, p) {
+    const b = base + ".m3d";
+    return `<div class="pbox l3d"><div class="l3d-h"><b>${T("look3d")}</b><div class="row wrap">${sw(T("in3d"), base + ".in3d")}${sw(T("on_rail"), base + ".rail")}</div></div>
+      <div class="l3d-g"><div class="l3d-f">
+        <div class="grid2">${fld(T("pattern"), b + ".pattern", { select: [["plain", T("p_plain")], ["pin", T("p_pin")], ["check", T("p_check")]] })}${fld(T("lapel_t"), b + ".lapel", { select: [["notch", T("l_notch")], ["peak", T("l_peak")]] })}</div>
+        <div class="grid2">${fld(T("btn_n"), b + ".buttons", { select: [["1", "1"], ["2", "2"], ["3", "3"]] })}${fld(T("color3d"), b + ".color", { type: "color" })}</div>
+        <div class="grid3">${fld(T("shirt_c"), b + ".shirt", { type: "color" })}${fld(T("tie_c"), b + ".tie", { type: "color" })}${fld(T("square_c"), b + ".square", { type: "color" })}</div>
+        <div class="row wrap">${sw(T("vest_on"), b + ".vest")}${sw(T("shoes_on"), b + ".shoes")}</div>
+      </div><div class="l3d-v"><div class="l3d-box" id="l3dBox"></div><small>${T("preview3d")}</small></div></div></div>`;
+  }
+  function stockBox(base, p) {
+    return `<div class="pbox"><div class="row between wrap"><b>${T("stock")}</b>${sw(T("track"), base + ".track")}</div>
+      <div class="stk-grid">${sizesP(p).map((z) => { const n = Number(p.stock[z]) || 0; return `<label class="stk-c${n <= 0 ? " out" : n <= (Number((D.shop.stock || {}).low) || 2) ? " low" : ""}"><span>${esc(z)}</span><input class="inp sm" type="number" min="0" data-num="1" data-path="${base}.stock.${esc(z)}" value="${n}"></label>`; }).join("")}</div>
+      <p class="muted">${T("total")}: <b id="stkT">${totalP(p)}</b> ${T("pieces")}</p></div>`;
+  }
+  let l3d = null, l3dT = 0;
+  function preview3d(dr, p) {
+    const box = $("#l3dBox", dr); if (!box || !window.WebGLRenderingContext) return;
+    const opts = () => Object.assign({}, p.m3d, { color: p.m3d.color || p.color || "#1f2a48", buttons: +p.m3d.buttons || 2 });
+    const go = (m) => {
+      if (l3d) { l3d.g.destroy(); cancelAnimationFrame(l3d.raf); }
+      const g = m.mount(box), st = { g, a: 20, raf: 0 }; l3d = st; g.load(opts());
+      const tick = () => { if (!document.body.contains(box)) { g.destroy(); l3d = null; return; } st.a += 0.5; g.set(st.a); g.render(); st.raf = requestAnimationFrame(tick); };
+      tick(); st.reload = () => g.load(opts());
+    };
+    import(new URL("../assets/js/suit3d.js", location.href).href).then(go).catch(() => (box.textContent = "3D"));
+  }
+
+  /* inventory */
+  let invF = "all";
+  V.inventory = () => {
+    D.shop.stock = D.shop.stock || { low: 2, showLow: true };
+    D.products.forEach(prep);
+    const low = Number(D.shop.stock.low) || 2;
+    const list = D.products.map((p, i) => ({ p, i })).filter(({ p }) => invF === "all" || p.cat === invF || invF === "c:" + p.group);
+    const allSizes = [...new Set(list.flatMap(({ p }) => sizesP(p).map(String)))].sort((a, b) => (+a || 0) - (+b || 0));
+    const sum = list.reduce((a, { p }) => a + totalP(p), 0), outs = list.reduce((a, { p }) => a + sizesP(p).filter((z) => (Number(p.stock[z]) || 0) <= 0).length, 0), lows = list.reduce((a, { p }) => a + sizesP(p).filter((z) => { const n = Number(p.stock[z]) || 0; return n > 0 && n <= low; }).length, 0);
+    const chips = [["all", T("all_prod")], ["men", T("men")], ["women", T("women")], ...(D.categories || []).map((c) => ["c:" + c.id, catName(c)])];
+    return `<div class="note">${T("inv_help")}</div>
+      <div class="stats inv-st"><div class="stat"><b>${sum}</b><span>${T("pieces")}</span></div><div class="stat"><b>${list.length}</b><span>${T("products")}</span></div><div class="stat warn"><b>${lows}</b><span>${T("low_n")}</span></div><div class="stat dan"><b>${outs}</b><span>${T("sizes_out")}</span></div></div>
+      ${card(T("inventory"), `<div class="seg wrap">${chips.map(([k, l]) => `<button data-invf="${esc(k)}" class="${invF === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
+        <div class="tbl inv"><table><thead><tr><th>${T("name")}</th><th>${T("track")}</th>${allSizes.map((z) => `<th>${esc(z)}</th>`).join("")}<th>${T("total")}</th><th>${T("set_all")}</th></tr></thead><tbody>
+        ${list.map(({ p, i }) => `<tr><td><div class="inv-p"><img src="${esc(src((p.images || [])[0] || ""))}" alt=""><span class="dot" style="background:${esc(p.color || "#999")}"></span><b>${esc(M.plain(p.name.ar || p.name.en))}</b></div></td>
+          <td><label class="sw mini"><input type="checkbox" data-path="products.${i}.track" data-bool="1" ${p.track ? "checked" : ""}><i></i></label></td>
+          ${allSizes.map((z) => { if (!sizesP(p).map(String).includes(z)) return "<td></td>"; const n = Number(p.stock[z]) || 0; return `<td class="${n <= 0 ? "out" : n <= low ? "low" : ""}"><input class="inp sm" type="number" min="0" data-num="1" data-inv="${i}" data-path="products.${i}.stock.${esc(z)}" value="${n}"></td>`; }).join("")}
+          <td><b data-invt="${i}">${totalP(p)}</b></td><td><div class="row"><input class="inp sm w60" type="number" min="0" value="0" data-allv="${i}"><button class="btn sm" data-all="${i}">${T("apply")}</button></div></td></tr>`).join("")}
+        </tbody></table></div>`)}
+      ${card(T("inv_sum"), `<div class="grid2">${fld(T("low_at"), "shop.stock.low", { num: true, min: 1 })}<div class="row">${sw(T("show_low"), "shop.stock.showLow")}</div></div>`)}`;
+  };
+  V.inventory.after = (root) => {
+    $$("[data-invf]", root).forEach((b) => (b.onclick = () => { invF = b.dataset.invf; render(); }));
+    $$("[data-inv]", root).forEach((el) => el.addEventListener("change", () => {
+      const i = +el.dataset.inv, p = D.products[i], n = Number(el.value) || 0, low = Number(D.shop.stock.low) || 2;
+      el.parentElement.className = n <= 0 ? "out" : n <= low ? "low" : ""; $(`[data-invt="${i}"]`, root).textContent = totalP(p);
+    }));
+    $$("[data-all]", root).forEach((b) => (b.onclick = () => { const i = +b.dataset.all, p = D.products[i], v = Math.max(0, Number($(`[data-allv="${i}"]`, root).value) || 0); sizesP(p).forEach((z) => (p.stock[z] = v)); p.track = true; markDirty(); render(); }));
+    $$("[data-path='shop.stock.low']", root).forEach((el) => el.addEventListener("change", () => render()));
+  };
+
+  /* suit anatomy (3D page) */
+  V.anatomy = () => {
+    const A = D.anatomy = D.anatomy || { on: true, parts: [] };
+    ["eyebrow", "title", "sub", "partsTitle", "ctaTitle", "ctaBtn"].forEach((k) => { if (!A[k]) A[k] = ml0(); });
+    A.parts = A.parts || []; A.parts.forEach((x) => { x.name = x.name || ml0(); x.text = x.text || ml0(); if (x.on === undefined) x.on = true; });
+    D.products.forEach(prep);
+    const men = D.products.map((p, i) => ({ p, i })).filter(({ p }) => p.cat === "men");
+    return `<div class="note">${T("ana_help")}</div>
+      ${card(T("ana_page"), `<div class="row wrap">${sw(T("on"), "anatomy.on")}${sw(T("rail_on"), "anatomy.rail")}<a class="btn sm" target="_blank" href="../suit.html">${I("ext")}${T("open_p")}</a></div>
+        <div class="grid2">${fld(T("speed3d"), "anatomy.speed", { num: true, min: 6, step: 1 })}${fld(T("exposure"), "anatomy.exposure", { num: true, min: 0.6, step: 0.05 })}</div>
+        ${ml(T("eyebrow"), "anatomy.eyebrow")}${ml(T("title"), "anatomy.title", { help: T("hl_help") })}${ml(T("sub"), "anatomy.sub", { area: true })}${ml(T("parts_t"), "anatomy.partsTitle")}${ml(T("cta_t"), "anatomy.ctaTitle", { help: T("hl_help") })}${ml(T("cta_b"), "anatomy.ctaBtn")}`)}
+      ${card(T("look3d"), `<div class="inv-3d">${men.map(({ p, i }) => `<div class="i3"><span class="dot" style="background:${esc(p.m3d.color || p.color || "#999")}"></span><b>${esc(M.plain(p.name.ar || p.name.en))}</b>${sw(T("in3d"), "products." + i + ".in3d")}${sw(T("on_rail"), "products." + i + ".rail")}<button class="btn sm" data-pedit3="${i}">${I("cube")}${T("look3d")}</button></div>`).join("")}</div><p class="muted">${T("rail_help")}</p>`)}
+      ${card(T("parts"), rep("anatomy.parts", T("parts"), (p) => `<div class="grid2">${fld(T("part_at"), p + ".id", { select: PARTS3D.map((k) => [k, T("pt_" + k)]) })}<div class="row">${sw(T("on"), p + ".on")}</div></div>${ml(T("name"), p + ".name")}${ml(T("desc"), p + ".text", { area: true, rows: 2 })}`, null, T("new_part")))}`;
+  };
+  V.anatomy.after = (root) => { $$("[data-pedit3]", root).forEach((b) => (b.onclick = () => editProduct(+b.dataset.pedit3))); };
 
   /* categories */
   const catName = (c) => M.plain((c.name && (c.name.ar || c.name.en)) || "") || c.id;
@@ -480,7 +581,7 @@
     const dr = $("#drawer"); dr.hidden = false;
     const prev = () => { const e = effPrice(p); return `<span>${T("shown_price")}:</span> <b>${priceTxt(p)}</b>${e.global ? ` <small class="muted">(${T("g_sale")})</small>` : ""}`; };
     const draw = () => {
-      p.details = p.details || {}; ["material", "care", "fit", "origin"].forEach((k) => { if (!p.details[k]) p.details[k] = ml0(); });
+      p.details = p.details || {}; ["material", "care", "fit", "origin"].forEach((k) => { if (!p.details[k]) p.details[k] = ml0(); }); prep(p);
       dr.innerHTML = `<div class="dr-bg" data-dclose></div><div class="dr-box"><div class="dr-h"><h2>${esc(M.plain(p.name.ar || p.name.en) || T("new_product"))}</h2><a class="btn sm" target="_blank" href="../shop.html#p-${esc(p.id)}">${I("ext")}${T("open_p")}</a><button class="ib" data-dclose>${I("x")}</button></div>
         <div class="dr-body">
           <div class="row wrap">${sw(T("on"), base + ".on")}${sw(T("featured"), base + ".featured")}</div>
@@ -493,9 +594,12 @@
           ${ml(T("badge"), base + ".badge")}
           ${imgList(base + ".images", T("images"))}
           <div class="grid2">${imgOne(base + ".cut", { label: T("cut_img"), png: true })}${imgOne(base + ".back", { label: T("back_img"), png: true })}</div><p class="muted">${T("back_h")}</p>
+          ${stockBox(base, p)}
+          ${look3d(base, p)}
           <div class="pbox"><b>${T("details")}</b>${["material", "care", "fit", "origin"].map((k) => ml(T("d_" + k), base + ".details." + k, { area: true, rows: 2 })).join("")}</div>
         </div><div class="dr-f"><button class="btn pri" data-dclose>${T("done")}</button></div></div>`;
-      bind(dr, (path) => { if (/\.cat$/.test(path)) draw(); else if (/\.(price|salePrice|hidePrice|soldOut)$/.test(path)) $("#pPrev", dr).innerHTML = prev(); }); bindMedia(dr, draw);
+      bind(dr, (path) => { if (/\.(cat|sizes)$/.test(path)) draw(); else if (/\.(price|salePrice|hidePrice|soldOut)$/.test(path)) $("#pPrev", dr).innerHTML = prev(); else if (/\.stock\./.test(path)) { const t = $("#stkT", dr); if (t) t.textContent = totalP(p); } else if (/\.(m3d\.|color$)/.test(path) && l3d && l3d.reload) { clearTimeout(l3dT); l3dT = setTimeout(() => l3d && l3d.reload(), 120); } }); bindMedia(dr, draw);
+      preview3d(dr, p);
       $$("[data-dclose]", dr).forEach((b) => (b.onclick = closeDrawer));
     };
     draw();
@@ -523,7 +627,7 @@
   V.motion.after = (root) => { const r = $("[data-path='motion.storyLength']", root); if (r) r.addEventListener("input", () => ($("#slV", root).textContent = r.value)); };
 
   /* home page */
-  const SEC = ["cats", "carousel", "rail", "statement", "story", "shelf", "steps", "cta", "contact", "doors"];
+  const SEC = ["statement", "teaser", "shelf", "story", "steps", "cta", "contact", "rail", "doors"];
   let chSel = 1;
   V.home = () => {
     const H = "home", order = (D.home.order || SEC).filter((k) => SEC.includes(k)).concat(SEC.filter((k) => !(D.home.order || []).includes(k)));
@@ -532,11 +636,11 @@
     const hh = D.home.hero || (D.home.hero = { interval: 7, slides: [] });
     hh.slides = (hh.slides || []).map((x) => (typeof x === "string" ? Object.assign(M.clone(BLANK["home.hero.slides"]), { bg: x }) : x));
     D.home.rail = D.home.rail || { title: ml0(), sub: ml0(), marquee: ml0() };
-    D.home.cats = D.home.cats || { title: ml0(), sub: ml0(), btn: ml0() };
+    D.home.teaser = D.home.teaser || { eyebrow: ml0(), title: ml0(), sub: ml0(), btn: ml0(), image: "" };
     const tones = [["1", T("tone_blue")], ["0.5", T("tone_mid")], ["0", T("tone_real")]];
     return `<div class="note">${T("tr_help")}</div>
       ${card(T("sec_order"), `<div class="ord">${order.map((k, i) => `<div class="ord-i"><span class="n">${i + 1}</span>${sw(T("s_" + k), `home.sections.${k}`)}<div class="row"><button type="button" class="ib" data-ord="${i}" data-d="-1" title="${T("up")}">${I("up")}</button><button type="button" class="ib" data-ord="${i}" data-d="1" title="${T("down")}">${I("down")}</button></div></div>`).join("")}</div>`)}
-      ${card(T("cats_home"), `${ml(T("title"), H + ".cats.title", { help: T("hl_help") })}${ml(T("sub"), H + ".cats.sub", { area: true })}${ml(T("btn_txt"), H + ".cats.btn")}<p class="muted">${T("cats_help")}</p>`)}
+      ${card(T("teaser_home"), `${ml(T("eyebrow"), H + ".teaser.eyebrow")}${ml(T("title"), H + ".teaser.title", { help: T("hl_help") })}${ml(T("sub"), H + ".teaser.sub", { area: true })}${ml(T("btn_txt"), H + ".teaser.btn")}${imgOne(H + ".teaser.image", { label: T("cover") })}<div class="grid2">${fld(T("shelf_n"), H + ".shelf.count", { num: true, min: 1 })}<div></div></div>`)}
       ${card(T("hero_sl"), `<p class="muted">${T("hero_help")}</p>${fld(T("interval"), H + ".hero.interval", { num: true, min: 3, step: 1 })}
         ${rep(H + ".hero.slides", T("slide"), (p) => `<div class="grid2">${imgOne(p + ".image", { label: T("slide_fig"), png: true })}${imgOne(p + ".bg", { label: T("slide_bg") })}</div>
           ${ml(T("eyebrow"), p + ".eyebrow")}${ml(T("title"), p + ".title", { area: true, help: T("hl_help") })}${ml(T("text"), p + ".text", { area: true })}
@@ -558,6 +662,7 @@
   const BLANK = {
     "home.figures": { value: "", label: ml0() },
     categories: { id: "", gender: "men", on: true, cover: "", name: ml0(), sub: ml0() },
+    "anatomy.parts": { id: "lapel", on: true, name: ml0(), text: ml0() },
     "home.hero.slides": { image: "", bg: "", eyebrow: ml0(), title: ml0(), text: ml0(), btn: ml0(), link: "shop.html", btn2: ml0(), link2: "wa" },
     "home.story.chapters": { type: "zoom", x: 50, y: 40, zoom: 2, tone: 1, eyebrow: ml0(), title: ml0(), text: ml0(), spec: ml0() },
     "home.doors.items": { label: ml0(), color: "#1d3c8f", image: "", link: "shop.html" },
